@@ -163,7 +163,8 @@ describe("aaData — die beiden Punktmengen", () => {
 
   it("liegt über dem Boden und zählt so viele Modelle, wie die Quellen-Notiz nennt", () => {
     for (const c of AA_CFGS) expect(c.index).toBeGreaterThanOrEqual(AA_FLOOR);
-    expect(AA_COST.length).toBe(31);
+    // 32 seit 30.11.2026: ernie-5.5-flash (Baidu) ist neu im v5-Stand.
+    expect(AA_COST.length).toBe(32);
     const v5 = JSON.parse(
       readFileSync(
         join(import.meta.dirname, "../../../data/artificialanalysis", AA_BOARD),
@@ -180,8 +181,8 @@ describe("aaData — die beiden Punktmengen", () => {
       join(import.meta.dirname, "../..", "ModelRoutingSources.vue"),
       "utf8",
     );
-    // Die Notiz nennt „289 Einträge, 110 aktive mit Kosten; 24 weitere aus v4
-    // umgerechnet“ und „31 Modelle“ (Stand 23.11.2026).
+    // Die Notiz nennt „293 Einträge, 112 aktive mit Kosten; 26 weitere aus v4
+    // umgerechnet“ und „32 Modelle“ (Stand 30.11.2026).
     expect(src).toContain(
       `${v5.length} Einträge, ${gemessen} aktive mit Kosten; ${umgerechnet} weitere aus v4 umgerechnet`,
     );

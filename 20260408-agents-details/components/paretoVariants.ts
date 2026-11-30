@@ -235,7 +235,7 @@ const costFront = paretoFront(AA_COST).front;
 const speedFront = paretoFront(AA_SPEED).front;
 
 // --- DesignArena-Skalen ----------------------------------------------------
-// Dieselbe Bühne wie AA. Kosten: Mischpreis log von 0,15 $ bis 40 $ (am
+// Dieselbe Bühne wie AA. Kosten: Mischpreis log von 0,1 $ bis 50 $ (am
 // 09.11.2026 0,26 $ bis 20 $), Elo linear von 1115 bis 1470 (Punkte 1200 bis
 // 1459; bis 31.10.2026 reichte 1430, dann kam claude-opus-5.5 (high) mit
 // 1459). Tempo: Sekunden log von 300 s bis 6 000 s (am 16.11.2026 Punkte
@@ -246,10 +246,16 @@ const speedFront = paretoFront(AA_SPEED).front;
 // in beiden Ständen eine Zeit haben, im Median rund 4-mal so hoch (1,4- bis
 // 75-mal). Einen Grund nennt die Seite nicht. Unter den Punkten bleibt
 // jeweils ein freier Streifen für den Pfeilcluster.
+// 30.11.2026: hy4-flash (0,12 $) liegt unter dem alten Rand 0,15 $. Die Achse
+// reicht jetzt von 0,1 $ bis 50 $; bei 0,1–40 $ fand minimax-m3.1-flash neben
+// hy4-flash keinen Labelplatz, und die Diagonale lief über „Geldverbrennung“.
+// Gitter min (0,08–0,1) × xMax (40/50) × Knoten × Ziel
+// (`playwright-tests/da-cost-grid.ts`): 63 Treffer, alle mit xMax 50; Knoten
+// und Ziel bleiben, die Diagonale steigt mit rund 13° statt 11,8°.
 const DA_COST_SCALE: Scale = makeScale({
   ...AA_BASE,
-  xMax: 40,
-  xLog: { min: 0.15 },
+  xMax: 50,
+  xLog: { min: 0.1 },
   yMin: 1010,
   yMax: 1470,
 });
@@ -319,8 +325,16 @@ export const VARIANTS: Record<VariantId, ParetoVariant> = {
       // Tests (dazu die von `labelLayout.test.ts`): 90 Treffer, alle mit yMax
       // 69 und Knoten (0,5 € oder 0,6 €, 48 oder 50), jedes Ziel. Gewählt
       // Knoten (0,5 €, 48), Ziel unverändert.
+      //
+      // 30.11.2026: mimo-v2.6-flash steigt von 26,7 auf 26,8; sein Label
+      // rückt damit 0,5 px in den Platz über claude-haiku-5.5, und Haiku
+      // fand keinen mehr. Gitter yMax 68–70 × Knoten (0,4–0,6 € × 46–50) ×
+      // Ziel (0,10–0,16 € × 54–58), Prüfungen wie oben
+      // (`playwright-tests/aa-cost-grid.ts`): 36 Treffer, alle mit Knoten
+      // (0,5 € oder 0,6 €, 50) und yMax 69 oder 70. Gewählt Knoten (0,5 €, 50),
+      // Skala und Ziel unverändert.
       hubX: (s) => s.px(0.5),
-      hubY: (s) => s.py(48),
+      hubY: (s) => s.py(50),
       target: (s) => ({ x: s.px(0.13), y: s.py(56) }),
     },
     axisTitle:

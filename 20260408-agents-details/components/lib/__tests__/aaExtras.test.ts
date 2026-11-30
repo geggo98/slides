@@ -85,7 +85,8 @@ describe("Extras", () => {
     // gemini-4-carbon (Cursor, Junie) und gemini-4-hydrogen (Cursor, Junie).
     // 95 seit 23.11.2026: gemini-4-neon (Cursor, Windsurf, Junie), gpt-6.2-astra
     // und gpt-6.2-sol (Junie).
-    expect(PRODUCT_FAMILIES.size).toBe(95);
+    // 97 seit 30.11.2026: swe-2.1 und swe-2.1-ultrafast (Windsurf).
+    expect(PRODUCT_FAMILIES.size).toBe(97);
     // 31 statt 32 und 7 statt 8: inkling (nur Windsurf, entfallen) hatte
     // Kosten- und Tempowert.
     // 32 seit 16.11.2026: claude-fable-5.1 fiel aus dem v5-Stand und steht nur
