@@ -2893,6 +2893,7 @@ layout: section
 
 ---
 hideInToc: true
+clicks: 1
 ---
 
 # Taxonomie: Brand-Verwirrung
@@ -2902,10 +2903,27 @@ hideInToc: true
 
 </div>
 
-<TaxonomyTreemap />
+<TaxonomyTreemap :clicks="$clicks" />
 
 <!--
-Stand 27.11.2026.
+Stand 30.11.2026. Neu seit dem 27.11.2026: Cursor heißt jetzt Grok Build.
+
+Nach dem Klick erscheint auf der Gruppe „Cursor“ der Stempel „GROK BUILD“, darunter
+„seit 30.11.2026“. Die Treemap zeigt noch den Stand vor der Umbenennung: Die Produkte
+heißen dort weiter Cursor IDE, Cursor CLI usw. Das ist Absicht. Der Stempel markiert
+die Umbenennung, und der alte Name bleibt darunter sichtbar.
+
+Hintergrund laut Ankündigung: SpaceX hat Cursor im August 2026 übernommen. Die Marken
+ordnen sich jetzt unter Grok neu: Grok (Chat), Grok Build (Coding-App), Grok Bot,
+Grok API und Grok Origin. Die Seite sagt: „Cursor becomes the Grok Build desktop app“.
+Dazu kommt ein Terminalprodukt: „The Grok Build TUI becomes its companion terminal
+product, now with Cursor's agent harness and third-party models built in“. Der Cursor
+CLI wird im Grok Build TUI aufgehen. Die App selbst bleibt laut Seite gleich: „The core
+app experience is unchanged: the IDE, your agent sessions, and third-party models all
+work as they did before.“ Das Agents Window ist in offener Beta. Ein breiterer Rollout
+folgt in den kommenden Wochen.
+
+Stand 27.11.2026 (Gemini und Antigravity).
 
 Google hat jetzt zwei Marken für dieselbe Aufgabe. Gemini CLI und Gemini Code Assist
 bekommen seit 18.06.2026 keine Anfragen mehr von Free-, AI-Pro- und AI-Ultra-Nutzern;
@@ -2924,7 +2942,8 @@ Und es gibt ein sechstes Ding mit dem Namen: In der Gemini API heißt ein Manage
 „Antigravity agent“, in Public Preview. Er ist kein Download, sondern ein Agent-Typ in
 einer Linux-Sandbox bei Google. Auf der Folie steckt er in der Zelle „Gemini API“.
 
-Quellen, abgerufen am 27.11.2026:
+Quellen, abgerufen am 27.11.2026, wo nicht anders angegeben:
+- https://grok.com/news/cursor-is-now-grok-build (Umbenennung in Grok Build, abgerufen am 30.11.2026)
 - https://antigravity.google/ (Produktmenü)
 - https://antigravity.google/docs/changelog (Versionen und Daten)
 - https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/ (19.05.2026)

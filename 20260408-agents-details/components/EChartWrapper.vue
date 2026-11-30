@@ -8,6 +8,11 @@ const props = defineProps<{
   height?: number;
 }>();
 
+// `ready`: nach jedem setOption (Erstaufbau, Dark-Mode-Neuaufbau, neue Option)
+// – das Layout der Serie ist dann berechnet. `resized`: nach chart.resize().
+// Beide optional; wer sie nicht abonniert, merkt nichts.
+const emit = defineEmits<{ ready: [chart: any]; resized: [chart: any] }>();
+
 const { isDark } = useDarkMode();
 const container = ref<HTMLDivElement | null>(null);
 let chart: any = null;
@@ -28,12 +33,17 @@ async function initChart() {
     renderer: "svg",
   });
   chart.setOption(props.option, true);
+  emit("ready", chart);
 }
 
 onMounted(async () => {
   await initChart();
   if (container.value) {
-    ro = new ResizeObserver(() => chart?.resize());
+    ro = new ResizeObserver(() => {
+      if (!chart) return;
+      chart.resize();
+      emit("resized", chart);
+    });
     ro.observe(container.value);
   }
 });
@@ -45,7 +55,9 @@ watch(isDark, async () => {
 watch(
   () => props.option,
   (opt) => {
-    if (chart) chart.setOption(opt, true);
+    if (!chart) return;
+    chart.setOption(opt, true);
+    emit("ready", chart);
   },
   { deep: true },
 );
