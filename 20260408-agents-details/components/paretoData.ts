@@ -1219,6 +1219,7 @@ export type Lab =
   | "InclusionAI"
   | "Tencent"
   | "Thinking Machines"
+  | "Baidu"
   | "Cursor"
   | "Andere";
 
@@ -1242,6 +1243,8 @@ const LAB_PREFIXES: ReadonlyArray<readonly [string, Lab]> = [
   // Seit AA 09.11.2026 im Chart; Lab laut `modelCreatorName` dort.
   ["tencent-", "Tencent"],
   ["inkling", "Thinking Machines"],
+  // Seit AA 30.11.2026 im Chart (ERNIE 5.5 Flash Preview).
+  ["ernie-", "Baidu"],
   ["qwen", "Alibaba"],
   ["composer-", "Cursor"],
 ];

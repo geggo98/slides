@@ -170,12 +170,14 @@ describe("daData — Modelle und Stufen", () => {
 
 // Die Fronten, die Lead-Text und Sprechernotizen nennen. Bewegt sich eine mit
 // einem neuen Snapshot, muss der Text nach (Runbook, Schritt 5).
-describe("daData — Fronten (Stand 23.11.2026)", () => {
+describe("daData — Fronten (Stand 30.11.2026)", () => {
   it("Preisansicht", () => {
     // 23.11.2026: glm-5.3-flash ist neu auf dem Board (1235 bei 0,24 $, rund
     // 290 Duelle) und steht unten vor minimax-m3.1-flash.
+    // 30.11.2026: hy4-flash ist neu (1245 bei 0,12 $, 257 Duelle) und
+    // verdrängt glm-5.3-flash (1236 bei 0,24 $): billiger und besser.
     expect(paretoFront(DA_COST).front.map((p) => p.label)).toStrictEqual([
-      "glm-5.3-flash",
+      "hy4-flash",
       "minimax-m3.1-flash",
       "inkling-2-small",
       "qwen4-max",

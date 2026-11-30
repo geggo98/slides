@@ -78,9 +78,11 @@ describe("coverage", () => {
     // (dazu gpt-6.2-astra und gpt-6.2-sol); AA misst alle drei. Im Tempo-Chart
     // fallen gemini-3.8-flash, gpt-6-astra und gpt-6.1-sol heraus: AA führt sie
     // nicht mehr, umgerechnete v4-Zeilen tragen kein Tempo.
+    // 30.11.2026: Windsurf +2 Familien (swe-2.1, swe-2.1-ultrafast), beide
+    // ohne AA-Messung; gezeichnet bleibt dieselbe Zahl.
     "aa-cost": {
       cursor: [58, 40],
-      windsurf: [55, 38],
+      windsurf: [57, 38],
       "jetbrains-ai": [42, 25],
       junie: [20, 20],
     },
@@ -88,7 +90,7 @@ describe("coverage", () => {
     // Wert stammt aus der alten AA-Methodik (`aaData.ts`, „Tempo seit 03.11.2026“).
     "aa-speed": {
       cursor: [58, 17],
-      windsurf: [55, 15],
+      windsurf: [57, 15],
       "jetbrains-ai": [42, 6],
       junie: [20, 13],
     },
@@ -100,17 +102,21 @@ describe("coverage", () => {
     // (Cursor, Windsurf) sowie nemotron-3-ultra (Windsurf); Junie führt jetzt
     // gpt-6.2-astra und gpt-6.2-sol, beide auf dem Board. gemini-4-neon führt
     // DesignArena noch nicht: Junie 19 von 20.
+    // 30.11.2026: DesignArena führt gemini-4-neon (Cursor, Windsurf, Junie:
+    // Junie jetzt 20 von 20). deepseek-v4-pro (Windsurf, Preis ohne Zeit)
+    // steht nicht mehr auf dem Board; Windsurf zeichnet im Preis deshalb
+    // weiter 37, in der Zeit 37 statt 36.
     "da-cost": {
-      cursor: [58, 44],
-      windsurf: [55, 37],
+      cursor: [58, 45],
+      windsurf: [57, 37],
       "jetbrains-ai": [42, 27],
-      junie: [20, 19],
+      junie: [20, 20],
     },
     "da-speed": {
-      cursor: [58, 44],
-      windsurf: [55, 36],
+      cursor: [58, 45],
+      windsurf: [57, 37],
       "jetbrains-ai": [42, 27],
-      junie: [20, 19],
+      junie: [20, 20],
     },
   };
 
@@ -157,12 +163,21 @@ describe("coverage", () => {
       missingByReason(coverage("cursor", VARIANTS["da-speed"])),
     );
     expect(cur.get("nicht bei DesignArena")).toContain("Composer 2.5");
+    // Seit 30.11.2026 trägt jedes Modell des Boards eine Zeit (102 von 102),
+    // und deepseek-v4-pro, bis dahin das Beispiel für „nur die Zeit fehlt“,
+    // steht nicht mehr auf dem Board. Fehlt wieder einem Modell nur die Zeit,
+    // wird das hier rot und braucht wieder ein Beispiel.
     const ws = new Map(
       missingByReason(coverage("windsurf", VARIANTS["da-speed"])),
     );
-    expect(ws.get("keine Zeitangabe bei DesignArena")).toEqual(
+    expect(ws.get("nicht bei DesignArena")).toEqual(
       expect.arrayContaining([expect.stringMatching(/DeepSeek V4 Pro/)]),
     );
+    for (const id of ["cursor", "windsurf", "jetbrains-ai", "junie"] as const)
+      expect(
+        missingByReason(coverage(id, VARIANTS["da-speed"])).map(([r]) => r),
+        id,
+      ).not.toContain("keine Zeitangabe bei DesignArena");
   });
 });
 
@@ -224,9 +239,9 @@ describe("Texte für eine Auswahl", () => {
     const t = text(leadFor(V, { ...s, front }));
     expect(t).toContain("Wo Du wartest");
     // neun Sprossen: kompakt, ohne Scores (sonst läuft die Folie über)
-    // Stand 23.11.2026; die Auswahl sind die ersten neun Modelle mit Tempo.
+    // Stand 30.11.2026; die Auswahl sind die ersten neun Modelle mit Tempo.
     expect(t).toContain(
-      "claude-opus-5.5 115 tok/s → minimax-m3.1-flash 127 tok/s → claude-sonnet-5.5 152 tok/s",
+      "claude-opus-5.5 116 tok/s → minimax-m3.1-flash 133 tok/s → gpt-6-luna 142 tok/s → claude-sonnet-5.5 153 tok/s",
     );
     expect(t).not.toContain("(≈");
     expect(t.indexOf("gemini-4-hydrogen")).toBeGreaterThan(-1);

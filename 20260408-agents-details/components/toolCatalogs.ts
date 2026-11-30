@@ -11,7 +11,7 @@
 import cursor from "../data/toolcatalogs/cursor-20261123-d5fe4157.json";
 import jetbrains from "../data/toolcatalogs/jetbrains-ai-20261028-7c050e8d.json";
 import junie from "../data/toolcatalogs/junie.json";
-import windsurf from "../data/toolcatalogs/windsurf-20261123-fc8c5a04.json";
+import windsurf from "../data/toolcatalogs/windsurf-20261130-7bd6daa5.json";
 
 export type CatalogId = "cursor" | "windsurf" | "jetbrains-ai" | "junie";
 
@@ -41,7 +41,7 @@ export const CATALOGS: Readonly<Record<CatalogId, ToolCatalog>> = {
   windsurf: {
     id: "windsurf",
     source: windsurf.source,
-    retrieved: "2026-11-23",
+    retrieved: "2026-11-30",
     models: windsurf.models,
   },
   "jetbrains-ai": {

@@ -245,7 +245,9 @@ describe("Hauptfolie (pareto-heute) — Default ohne Überschneidung", () => {
     const { layout } = pareto(false);
     expect(layout.dropped).toMatchInlineSnapshot(`
       [
+        "gemini-4-carbon",
         "deepseek-v4.1-flash-1017",
+        "ernie-5.5-flash",
         "ling-3.1-flash-1019",
         "qwen3.8-flash-next",
         "minimax-m3.1-flash",
