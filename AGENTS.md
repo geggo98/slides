@@ -289,6 +289,73 @@ Bei komplexeren Szenarien (eigene Tab-/Scroll-Logik) ein Ad-hoc-Playwright-Scrip
 
 `.claude/hooks/slide-overflow-reminder.sh` (konfiguriert in `.claude/settings.json` als `Stop`-Hook) erinnert am Turn-Ende daran, den Overflow-Check zu fahren, sobald uncommittete Änderungen (staged oder nicht) an `<talk>/slides.md`, `<talk>/components/*.vue` oder `<talk>/layouts/*.vue` existieren. Änderungen unter `shared/slidev-themes/<theme>/` zählen ebenfalls; der Hook nennt dann jedes Deck, dessen `slides.md` eine Zeile `theme: ../shared/slidev-themes/<theme>` enthält (auch quotiert oder mit Kommentar dahinter). Der Hook läuft Playwright **nicht** selbst (zu langsam, braucht laufenden Server) — er zeigt nur den konkreten `check-slide-overflow.sh`-Aufruf pro betroffenem Talk an.
 
+## iTerm Layout for Slide Work
+
+`scripts/iterm-slides-layout.zsh <deck-directory> [--port N]` builds the
+working layout for one deck inside the iTerm2 tab that runs it. Run it from
+the repository root; `<deck-directory>` is the talk directory name, such as
+`20260408-agents-details`, and `--port N` (default 3031) comes after it.
+
+```text
++---------+---------+
+| Agent   |         |   Agent:   the pane that started the script
++---------+ Browser |   Dev:     bun run dev -- --port N ./<deck>/slides.md
+| Dev     |         |   Browser: iTerm2 browser pane on http://localhost:N/
++---------+---------+
+```
+
+When the agent runs in an iTerm2 pane (`$ITERM_SESSION_ID` is set), this
+script replaces step 2 (tmux) of "Starting the Dev Server" above; in any other
+terminal, headless or over SSH, that step still applies. The script drives
+iTerm2 through `+iterm2` (skill `iterm2`). It needs macOS, iTerm2 with
+Settings > General > Magic > Enable Python API switched on, and `+iterm2` on
+the `PATH`. Exit codes:
+
+- 0: done; one JSON line with the session ids `agent`, `dev`, `browser` and
+  the `port`.
+- 1: error; before any split if stderr says `ITERM_SESSION_ID is empty`.
+- 2: wrong usage.
+- 3: the dev server printed neither its URL nor an error within 120 s.
+- 69: stderr `+iterm2 not found` means the command is not installed; tell the
+  user. Otherwise `+iterm2` cannot reach the Python API; ask the user to
+  switch it on.
+- 75: the port is in use (below).
+
+- **The deck is a parameter.** To build the layout when the user named no
+  deck, ask which one.
+- **Port in use (exit 75):** the script changes nothing and prints one line
+  `port N in use: pid=… cwd=… cmd=…` for the listener. Stop that server only if
+  the user agrees, or offer another `--port`. One exception: `cmd=` contains
+  `slidev`, and `cwd=` names a path (not `?`) that no longer exists, because
+  its worktree was deleted. Then `kill <pid>` without asking and run the
+  script again. The script's own hint "stop it" does not check these two
+  conditions; stop no server in any other case.
+- **Never close or type into the agent's own pane** (`$ITERM_SESSION_ID`; the
+  `agent` id is its part after the colon). The script only splits it.
+- **Run it once per tab.** It is not idempotent: a second run splits again.
+  Any failure other than the pre-split cases above can leave the new panes
+  open and the dev server running; ask the user how to continue.
+- **Page-load prompt:** iTerm2 asks "A script wants to load a URL in this
+  browser session", and Cancel is the default button. Before you run the
+  script, tell the user to answer OK and tick "Remember my choice".
+
+How the script works (for changes to it): it splits the right column first,
+so that the browser keeps the full height, then the dev pane. It opens the
+browser only after the dev server answers. `+iterm2 browse --split` divides the
+empty right pane instead of filling it, so the script closes that empty pane
+afterwards. All splits are equal shares.
+
+To save all iTerm2 windows for later on this machine, use
+`+iterm2 snapshot save` and `+iterm2 snapshot restore`. Never commit a
+snapshot: it holds absolute paths and command lines of this machine.
+
+**Origin:** user request of 2026-12-05 (store the layout in the repo without
+personal or machine-specific data, so that an agent can rebuild it). The
+port-in-use rule, its exception and the reason for it are a user decision of
+the same day. **Rationale:** a reproducible layout for slide work; a dev server
+no longer works correctly once its worktree is gone (the user's statement). **Limits:** iTerm2 on macOS only;
+no headless or SSH use.
+
 ## Commit Conventions
 
 ### What Runs on Every Commit
