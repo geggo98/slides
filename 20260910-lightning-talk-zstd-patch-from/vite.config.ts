@@ -1,4 +1,5 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
@@ -13,7 +14,31 @@ import { dirname, resolve } from "node:path";
 // Datei bleibt wegen optimizeDeps unten trotzdem nötig.
 const shared = resolve(dirname(fileURLToPath(import.meta.url)), "../shared");
 
+// `@bokuweb/zstd-wasm` ships `.js.map` files whose `sources` are not in the
+// package, so serving it from source makes Vite print one "Sourcemap for …
+// points to missing source files" warning per module. This plugin loads those
+// modules itself and drops the `sourceMappingURL` comment, so Vite never reads
+// the map. Checked on the dev server only; the build was not tested.
+const dropBrokenSourcemaps: Plugin = {
+  name: "drop-broken-sourcemaps-zstd-wasm",
+  enforce: "pre",
+  load(id) {
+    const file = id.split("?")[0] ?? id;
+    if (
+      !file.includes("/node_modules/@bokuweb/zstd-wasm/") ||
+      !file.endsWith(".js")
+    ) {
+      return null;
+    }
+    return readFileSync(file, "utf8").replace(
+      /^\/\/# sourceMappingURL=.*$/m,
+      "",
+    );
+  },
+};
+
 export default defineConfig({
+  plugins: [dropBrokenSourcemaps],
   resolve: {
     alias: [{ find: "@shared", replacement: shared }],
   },
