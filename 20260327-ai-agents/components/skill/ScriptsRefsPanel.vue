@@ -128,6 +128,143 @@ const codeDynamic = `# Statt:    !\`kubectl get pods -o json\`          (kann >1
       <b>3. Invocation Control:</b> <code>user-invocable: false</code><br />
       <b>4. Plugin-Namespacing:</b> <code>plugin-name:skill-name</code>
     </CollapsibleSection>
+
+    <!-- Quellen (alle abgerufen 2026-12-06):
+         - skill-creator SKILL.md + references/schemas.md (Schema, Ablauf,
+           grading.json, benchmark.json, Trigger-Evals mit 20 Queries,
+           60/40-Split, 3 Läufe je Query):
+           https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator
+         - Spec, optionale Ordner nur scripts/, references/, assets/:
+           https://agentskills.io/specification
+         - Leitfaden mit evals/evals.json und "assertions":
+           https://agentskills.io/skill-creation/evaluating-skills -->
+    <CollapsibleSection id="evals" title="Evals — Skills testen" :open="false">
+      Evals prüfen, ob ein Skill tut, was er soll. Der
+      <b>skill-creator</b> von Anthropic legt die Testfälle in
+      <code>evals/evals.json</code> im Skill-Verzeichnis ab.
+      <div class="pill-row">
+        <span class="pill"><code>skill_name</code></span
+        ><span class="pill"><code>evals[].id</code></span
+        ><span class="pill"><code>prompt</code></span
+        ><span class="pill"><code>expected_output</code></span
+        ><span class="pill"><code>files</code></span
+        ><span class="pill"><code>expectations</code></span>
+      </div>
+      <hr class="sep" />
+      <b>Ablauf:</b><br />
+      <b>1.</b> Je Testfall starten zwei Subagenten im selben Turn: einer mit
+      Skill, einer ohne (oder mit der alten Version).<br />
+      <b>2.</b> Ein Grader prüft jede Erwartung und schreibt
+      <code>grading.json</code> mit <code>text</code>, <code>passed</code>,
+      <code>evidence</code>.<br />
+      <b>3.</b> <code>benchmark.json</code> fasst Pass-Rate, Zeit, Tokens und
+      Delta zusammen; ein Viewer zeigt die Läufe.
+      <div class="callout callout-i">
+        <b>Trigger-Evals sind getrennt:</b> etwa 20 Queries
+        <code>{query, should_trigger}</code>, aufgeteilt in 60&nbsp;% Training
+        und 40&nbsp;% Test, jede Query 3-mal. Damit schärft der skill-creator
+        die <code>description</code>.
+      </div>
+      <div class="callout">
+        <b>Konvention, kein Standard:</b> Die Spec nennt als optionale Ordner
+        nur <code>scripts/</code>, <code>references/</code> und
+        <code>assets/</code>. <code>evals/evals.json</code> beschreibt der
+        Leitfaden auf agentskills.io; dort heißt das letzte Feld
+        <code>assertions</code>.
+      </div>
+    </CollapsibleSection>
+
+    <!-- Quellen (alle abgerufen 2026-12-06):
+         - Zweck: https://claude.com/resources/articles/improving-skill-creator-test-measure-and-refine-agent-skills
+           ("testing turns a skill that seems to work into one you know works";
+           Basismodell besteht ohne Skill -> Skill evtl. überflüssig)
+         - claude plugin eval (ab Claude Code v2.1.269; Grader regex,
+           tool_used, tool_order, file_exists, llm, baseline; 3 Läufe je Arm;
+           WITH, W/OUT, Δ; CI-Gate): https://code.claude.com/docs/en/plugin-evals
+         - "The two formats aren't interchangeable":
+           https://code.claude.com/docs/en/skills ("neither tool reads the
+           other's case files": https://code.claude.com/docs/en/plugin-evals)
+         - NVIDIA: https://docs.nvidia.com/skills/skillevaluator/eval-datasets
+         - OpenAI Codex: https://developers.openai.com/blog/eval-skills
+         - Copilot Evals (Preview, .eval.yaml):
+           https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-evals
+         Für Cursor, Gemini CLI und Antigravity fand die Recherche keine
+         Skill-Evals; die Tabelle nennt sie deshalb nicht. -->
+    <CollapsibleSection
+      id="eval-variants"
+      title="Eval-Varianten im Vergleich"
+      :open="false"
+    >
+      Evals machen aus einem Skill, der zu funktionieren scheint, einen, der
+      nachweislich funktioniert. Sie zeigen Regressionen nach Modell-Updates —
+      und wann das Basismodell die Aufgabe auch ohne Skill löst.
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Variante</th>
+            <th>Datei / Format</th>
+            <th>prüft was</th>
+            <th>wozu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>skill-creator: Output</td>
+            <td><code>evals/evals.json</code> (<code>expectations</code>)</td>
+            <td>Ausgabe mit vs. ohne Skill; Pass-Rate, Zeit, Tokens</td>
+            <td>Skill verbessern, Regressionen</td>
+          </tr>
+          <tr>
+            <td>skill-creator: Trigger</td>
+            <td>JSON-Liste <code>{query, should_trigger}</code></td>
+            <td>Löst der Skill richtig aus? 60/40-Split, 3 Läufe</td>
+            <td><code>description</code> schärfen</td>
+          </tr>
+          <tr>
+            <td>agentskills.io-Leitfaden</td>
+            <td><code>evals/evals.json</code> (<code>assertions</code>)</td>
+            <td>Ausgabe mit vs. ohne Skill</td>
+            <td>werkzeugneutral, nicht in der Spec</td>
+          </tr>
+          <tr>
+            <td><code>claude plugin eval</code></td>
+            <td>
+              <code>evals/&lt;case&gt;/prompt.md</code> |
+              <code>case.yaml</code> + <code>graders/</code>
+            </td>
+            <td>
+              Grader <code>regex</code>, <code>tool_used</code>,
+              <code>file_exists</code>, <code>llm</code> u.&nbsp;a.; WITH,
+              W/OUT, Δ
+            </td>
+            <td>ganzes Plugin samt Skills, CI-Gate</td>
+          </tr>
+          <tr>
+            <td>NVIDIA SkillEvaluator</td>
+            <td>liest <code>evals/evals.json</code></td>
+            <td>Ausgabe mit vs. ohne Skill</td>
+            <td>externer Harness</td>
+          </tr>
+          <tr>
+            <td>OpenAI Codex</td>
+            <td>CSV-Prompts + <code>codex exec --json</code></td>
+            <td>Verhalten aus den JSONL-Events</td>
+            <td>eigenes Eval-Rezept</td>
+          </tr>
+          <tr>
+            <td>GitHub Copilot Evals</td>
+            <td><code>.eval.yaml</code></td>
+            <td>erwartete Ausgabe und Dateiänderungen</td>
+            <td>Projekt-Skills, VS-Code-Extension</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">
+        Formate sind nicht austauschbar: skill-creator und
+        <code>claude plugin eval</code> lesen die Fälle des jeweils anderen
+        nicht (Claude-Code-Doku). Stand: 06.12.2026.
+      </div>
+    </CollapsibleSection>
   </div>
 </template>
 
@@ -245,5 +382,36 @@ const codeDynamic = `# Statt:    !\`kubectl get pods -o json\`          (kann >1
 }
 .warn {
   color: var(--color-text-warning);
+}
+/* .tbl und .note wie in SkillMdPanel.vue */
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 8px 0;
+}
+.tbl th {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.tbl td {
+  padding: 6px 10px;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  vertical-align: top;
+}
+.tbl tr:last-child td {
+  border-bottom: none;
+}
+.note {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  font-style: italic;
+  margin-top: 6px;
 }
 </style>

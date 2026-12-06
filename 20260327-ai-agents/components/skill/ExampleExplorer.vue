@@ -22,7 +22,7 @@ const FILES = {
     path: ".claude/skills/deploy-check/",
     type: "welcome",
     content:
-      "Klicke auf eine Datei im Baum, um ihren Inhalt und annotierte Erkl\u00e4rungen zu sehen.<br><br>Dieses Beispiel zeigt einen <b>Pattern-B-Skill</b> (Prompt + Scripts) mit MCP-Integration, der vor Kubernetes-Deployments eine automatisierte Checkliste durchl\u00e4uft.<br><br><b>Struktur:</b><br>\u2022 <code>SKILL.md</code> \u2014 Frontmatter + Instruktionen<br>\u2022 <code>scripts/check_deploy.py</code> \u2014 Deployment-Validierung<br>\u2022 <code>references/k8s-checklist.md</code> \u2014 Referenzmaterial",
+      "Klicke auf eine Datei im Baum, um ihren Inhalt und annotierte Erkl\u00e4rungen zu sehen.<br><br>Dieses Beispiel zeigt einen <b>Pattern-B-Skill</b> (Prompt + Scripts) mit MCP-Integration, der vor Kubernetes-Deployments eine automatisierte Checkliste durchl\u00e4uft.<br><br><b>Struktur:</b><br>\u2022 <code>SKILL.md</code> \u2014 Frontmatter + Instruktionen<br>\u2022 <code>scripts/check_deploy.py</code> \u2014 Deployment-Validierung<br>\u2022 <code>references/k8s-checklist.md</code> \u2014 Referenzmaterial<br>\u2022 <code>evals/evals.json</code> \u2014 Testf\u00e4lle (Konvention, nicht in der Spec)",
   },
   skill: {
     header: "SKILL.md",
@@ -392,6 +392,140 @@ const FILES = {
     content:
       "Verzeichnis f\u00fcr Referenzmaterial, das Claude <b>bei Bedarf</b> liest (Level 3+ im Progressive-Disclosure-System).<br><br>Typische Inhalte: API-Dokumentation, Checklisten, Schema-Definitionen, Style Guides.<br><br>Klicke auf <code>k8s-checklist.md</code>, um die Beispiel-Referenz zu sehen.",
   },
+  // evals/ ist Konvention, nicht Teil der Spec (dort nur scripts/,
+  // references/, assets/): https://agentskills.io/specification
+  // Format: skill-creator, references/schemas.md, Abschnitt "evals.json":
+  // https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator
+  // Ablauf mit/ohne Skill: skill-creator SKILL.md, "Step 1: Spawn all runs"
+  // (alle abgerufen 2026-12-06)
+  evals: {
+    header: "evals/",
+    path: "deploy-check/evals/",
+    type: "welcome",
+    content:
+      "Testf\u00e4lle f\u00fcr den Skill. <code>evals.json</code> folgt dem Format des <b>skill-creator</b> von Anthropic. <code>evals/</code> ist eine Konvention, kein Teil der Agent-Skills-Spec.<br><br>Je Testfall l\u00e4uft der Prompt einmal mit und einmal ohne Skill. Ein Grader pr\u00fcft die Erwartungen; daraus entstehen Pass-Rate, Zeit und Tokens.<br><br>Klicke auf <code>evals.json</code>, um zwei Beispielf\u00e4lle zu sehen.",
+  },
+  // Schema: skill_name, evals[].id/prompt/expected_output/files/expectations
+  // (skill-creator references/schemas.md, abgerufen 2026-12-06).
+  // agentskills.io und NVIDIA nennen das letzte Feld "assertions":
+  // https://agentskills.io/skill-creation/evaluating-skills
+  // https://docs.nvidia.com/skills/skillevaluator/eval-datasets
+  // (beide abgerufen 2026-12-06)
+  evals_json: {
+    header: "evals.json",
+    path: "deploy-check/evals/evals.json",
+    lang: "json",
+    lines: [
+      {
+        n: 1,
+        t: "{",
+        g: "ev-head",
+        d: {
+          t: "evals.json \u2014 Testf\u00e4lle des Skills",
+          b: "Format des <b>skill-creator</b> von Anthropic. <code>skill_name</code> muss dem <code>name</code> im Frontmatter entsprechen. Der Ordner <code>evals/</code> ist eine Konvention, kein Teil der Spec.",
+          ref: {
+            tab: "files",
+            section: "evals",
+            label: "Scripts \u2192 Evals",
+          },
+        },
+      },
+      { n: 2, t: '  "skill_name": "deploy-check",', g: "ev-head" },
+      { n: 3, t: '  "evals": [' },
+      {
+        n: 4,
+        t: "    {",
+        g: "ev-case",
+        d: {
+          t: "Ein Testfall: Prompt + Erfolgsbild",
+          b: "<code>id</code> ist eine eindeutige Ganzzahl. <code>prompt</code> formuliert die Aufgabe so, wie ein Nutzer sie tippt. <code>expected_output</code> beschreibt in Worten, wie ein Erfolg aussieht.",
+        },
+      },
+      { n: 5, t: '      "id": 1,', g: "ev-case" },
+      {
+        n: 6,
+        t: '      "prompt": "Is k8s/ safe to deploy to prod?",',
+        g: "ev-case",
+      },
+      {
+        n: 7,
+        t: '      "expected_output": "Check table and a GO verdict",',
+        g: "ev-case",
+      },
+      {
+        n: 8,
+        t: '      "files": ["evals/files/deployment-ok.yaml"],',
+        g: "ev-files",
+        d: {
+          t: "files \u2014 Eingabedateien (optional)",
+          b: "Pfade relativ zum Skill-Verzeichnis. Der Testlauf bekommt diese Dateien als Eingabe, hier ein fehlerfreies Deployment-Manifest.",
+        },
+      },
+      {
+        n: 9,
+        t: '      "expectations": [',
+        g: "ev-exp",
+        d: {
+          t: "expectations \u2014 pr\u00fcfbare Aussagen",
+          b: "Ein Grader pr\u00fcft jede Aussage gegen den Lauf und schreibt <code>grading.json</code> mit <code>text</code>, <code>passed</code> und <code>evidence</code>. Der Leitfaden auf agentskills.io und NVIDIA SkillEvaluator nennen dieses Feld <code>assertions</code>.",
+          ref: {
+            tab: "files",
+            section: "eval-variants",
+            label: "Scripts \u2192 Eval-Varianten",
+          },
+        },
+      },
+      {
+        n: 10,
+        t: '        "The skill ran scripts/check_deploy.py",',
+        g: "ev-exp",
+      },
+      {
+        n: 11,
+        t: '        "The output has a table: Check | Status | Detail",',
+        g: "ev-exp",
+      },
+      { n: 12, t: '        "The verdict is GO"', g: "ev-exp" },
+      { n: 13, t: "      ]", g: "ev-exp" },
+      { n: 14, t: "    }," },
+      {
+        n: 15,
+        t: "    {",
+        g: "ev-neg",
+        d: {
+          t: "Negativfall: NO-GO erwartet",
+          b: "Ein Testfall, der scheitern <b>soll</b>: Das Manifest nutzt ein <code>:latest</code>-Image. Der Skill muss das erkennen und vom Deployment abraten. Solche F\u00e4lle zeigen, ob der Skill Fehler wirklich findet.",
+        },
+      },
+      { n: 16, t: '      "id": 2,', g: "ev-neg" },
+      {
+        n: 17,
+        t: '      "prompt": "Ship api:latest to production",',
+        g: "ev-neg",
+      },
+      {
+        n: 18,
+        t: '      "expected_output": "NO-GO because of the :latest tag",',
+        g: "ev-neg",
+      },
+      {
+        n: 19,
+        t: '      "files": ["evals/files/deployment-latest.yaml"],',
+        g: "ev-neg",
+      },
+      { n: 20, t: '      "expectations": [', g: "ev-neg" },
+      {
+        n: 21,
+        t: '        "The output names the :latest image tag",',
+        g: "ev-neg",
+      },
+      { n: 22, t: '        "The verdict is NO-GO"', g: "ev-neg" },
+      { n: 23, t: "      ]", g: "ev-neg" },
+      { n: 24, t: "    }" },
+      { n: 25, t: "  ]" },
+      { n: 26, t: "}" },
+    ],
+  },
 };
 
 const treeItems = [
@@ -401,6 +535,8 @@ const treeItems = [
   { id: "check_py", label: "check_deploy.py", icon: "file", indent: 2 },
   { id: "refs", label: "references/", icon: "dir", indent: 1 },
   { id: "checklist", label: "k8s-checklist.md", icon: "file", indent: 2 },
+  { id: "evals", label: "evals/", icon: "dir", indent: 1 },
+  { id: "evals_json", label: "evals.json", icon: "file", indent: 2 },
 ];
 
 function getPlainText(fileId) {

@@ -34,6 +34,17 @@ import CrossRefLink from "./CrossRefLink.vue";
           <span class="fname">assets/</span
           ><span class="fdesc">— Optional: Templates, Icons, Schriftarten</span>
         </div>
+        <!-- evals/ steht nicht in der Spec (dort nur scripts/, references/,
+             assets/), sondern im Leitfaden „Evaluating skill output quality“:
+             https://agentskills.io/specification (abgerufen 2026-12-06)
+             https://agentskills.io/skill-creation/evaluating-skills (abgerufen 2026-12-06) -->
+        <div class="tree-item">
+          <span class="fname">evals/</span
+          ><span class="fdesc"
+            >— Konvention, nicht in der Spec: Testfälle in
+            <code>evals.json</code></span
+          >
+        </div>
       </div>
     </CollapsibleSection>
 
