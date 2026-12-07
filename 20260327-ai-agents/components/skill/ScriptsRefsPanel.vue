@@ -129,27 +129,50 @@ const codeDynamic = `# Statt:    !\`kubectl get pods -o json\`          (kann >1
       <b>4. Plugin-Namespacing:</b> <code>plugin-name:skill-name</code>
     </CollapsibleSection>
 
-    <!-- Quellen (alle abgerufen 2026-12-06):
-         - skill-creator SKILL.md + references/schemas.md (Schema, Ablauf,
-           grading.json, benchmark.json, Trigger-Evals mit 20 Queries,
-           60/40-Split, 3 Läufe je Query):
+    <!-- Quellen:
+         - skill-creator SKILL.md + references/schemas.md, Fassung von
+           claude.ai (Stand 24.11.2026, geprüft 2026-12-07): neue Tests als
+           Fallordner ("Always write new tests this way."), evals.json ist
+           "older format: read it, don't write it", Ordner gewinnt bei
+           gleichem Fallnamen. Die GitHub-Kopien zeigten am 2026-12-07 noch
+           evals.json (letzte Änderung 2026-04):
            https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator
+           https://github.com/anthropics/skills/tree/main/skills/skill-creator
+         - Ablauf, grading.json, benchmark.json, Trigger-Evals mit 20 Queries,
+           60/40-Split, 3 Läufe je Query (abgerufen 2026-12-06): dieselbe SKILL.md
+         - Fallordner-Layout: https://code.claude.com/docs/en/plugin-evals
+           (abgerufen 2026-12-07)
          - Spec, optionale Ordner nur scripts/, references/, assets/:
-           https://agentskills.io/specification
+           https://agentskills.io/specification (abgerufen 2026-12-06)
          - Leitfaden mit evals/evals.json und "assertions":
-           https://agentskills.io/skill-creation/evaluating-skills -->
+           https://agentskills.io/skill-creation/evaluating-skills
+           (unverändert am 2026-12-07) -->
     <CollapsibleSection id="evals" title="Evals — Skills testen" :open="false">
       Evals prüfen, ob ein Skill tut, was er soll. Der
-      <b>skill-creator</b> von Anthropic legt die Testfälle in
-      <code>evals/evals.json</code> im Skill-Verzeichnis ab.
+      <b>skill-creator</b> von Anthropic schreibt neue Testfälle als
+      <b>Fallordner</b> unter <code>evals/</code> im Skill-Verzeichnis, einen
+      Ordner je Test.
       <div class="pill-row">
-        <span class="pill"><code>skill_name</code></span
-        ><span class="pill"><code>evals[].id</code></span
-        ><span class="pill"><code>prompt</code></span
-        ><span class="pill"><code>expected_output</code></span
-        ><span class="pill"><code>files</code></span
-        ><span class="pill"><code>expectations</code></span>
+        <span class="pill"><code>evals/&lt;fall&gt;/</code></span
+        ><span class="pill"><code>prompt.md</code></span
+        ><span class="pill"><code>case.yaml</code></span
+        ><span class="pill"><code>graders/</code></span
+        ><span class="pill"><code>files/</code></span>
       </div>
+      <div class="callout callout-i">
+        <b>Älteres Format: <code>evals/evals.json</code>.</b> Alle Tests in
+        einer Datei (<code>skill_name</code>, <code>evals[].id</code>,
+        <code>prompt</code>, <code>expected_output</code>, <code>files</code>,
+        <code>expectations</code>). Der skill-creator liest sie weiter und führt
+        sie mit den Ordnern zusammen, schreibt sie aber nicht mehr. Hat ein
+        Ordner den Namen eines Eintrags, gewinnt der Ordner. Nur die Fallordner
+        führt <code>claude plugin eval</code> direkt aus.
+      </div>
+      <b>Von <code>evals.json</code> zum Fallordner:</b><br />
+      <code>prompt</code> → Rumpf von <code>prompt.md</code>;
+      <code>expected_output</code> → <code>expected_outcome</code> in
+      <code>case.yaml</code>; <code>files</code> → <code>files/</code>; jede
+      Erwartung → eine Datei in <code>graders/</code>.
       <hr class="sep" />
       <b>Ablauf:</b><br />
       <b>1.</b> Je Testfall starten zwei Subagenten im selben Turn: einer mit
@@ -168,8 +191,8 @@ const codeDynamic = `# Statt:    !\`kubectl get pods -o json\`          (kann >1
       <div class="callout">
         <b>Konvention, kein Standard:</b> Die Spec nennt als optionale Ordner
         nur <code>scripts/</code>, <code>references/</code> und
-        <code>assets/</code>. <code>evals/evals.json</code> beschreibt der
-        Leitfaden auf agentskills.io; dort heißt das letzte Feld
+        <code>assets/</code>. Der Leitfaden auf agentskills.io beschreibt weiter
+        <code>evals/evals.json</code>; dort heißt das letzte Feld
         <code>assertions</code>.
       </div>
     </CollapsibleSection>
@@ -181,9 +204,14 @@ const codeDynamic = `# Statt:    !\`kubectl get pods -o json\`          (kann >1
          - claude plugin eval (ab Claude Code v2.1.269; Grader regex,
            tool_used, tool_order, file_exists, llm, baseline; 3 Läufe je Arm;
            WITH, W/OUT, Δ; CI-Gate): https://code.claude.com/docs/en/plugin-evals
-         - "The two formats aren't interchangeable":
-           https://code.claude.com/docs/en/skills ("neither tool reads the
-           other's case files": https://code.claude.com/docs/en/plugin-evals)
+         - Claude-Code-Doku, Stand 2026-12-07: "The two formats aren't
+           interchangeable" (https://code.claude.com/docs/en/skills) und
+           "neither tool reads the other's case files"
+           (https://code.claude.com/docs/en/plugin-evals). Der skill-creator
+           von claude.ai schreibt inzwischen das Fallordner-Layout der CLI
+           (schemas.md); die Doku nennt das nicht.
+         - skill-creator, Fassung claude.ai (Stand 2026-11-24): "(it does not
+           read evals.json)" zu claude plugin eval, schemas.md
          - NVIDIA: https://docs.nvidia.com/skills/skillevaluator/eval-datasets
          - OpenAI Codex: https://developers.openai.com/blog/eval-skills
          - Copilot Evals (Preview, .eval.yaml):
@@ -210,9 +238,19 @@ const codeDynamic = `# Statt:    !\`kubectl get pods -o json\`          (kann >1
         <tbody>
           <tr>
             <td>skill-creator: Output</td>
-            <td><code>evals/evals.json</code> (<code>expectations</code>)</td>
+            <td>
+              Fallordner <code>evals/&lt;fall&gt;/</code> mit
+              <code>prompt.md</code>, <code>case.yaml</code>,
+              <code>graders/</code>
+            </td>
             <td>Ausgabe mit vs. ohne Skill; Pass-Rate, Zeit, Tokens</td>
             <td>Skill verbessern, Regressionen</td>
+          </tr>
+          <tr>
+            <td>skill-creator: Output (älter)</td>
+            <td><code>evals/evals.json</code> (<code>expectations</code>)</td>
+            <td>wie oben; der skill-creator liest die Datei nur noch</td>
+            <td>bestehende Tests weiter nutzen</td>
           </tr>
           <tr>
             <td>skill-creator: Trigger</td>
@@ -260,9 +298,10 @@ const codeDynamic = `# Statt:    !\`kubectl get pods -o json\`          (kann >1
         </tbody>
       </table>
       <div class="note">
-        Formate sind nicht austauschbar: skill-creator und
-        <code>claude plugin eval</code> lesen die Fälle des jeweils anderen
-        nicht (Claude-Code-Doku). Stand: 06.12.2026.
+        Der skill-creator schreibt inzwischen das Fallordner-Layout, das
+        <code>claude plugin eval</code> liest. <code>evals.json</code> liest nur
+        der skill-creator, die CLI nicht. Die GitHub-Kopien des skill-creator
+        zeigten am 07.12.2026 noch <code>evals.json</code>. Stand: 07.12.2026.
       </div>
     </CollapsibleSection>
   </div>

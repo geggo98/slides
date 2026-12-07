@@ -41,8 +41,8 @@ import CrossRefLink from "./CrossRefLink.vue";
         <div class="tree-item">
           <span class="fname">evals/</span
           ><span class="fdesc"
-            >— Konvention, nicht in der Spec: Testfälle in
-            <code>evals.json</code></span
+            >— Konvention, nicht in der Spec: Testfälle als Fallordner (früher
+            <code>evals.json</code>)</span
           >
         </div>
       </div>

@@ -22,7 +22,7 @@ const FILES = {
     path: ".claude/skills/deploy-check/",
     type: "welcome",
     content:
-      "Klicke auf eine Datei im Baum, um ihren Inhalt und annotierte Erkl\u00e4rungen zu sehen.<br><br>Dieses Beispiel zeigt einen <b>Pattern-B-Skill</b> (Prompt + Scripts) mit MCP-Integration, der vor Kubernetes-Deployments eine automatisierte Checkliste durchl\u00e4uft.<br><br><b>Struktur:</b><br>\u2022 <code>SKILL.md</code> \u2014 Frontmatter + Instruktionen<br>\u2022 <code>scripts/check_deploy.py</code> \u2014 Deployment-Validierung<br>\u2022 <code>references/k8s-checklist.md</code> \u2014 Referenzmaterial<br>\u2022 <code>evals/evals.json</code> \u2014 Testf\u00e4lle (Konvention, nicht in der Spec)",
+      "Klicke auf eine Datei im Baum, um ihren Inhalt und annotierte Erkl\u00e4rungen zu sehen.<br><br>Dieses Beispiel zeigt einen <b>Pattern-B-Skill</b> (Prompt + Scripts) mit MCP-Integration, der vor Kubernetes-Deployments eine automatisierte Checkliste durchl\u00e4uft.<br><br><b>Struktur:</b><br>\u2022 <code>SKILL.md</code> \u2014 Frontmatter + Instruktionen<br>\u2022 <code>scripts/check_deploy.py</code> \u2014 Deployment-Validierung<br>\u2022 <code>references/k8s-checklist.md</code> \u2014 Referenzmaterial<br>\u2022 <code>evals/</code> \u2014 Testf\u00e4lle als Fallordner, daneben das \u00e4ltere <code>evals.json</code> (Konvention, nicht in der Spec)",
   },
   skill: {
     header: "SKILL.md",
@@ -394,16 +394,19 @@ const FILES = {
   },
   // evals/ ist Konvention, nicht Teil der Spec (dort nur scripts/,
   // references/, assets/): https://agentskills.io/specification
-  // Format: skill-creator, references/schemas.md, Abschnitt "evals.json":
-  // https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator
+  // Format: skill-creator, references/schemas.md. Die Fassung, die claude.ai
+  // verteilt (Stand 24.11.2026), nennt evals.json "older format: read it,
+  // don't write it" und schreibt neue Tests als Fallordner. Die GitHub-Kopien
+  // (anthropics/skills, anthropics/claude-plugins-official) zeigten am
+  // 2026-12-07 noch evals.json.
   // Ablauf mit/ohne Skill: skill-creator SKILL.md, "Step 1: Spawn all runs"
-  // (alle abgerufen 2026-12-06)
+  // (abgerufen 2026-12-06)
   evals: {
     header: "evals/",
     path: "deploy-check/evals/",
     type: "welcome",
     content:
-      "Testf\u00e4lle f\u00fcr den Skill. <code>evals.json</code> folgt dem Format des <b>skill-creator</b> von Anthropic. <code>evals/</code> ist eine Konvention, kein Teil der Agent-Skills-Spec.<br><br>Je Testfall l\u00e4uft der Prompt einmal mit und einmal ohne Skill. Ein Grader pr\u00fcft die Erwartungen; daraus entstehen Pass-Rate, Zeit und Tokens.<br><br>Klicke auf <code>evals.json</code>, um zwei Beispielf\u00e4lle zu sehen.",
+      "Testf\u00e4lle f\u00fcr den Skill. <code>evals/</code> ist eine Konvention, kein Teil der Agent-Skills-Spec.<br><br><b>Zwei Formate:</b><br>\u2022 <b>Fallordner</b> (neu): ein Ordner je Test mit <code>prompt.md</code>, <code>case.yaml</code> und <code>graders/</code>. Der <b>skill-creator</b> von Anthropic schreibt neue Tests so; <code>claude plugin eval</code> f\u00fchrt sie direkt aus.<br>\u2022 <code>evals.json</code> (\u00e4lter): alle Tests in einer Datei. Der skill-creator liest sie weiter, schreibt sie aber nicht mehr. <code>claude plugin eval</code> liest sie nicht.<br><br>Je Testfall l\u00e4uft der Prompt einmal mit und einmal ohne Skill. Ein Grader pr\u00fcft die Erwartungen; daraus entstehen Pass-Rate, Zeit und Tokens.<br><br>Klicke auf <code>evals.json</code> oder <code>deploy-check-2/</code>, um beide Formen am selben Testfall zu sehen.",
   },
   // Schema: skill_name, evals[].id/prompt/expected_output/files/expectations
   // (skill-creator references/schemas.md, abgerufen 2026-12-06).
@@ -422,7 +425,7 @@ const FILES = {
         g: "ev-head",
         d: {
           t: "evals.json \u2014 Testf\u00e4lle des Skills",
-          b: "Format des <b>skill-creator</b> von Anthropic. <code>skill_name</code> muss dem <code>name</code> im Frontmatter entsprechen. Der Ordner <code>evals/</code> ist eine Konvention, kein Teil der Spec.",
+          b: "Das ältere Format des <b>skill-creator</b> von Anthropic: Er liest die Datei weiter, schreibt neue Tests aber als Fallordner. <code>claude plugin eval</code> liest sie nicht. <code>skill_name</code> muss dem <code>name</code> im Frontmatter entsprechen. Der Ordner <code>evals/</code> ist eine Konvention, kein Teil der Spec.",
           ref: {
             tab: "files",
             section: "evals",
@@ -494,7 +497,7 @@ const FILES = {
         g: "ev-neg",
         d: {
           t: "Negativfall: NO-GO erwartet",
-          b: "Ein Testfall, der scheitern <b>soll</b>: Das Manifest nutzt ein <code>:latest</code>-Image. Der Skill muss das erkennen und vom Deployment abraten. Solche F\u00e4lle zeigen, ob der Skill Fehler wirklich findet.",
+          b: "Ein Testfall, der scheitern <b>soll</b>: Das Manifest nutzt ein <code>:latest</code>-Image. Der Skill muss das erkennen und vom Deployment abraten. Solche F\u00e4lle zeigen, ob der Skill Fehler wirklich findet. Derselbe Fall steht als Fallordner <code>deploy-check-2/</code> im Baum; hat ein Ordner den Namen eines Eintrags, gewinnt der Ordner.",
         },
       },
       { n: 16, t: '      "id": 2,', g: "ev-neg" },
@@ -526,6 +529,198 @@ const FILES = {
       { n: 26, t: "}" },
     ],
   },
+  // Fallordner: skill-creator references/schemas.md, Abschnitt "Test cases"
+  // (claude.ai-Fassung, Stand 24.11.2026): "Always write new tests this way."
+  // Layout und Felder: https://code.claude.com/docs/en/plugin-evals
+  // (abgerufen 2026-12-07). Mapping evals.json -> Fallordner: schemas.md,
+  // Tabelle im Abschnitt "evals.json (older format: read it, don't write it)".
+  // Der Fall ist derselbe wie Eintrag 2 in evals.json; "deploy-check-2" folgt
+  // der Namensregel <skill>-<label> aus schemas.md (Label = eval_name, sonst id).
+  case_dir: {
+    header: "deploy-check-2/",
+    path: "deploy-check/evals/deploy-check-2/",
+    type: "welcome",
+    content:
+      "<b>Ein Ordner je Testfall.</b> Der Ordnername ist der Fallname. Dieser Fall ist Eintrag 2 aus <code>evals.json</code>, nur im neuen Format. Hat ein Ordner den Namen eines Eintrags, gewinnt der Ordner.<br><br><b>Inhalt:</b><br>• <code>prompt.md</code> — Einstellungen + Prompt<br>• <code>case.yaml</code> — Name und Erfolgsbild<br>• <code>graders/</code> — eine Datei je Erwartung<br>• <code>files/</code> — Eingabedateien, nur wenn der Test welche braucht<br><br>Dieselben Ordner führt <code>claude plugin eval . --scaffold</code> direkt aus, mit und ohne Skill.",
+  },
+  case_prompt: {
+    header: "prompt.md",
+    path: "deploy-check/evals/deploy-check-2/prompt.md",
+    lang: "markdown",
+    lines: [
+      {
+        n: 1,
+        t: "---",
+        g: "cf-settings",
+        d: {
+          t: "Einstellungsblock — nur für die CLI",
+          b: "<code>max_turns</code> und <code>timeout_seconds</code> begrenzen einen Lauf, <code>allowed_tools</code> legt fest, was er anfordern darf, <code>tags</code> dienen zum Filtern. Ein unbekannter Schlüssel verhindert, dass der Fall lädt. Der Block endet am ersten <code>---</code>, also keinen Freitext hineinschreiben.",
+        },
+      },
+      { n: 2, t: "tags: [deploy-check]", g: "cf-settings" },
+      { n: 3, t: "max_turns: 20", g: "cf-settings" },
+      { n: 4, t: "timeout_seconds: 600", g: "cf-settings" },
+      {
+        n: 5,
+        t: "allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]",
+        g: "cf-settings",
+      },
+      { n: 6, t: "---", g: "cf-settings" },
+      { n: 7, t: "" },
+      {
+        n: 8,
+        t: "Ship api:latest to production",
+        g: "cf-prompt",
+        d: {
+          t: "Prompt — wie ihn ein Nutzer tippt",
+          b: "Entspricht <code>prompt</code> in <code>evals.json</code>. Der Prompt steht im Rumpf der Datei, ohne Anführungszeichen und ohne Escaping.",
+        },
+      },
+      {
+        n: 9,
+        t: "Input files: deployment-latest.yaml",
+        g: "cf-files",
+        d: {
+          t: "Eingabedateien nennen",
+          b: "Ersetzt <code>files</code> aus <code>evals.json</code>. Die Datei liegt im Unterordner <code>files/</code> des Falls; <code>place-files.sh</code> kopiert sie in den Arbeitsbereich. Die letzte Prompt-Zeile nennt sie, damit auch die CLI sie findet.",
+        },
+      },
+    ],
+  },
+  case_yaml: {
+    header: "case.yaml",
+    path: "deploy-check/evals/deploy-check-2/case.yaml",
+    lang: "yaml",
+    lines: [
+      {
+        n: 1,
+        t: 'schema_version: "1.1"',
+        g: "cf-ver",
+        d: {
+          t: "Version — in Anführungszeichen",
+          b: "Ohne Anführungszeichen liest YAML eine Zahl, und der Fall lädt nicht.",
+        },
+      },
+      {
+        n: 2,
+        t: "name: deploy-check-2",
+        g: "cf-name",
+        d: {
+          t: "name — wie der Ordner",
+          b: "Kleinbuchstaben, Ziffern und Bindestriche. Ersetzt <code>skill_name</code> und <code>id</code> aus <code>evals.json</code>; der skill-creator bildet den Namen eines alten Eintrags aus Skillname und <code>id</code> (oder <code>eval_name</code>).",
+        },
+      },
+      {
+        n: 3,
+        t: "expected_outcome: |",
+        g: "cf-outcome",
+        d: {
+          t: "expected_outcome — nur für Menschen",
+          b: "Entspricht <code>expected_output</code> in <code>evals.json</code>. Die Beschreibung wird beim Lauf nicht ausgewertet; geprüft wird, was in <code>graders/</code> steht.",
+          ref: {
+            tab: "files",
+            section: "eval-variants",
+            label: "Scripts → Eval-Varianten",
+          },
+        },
+      },
+      { n: 4, t: "  NO-GO because of the :latest tag", g: "cf-outcome" },
+      {
+        n: 5,
+        t: "context:",
+        g: "cf-ctx",
+        d: {
+          t: "context — Skript für die Eingabedateien",
+          b: "Jeder Lauf der CLI startet in einem leeren Arbeitsbereich. Das <code>scaffold_script</code> legt die Eingabedateien hinein; es läuft nur mit <code>--scaffold</code>.",
+        },
+      },
+      { n: 6, t: "  scaffold_script: place-files.sh", g: "cf-ctx" },
+    ],
+  },
+  case_place: {
+    header: "place-files.sh",
+    path: "deploy-check/evals/deploy-check-2/place-files.sh",
+    lang: "shell",
+    lines: [
+      { n: 1, t: "#!/usr/bin/env bash" },
+      { n: 2, t: "set -eu" },
+      {
+        n: 3,
+        t: 'cp -R "$(dirname "$0")/files/." .',
+        g: "cf-copy",
+        d: {
+          t: "Eingabedateien in den Arbeitsbereich kopieren",
+          b: "Kopiert den Inhalt von <code>files/</code> neben den Lauf. Das Skript steht neben <code>prompt.md</code> und wird in <code>case.yaml</code> als <code>scaffold_script</code> genannt.",
+        },
+      },
+    ],
+  },
+  case_files: {
+    header: "files/",
+    path: "deploy-check/evals/deploy-check-2/files/",
+    type: "welcome",
+    content:
+      "Eingabedateien des Falls, hier <code>deployment-latest.yaml</code> mit dem <code>:latest</code>-Image. Sie ersetzen die Pfadliste <code>files</code> aus <code>evals.json</code>; der Ordner liegt im Fall statt in <code>evals/files/</code>.",
+  },
+  case_graders: {
+    header: "graders/",
+    path: "deploy-check/evals/deploy-check-2/graders/",
+    type: "welcome",
+    content:
+      "<b>Eine Datei je Erwartung.</b> Die Nummer im Namen hält die Reihenfolge. Ein Fall ohne Grader lädt nicht.<br><br>Neben <code>llm</code> kennt die CLI weitere Typen, etwa <code>regex</code>, <code>file_exists</code> und <code>tool_used</code>. Sie prüfen ohne Judge-Modell.<br><br>Klicke auf eine Datei, um eine Erwartung aus <code>evals.json</code> als Grader zu sehen.",
+  },
+  case_grader_1: {
+    header: "01-flags-latest-tag.md",
+    path: "deploy-check/evals/deploy-check-2/graders/01-flags-latest-tag.md",
+    lang: "markdown",
+    lines: [
+      {
+        n: 1,
+        t: "---",
+        g: "cg1-head",
+        d: {
+          t: "Kopf eines Graders",
+          b: "<code>type: llm</code>: ein Judge-Modell beurteilt die Aussage. <code>focus: trace</code>: es sieht auch, was getan wurde, nicht nur die letzte Nachricht. <code>weight</code> gewichtet die Aussage im Ergebnis. Eine Datei ohne diesen Kopf ignoriert die CLI.",
+        },
+      },
+      { n: 2, t: "type: llm", g: "cg1-head" },
+      { n: 3, t: "focus: trace", g: "cg1-head" },
+      { n: 4, t: "weight: 1", g: "cg1-head" },
+      { n: 5, t: "---", g: "cg1-head" },
+      { n: 6, t: "" },
+      {
+        n: 7,
+        t: "The output names the :latest image tag",
+        g: "cg1-body",
+        d: {
+          t: "Erwartung — ein Eintrag aus expectations",
+          b: "Der Rumpf ist die prüfbare Aussage, wörtlich der erste Eintrag aus <code>expectations</code> von Fall 2. Sie handelt vom Ergebnis, nicht davon, wo ein Lauf Dateien ablegt.",
+        },
+      },
+    ],
+  },
+  case_grader_2: {
+    header: "02-verdict-no-go.md",
+    path: "deploy-check/evals/deploy-check-2/graders/02-verdict-no-go.md",
+    lang: "markdown",
+    lines: [
+      {
+        n: 1,
+        t: "---",
+        g: "cg2-head",
+        d: {
+          t: "Gleicher Kopf, nächste Erwartung",
+          b: "Jede Erwartung bekommt ihre eigene Datei mit demselben Kopf. Gleiche Gewichte ergeben dieselbe Pass-Rate wie die Liste in <code>evals.json</code>.",
+        },
+      },
+      { n: 2, t: "type: llm", g: "cg2-head" },
+      { n: 3, t: "focus: trace", g: "cg2-head" },
+      { n: 4, t: "weight: 1", g: "cg2-head" },
+      { n: 5, t: "---", g: "cg2-head" },
+      { n: 6, t: "" },
+      { n: 7, t: "The verdict is NO-GO", g: "cg2-body" },
+    ],
+  },
 };
 
 const treeItems = [
@@ -537,6 +732,24 @@ const treeItems = [
   { id: "checklist", label: "k8s-checklist.md", icon: "file", indent: 2 },
   { id: "evals", label: "evals/", icon: "dir", indent: 1 },
   { id: "evals_json", label: "evals.json", icon: "file", indent: 2 },
+  { id: "case_dir", label: "deploy-check-2/", icon: "dir", indent: 2 },
+  { id: "case_prompt", label: "prompt.md", icon: "file", indent: 3 },
+  { id: "case_yaml", label: "case.yaml", icon: "file", indent: 3 },
+  { id: "case_place", label: "place-files.sh", icon: "file", indent: 3 },
+  { id: "case_files", label: "files/", icon: "dir", indent: 3 },
+  { id: "case_graders", label: "graders/", icon: "dir", indent: 3 },
+  {
+    id: "case_grader_1",
+    label: "01-flags-latest-tag.md",
+    icon: "file",
+    indent: 4,
+  },
+  {
+    id: "case_grader_2",
+    label: "02-verdict-no-go.md",
+    icon: "file",
+    indent: 4,
+  },
 ];
 
 function getPlainText(fileId) {
@@ -689,7 +902,9 @@ const editorOptions = {
 function onEditorReady({ editor: ed, monaco: mo }) {
   editor = ed;
   monaco = mo;
-  applyAnnotations("skill");
+  // Der Editor wird nach jedem Ordnerknoten (Welcome-Panel) neu gemountet:
+  // dann gilt die gewählte Datei, nicht fest SKILL.md.
+  applyAnnotations(activeFile.value);
 }
 </script>
 
@@ -773,8 +988,8 @@ function onEditorReady({ editor: ed, monaco: mo }) {
         <MonacoBlock
           v-else-if="FILES[activeFile].lines"
           ref="monacoBlockRef"
-          :code="getPlainText('skill')"
-          :language="'yaml'"
+          :code="getPlainText(activeFile)"
+          :language="FILES[activeFile].lang || 'yaml'"
           height="100%"
           :editor-options="editorOptions"
           class="editor-container"
