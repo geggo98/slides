@@ -1220,6 +1220,7 @@ export type Lab =
   | "Tencent"
   | "Thinking Machines"
   | "Baidu"
+  | "Amazon"
   | "Cursor"
   | "Andere";
 
@@ -1245,6 +1246,8 @@ const LAB_PREFIXES: ReadonlyArray<readonly [string, Lab]> = [
   ["inkling", "Thinking Machines"],
   // Seit AA 30.11.2026 im Chart (ERNIE 5.5 Flash Preview).
   ["ernie-", "Baidu"],
+  // Seit AA 07.12.2026 im Chart (Amazon Ergo, `modelCreatorName` „Amazon“).
+  ["amazon-", "Amazon"],
   ["qwen", "Alibaba"],
   ["composer-", "Cursor"],
 ];

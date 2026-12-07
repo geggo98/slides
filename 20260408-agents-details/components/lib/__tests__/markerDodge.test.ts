@@ -190,8 +190,10 @@ describe("Marker-Entzerrung", () => {
     // Kontingent fast auf gemini-4-carbon. Am 16.11.2026 kostete Carbon bei AA
     // 4,80 € statt 6,79 €, die Liste war leer. Seit 23.11.2026 steht Carbon
     // wieder bei 6,79 € (Listenpreis 4/20 statt 2/10 USD), Opus mit
-    // Kontingent bei 7,03 €: Carbon weicht wieder aus. Jeder andere feste
-    // Marker bleibt, wo er war.
+    // Kontingent bei 7,03 €: Carbon weicht wieder aus. Seit 07.12.2026 reicht
+    // die Kostenachse nur noch bis 30 € (`AA_COST_SCALE`); die beiden liegen
+    // damit weit genug auseinander, kein fester Marker weicht mehr aus. Jeder
+    // feste Marker bleibt, wo er war.
     const aus = run(haupt("aa-cost", false)).pos;
     const an = run(haupt("aa-cost", true)).pos;
     const bewegt = VARIANTS["aa-cost"].pts
@@ -201,7 +203,7 @@ describe("Marker-Entzerrung", () => {
           JSON.stringify(an.get(p.label)) !== JSON.stringify(aus.get(p.label)),
       )
       .map((p) => p.label);
-    expect(bewegt).toStrictEqual(["gemini-4-carbon"]);
+    expect(bewegt).toStrictEqual([]);
   });
 
   // `yieldFixed` gilt auch, wenn ein Preset gewählt ist (`chartGeometry`
@@ -329,12 +331,16 @@ describe("Marker-Entzerrung", () => {
         "Hauptfolie aa-cost mit Kontingent": [
           "claude-opus-5.5",
           "ernie-5.5-flash",
-          "gemini-4-carbon",
           "glm-5.3-flash",
           "inkling-2-small",
           "qwen3.8-flash-next",
         ],
-        "Hauptfolie aa-speed": [],
+        "Hauptfolie aa-speed": [
+          "amazon-ergo",
+          "glm-5.3-flash",
+          "mimo-v2.6-pro",
+          "muse-ember",
+        ],
         "Historie 0710": [],
         "Historie 0722": [
           "gpt-5.6-terra",
