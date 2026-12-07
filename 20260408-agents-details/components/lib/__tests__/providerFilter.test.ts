@@ -200,7 +200,8 @@ describe("Menü-Einträge", () => {
     expect(toolHas("jetbrains-ai", "gemini-3.5-flash")).toBe(false);
     expect(toolHas("windsurf", "gemini-3.8-flash")).toBe(true);
     expect(toolHas("cursor", "glm-5.3-flash")).toBe(true);
-    expect(toolHas("cursor", "gpt-6-astra")).toBe(false);
+    // Seit dem Katalog vom 07.12.2026 führt Cursor die GPT-6-Familie.
+    expect(toolHas("cursor", "gpt-6-astra")).toBe(true);
     expect(toolHas("windsurf", "gpt-6-astra")).toBe(true);
     expect(toolHas("windsurf", "muse-wonder")).toBe(false);
     expect(toolHas("jetbrains-ai", "claude-opus-5.5")).toBe(true);

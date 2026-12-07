@@ -456,7 +456,8 @@ describe("Werkzeug-Kataloge in den AA-Ansichten", () => {
     expect(presetModels("windsurf", AA_COST)).toContain("gpt-6.1-terra");
     expect(presetModels("windsurf", AA_COST)).not.toContain("muse-wonder");
     expect(presetModels("cursor", AA_COST)).toContain("claude-sonnet-5.5");
-    expect(presetModels("cursor", AA_COST)).not.toContain("gpt-6.2-astra");
+    // Seit dem Katalog vom 07.12.2026 führt Cursor auch GPT-6.2 Astra.
+    expect(presetModels("cursor", AA_COST)).toContain("gpt-6.2-astra");
     // JetBrains AI führt seit dem Katalog vom 28.10. auch GPT-6 und Opus 5.5
     // des aktuellen Felds. claude-fable-5.1 fehlt seit 16.11.2026: AA führt es
     // nicht mehr in v5 (am 09.11. gemessen mit 49,2), es steht nur noch als

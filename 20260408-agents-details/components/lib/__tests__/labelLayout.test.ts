@@ -240,12 +240,13 @@ describe("Hauptfolie (pareto-heute) — Default ohne Überschneidung", () => {
   });
 
   // Stand 16.11.2026 (aa-cost). Ändert sich die Liste mit einem neuen Board,
+  // 07.12.2026: gemini-4-carbon trägt wieder ein Label; geändert hat sich
+  // das mit dem Cursor-Katalog vom 07.12.2026, nicht mit dem AA-Stand.
   // ist das ein Befund für den PR, kein Fehler: `vitest -u` und hinsehen.
   it("lässt im Default nur diese Punkte namenlos", () => {
     const { layout } = pareto(false);
     expect(layout.dropped).toMatchInlineSnapshot(`
       [
-        "gemini-4-carbon",
         "deepseek-v4.1-flash-1017",
         "ernie-5.5-flash",
         "qwen3.8-flash-next",

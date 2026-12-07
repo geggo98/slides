@@ -2063,9 +2063,11 @@ ist die Eskalations-Frage der Folie. Allein der letzte Schritt (gpt-6.2-astra
 gpt-6.2-astra und gpt-6.2-sol stehen seit 23.11. im AA-Stand. Bei Astra
 liegen unter Max die Stufen xhigh (61,8 bei 2,21 €) und high (60,3 bei
 1,82 €); xhigh kostet also knapp zwei Drittel von Max für knapp einen halben
-Punkt weniger. Von den Produkten führt sie bisher nur Junie (Release-Notes
-18.11.: „GPT 6.2 Astra and GPT 6.2 Sol support“); Cursor und Windsurf
-listen sie auch am 07.12. noch nicht (Katalogstand 23.11. bzw. 30.11.). Ob sie allgemein verfügbar sind, ist nicht nachgeprüft.
+Punkt weniger. Von den Produkten führen sie Junie (Release-Notes 18.11.:
+„GPT 6.2 Astra and GPT 6.2 Sol support“) und seit 07.12. Cursor
+(Modellseite, Abschnitt „Model pricing“: „GPT-6.2 Astra (OpenAI): input
+$8/M“); Windsurf listet sie am 07.12. noch nicht (Katalogstand 30.11.).
+Ob sie allgemein verfügbar sind, ist nicht nachgeprüft.
 
 claude-fable-5.2 steht seit 16.11. im AA-Stand. Das Chart nimmt je Modell die Stufe
 mit dem höchsten Index; darunter liegen xhigh (62,2 bei 12,99 €), high
@@ -2076,8 +2078,8 @@ Verfügbar ist das Modell laut den Produktkatalogen in Cursor
 09.11.); eine Ankündigung des Herstellers ist nicht nachgeprüft.
 
 Neu im Chart am 07.12.: amazon-ergo von Amazon (bei AA „Amazon Ergo“, 38,0
-bei 1,47 €, 337 tok/s), minimax-m4 (46,7 bei 1,52 €, 149 tok/s) und glm-5.4
-(Stufe Max, 41,7 bei 4,45 €, 100 tok/s). step-5 heißt bei AA jetzt „Step 5“
+bei 1,47 €, 337 tok/s), minimax-m4 (46,7 bei 1,52 €, 144 tok/s) und glm-5.4
+(Stufe Max, 41,7 bei 4,45 €, 99 tok/s). step-5 heißt bei AA jetzt „Step 5“
 statt „Step 5 Preview“ und ist neu gemessen: 40,4 bei 1,29 € statt 28,5 bei
 3,45 €. Alle vier sind in der Kostenansicht von gpt-6.1-terra (0,84 €,
 51,4) dominiert. amazon-ergo steht auf der Tempofront (siehe unten); kein
@@ -2092,7 +2094,7 @@ Preview“, 31,3 bei 1,00 €, 186 tok/s). Es ist von claude-haiku-5.5 dominiert
 Weggefallen ist am 30.11. kein Modell.
 
 Neu im Chart am 23.11.: gpt-6.2-sol, gpt-6.2-astra und gemini-4-neon
-(Stufe xhigh, heute 61,5 bei 5,65 €, 97 tok/s; high 59,8 bei 3,28 €). Weg
+(Stufe xhigh, heute 61,5 bei 5,65 €, 96 tok/s; high 59,8 bei 3,28 €). Weg
 sind seitdem gpt-6-astra, gpt-6.1-sol und gemini-3.8-flash: AA führt sie
 nicht mehr (am 16.11. gemessen mit 56,9 bei 5,47 €, 54,6 bei 1,11 € und
 30,8 bei 6,80 €). Die Produkte führen sie weiter; in ihren Presets stehen
@@ -2104,8 +2106,9 @@ qwen3.8-max, Fable 5.1 steht in den Presets ebenso umgerechnet (≈ 51,5 bei
 gemini-4-neon ist von gpt-6.2-astra dominiert (billiger und besser) und
 steht nicht auf der Marktfront. Cursor (Modellseite 23.11.), Windsurf (vier
 Stufen Low bis XHigh) und Junie (Release-Notes 19.11.: „Gemini 4 Neon
-support“) führen es; bei Cursor und Windsurf, die GPT-6.2 noch nicht
-führen, steht es auf der Kostenleiter. Eine Freigabe durch Google ist nicht
+support“) führen es; bei Windsurf, das GPT-6.2 noch nicht führt, steht es
+auf der Kostenleiter. Bei Cursor stand es dort bis 30.11.; seit dem
+Katalog vom 07.12. verdrängt es gpt-6.2-astra. Eine Freigabe durch Google ist nicht
 nachgeprüft.
 
 gemini-4-carbon stand vom 31.10. bis 16.11. auf der Kostenfront; seit 23.11.
@@ -2127,14 +2130,14 @@ fast gleichem Index. Einen Grund nennt die Seite nicht. Es
 steht in den Katalogen von Cursor, Windsurf und Junie (Windsurf:
 Low/Medium/High); ob es allgemein verfügbar ist, ist nicht nachgeprüft.
 
-Ansicht „Tempo“: Front nach Output-Tokens/s — muse-ember 343 →
-amazon-ergo 337 → gemini-4-hydrogen 169 → claude-sonnet-5.5 142 →
+Ansicht „Tempo“: Front nach Output-Tokens/s — muse-ember 340 →
+amazon-ergo 337 → gemini-4-hydrogen 170 → claude-sonnet-5.5 141 →
 claude-opus-5.5 116 → claude-fable-5.2 111. Seit 07.12. verdrängt
 amazon-ergo (neu, 38,0) claude-haiku-5.5 (254 tok/s, 36,5): schneller und
 besser. Die übrigen Sprossen sind dieselben wie seit 16.11. Die Index-Achse
 reicht seit 23.11. von 18 bis 74 statt 22 bis 68, weil Hydrogen und
 Sonnet 5.5 damals fast aufeinander lagen. Seit 30.11. liegen sie weiter
-auseinander (jetzt 169 und 142 tok/s).
+auseinander (jetzt 170 und 141 tok/s).
 AA misst Tempo seit 03.11. anders (Methodik 3.0.0): nicht mehr der Median
 eines Profils mit 10 000 Input-Tokens über 72 Stunden, sondern der
 Durchschnitt aller Lastprofile über 5 Tage, bis hin zu agentischen
@@ -2148,54 +2151,60 @@ Stand der neuen Methode bewegen sich einzelne Werte deutlich: vom 23.11. zum
 75, muse-ember 443 → 360, Hydrogen 157 → 175), vom 30.11. zum 07.12. um bis
 zu rund 17 % (qwen4-max 81 → 95 tok/s, mimo-v2.6-pro 49 → 57,
 deepseek-v4.1-flash-1017 175 → 202, ernie-5.5-flash 186 → 164, gpt-6-luna
-142 → 154, Sonnet 5.5 153 → 142). Ohne Tempo-Wert fehlt nur noch
+142 → 154, Sonnet 5.5 153 → 142). Ein zweiter Abruf am 07.12. (16:05
+statt 15:07 UTC) änderte nur Tempowerte, um höchstens 3,4 %
+(minimax-m4 149 → 144, minimax-m3.1-flash 147 → 143, mistral-large-4
+108 → 110); Index, Kosten und Fronten blieben gleich. Ohne Tempo-Wert fehlt nur noch
 ling-3.1-flash-1019; qwen4-max hat seit 23.11. einen (jetzt 95 tok/s),
-mistral-large-4 hat 108 tok/s. Der
+mistral-large-4 hat 110 tok/s. Der
 Schalter „Tempo als Größe“
 legt die Geschwindigkeit als Halo um die Marker der Kostenansicht.
 Attribution: AA verlangt den Link, er steht in der Fußzeile.
 
-DESIGNARENA (Board „Overall Agentic“, Stand 30.11.2026) ist die zweite
+DESIGNARENA (Board „Overall Agentic“, Stand 07.12.2026) ist die zweite
 Meinung: keine Benchmark-Aufgaben, sondern Blind-Duelle. Menschen sehen
 zwei Ergebnisse derselben Design- bzw. Agentic-Aufgabe (Website, App,
 Spiel) und wählen das bessere; daraus ein Bradley-Terry-Elo, Start 1200,
-369 000 Stimmen. Das sind rund 2 800 weniger als am 23.11.: Bei vielen
-älteren Modellen zählt die Seite jetzt weniger Duelle, einen Grund nennt
-sie nicht. Das misst Gefallen und Gesamteindruck, nicht
-Korrektheit — wo AA und DesignArena sich einig sind, ist die Aussage
-belastbarer als jede für sich.
+379 000 Stimmen (rund 9 500 mehr als am 30.11.). Das misst Gefallen und
+Gesamteindruck, nicht Korrektheit — wo AA und DesignArena sich einig
+sind, ist die Aussage belastbarer als jede für sich.
 
 Ansicht „Design-Elo × Preis“: x ist der LISTENPREIS je 1M Token, 3 Teile
 Input zu 1 Teil Output gemischt, wie DesignArena selbst rechnet — in USD,
 nicht umgerechnet. Das ist ein Preisschild, kein Verbrauch pro Aufgabe:
-ein gesprächiges Modell steht hier zu billig. Elo ≥ 1200, 40 Modelle.
-Front: hy4-flash 0,12 $ (1245) → minimax-m3.1-flash 0,26 $ (1252) →
-inkling-2-small 0,48 $ (1319) → qwen4-max 2,25 $ (1365) →
-gpt-6.1-sol 4 $ (1372) → claude-opus-5.5 8 $ (1454). Auffällig gegen AA:
-die billigen chinesischen Modelle (Tencent, MiniMax, Qwen) stehen hier weit
-vorn. An der Spitze liegen Opus 5.5 (Stufe high) und GPT-6.1 Sol (max).
-hy4-flash (Tencent, „Hy4 Flash (Direct)“) ist seit 30.11. neu auf dem Board
-(257 Duelle) und verdrängt unten glm-5.3-flash (1236 bei 0,24 $): billiger
-und besser. Die übrigen Front-Modelle liegen 2 bis 3 Punkte tiefer als am
-23.11., die Reihenfolge ist dieselbe. Ebenfalls neu und dominiert:
-gemini-4-neon (1323 bei 6 $). claude-haiku-5.5 (jetzt genau 1200) steht
-erstmals über dem Boden, glm-5.2 (1199) fällt darunter. hy4 fiel von 1312
-auf 1273, qwen3.8-max von 1318 auf 1300; beide haben erst rund 300 Duelle.
+ein gesprächiges Modell steht hier zu billig. Elo ≥ 1200, 42 Modelle.
+Front: hy4-flash 0,12 $ (1232) → glm-5.3-flash 0,24 $ (1246) →
+minimax-m3.1-flash 0,26 $ (1253) → inkling-2-small 0,48 $ (1318) →
+qwen4-max 2,25 $ (1362) → gpt-6.1-sol 4 $ (1371) → claude-opus-5.5 8 $
+(1454). Auffällig gegen AA: die billigen chinesischen Modelle (Tencent,
+MiniMax, Qwen) stehen hier weit vorn. An der Spitze liegen Opus 5.5
+(Stufe high) und GPT-6.1 Sol (max).
+Seit 07.12. steht glm-5.3-flash wieder auf der Front: Es stieg von 1236
+auf 1246, hy4-flash fiel von 1245 auf 1232 (jetzt 456 Duelle). hy4-flash
+bleibt die billigste Sprosse, ist aber nicht mehr besser. Neu auf dem
+Board und dominiert: minimax-m4 (1281 bei 1,38 $), glm-5.4 (1271 bei
+2,15 $) und „Hy4 (Direct)“ von Tencent (1293 bei 1,25 $, 232 Duelle), das
+jetzt unter dem Label hy4 steht; der ältere Eintrag „Hy4“ fiel von 1273
+auf 1249. „Muse Wonder Full“ (1291) hat keinen Preis und steht nur in der
+Tempoansicht, qwen4-35b-a3b (1191) liegt unter dem Boden.
+claude-haiku-5.5 fällt von 1200 auf 1196 wieder unter den Boden, glm-5.2
+steigt von 1199 auf 1200 darüber.
 
 Ansicht „Design-Elo × Tempo“: Ø Zeit einer Generierung. Seit 16.11.
-führt DesignArena sie für fast jedes Modell, seit 30.11. für alle 102 —
-0 der 40 Modelle der Preisansicht haben keine. Deshalb gilt jetzt derselbe Boden wie beim
-Preis, Elo ≥ 1200. Front: gpt-6-sol 7,9 min (1218) →
-deepseek-v4.1-flash 9,0 min (1295) → claude-opus-5.5 14,3 min (1454).
-Dieselben Modelle wie am 23.11.
+führt DesignArena sie für fast jedes Modell, seit 30.11. für alle (am
+07.12. 107) — 0 der 42 Modelle der Preisansicht haben keine. Deshalb gilt
+jetzt derselbe Boden wie beim Preis, Elo ≥ 1200. Front:
+gpt-6-sol 8,2 min (1216) → deepseek-v4.1-flash 9,0 min (1294) →
+claude-opus-5.5 14,3 min (1454). Dieselben Modelle wie seit 23.11.; muse-wonder-full
+(24,9 min, 1291) ist von Opus 5.5 dominiert.
 Vorsicht beim Vergleich: Die 28 Modelle, die schon am 09.11. eine Zeit
-hatten, stehen jetzt im Median rund 4-mal so lang da (1,4- bis 75-mal);
-claude-fable-5 etwa 12,2 statt 4,0 min. Einen Grund nennt die Seite
-nicht. Die Zeiten taugen also nur innerhalb dieses Stands, nicht gegen
-frühere Folienstände.
+hatten, standen am 30.11. im Median rund 4-mal so lang da (1,4- bis
+75-mal); claude-fable-5 etwa 12,2 statt 4,0 min. Einen Grund nennt die
+Seite nicht. Die Zeiten taugen also nur innerhalb dieses Stands, nicht
+gegen frühere Folienstände.
 
-PRODUKT-AUSWAHL (Anbieter-Menü; Kataloge von Cursor und Junie vom
-23.11.2026, Windsurf vom 30.11.2026, JetBrains AI vom 28.10.2026, AA-Stand
+PRODUKT-AUSWAHL (Anbieter-Menü; Kataloge von Cursor vom 07.12.2026,
+Junie vom 23.11.2026, Windsurf vom 30.11.2026, JetBrains AI vom 28.10.2026, AA-Stand
 07.12.2026). Der Zweck: Wer ein Produkt hat, will wissen, welche SEINER
 Modelle sich lohnen und wann es ein strikt besseres gibt. Ein Produkt
 zeigt deshalb alle seine Modelle mit Wert — auch ältere, die AA nicht mehr
@@ -2210,7 +2219,7 @@ Kostenansicht, die vier Produkte:
 - JetBrains AI (25 von 42, fünf Sprossen): gpt-5-mini 0,12 € (≈ 8,1) → gpt-6-luna 0,13 € (27,9) → gpt-6.1-sol 1,32 € (≈ 40,7) → claude-sonnet-5.5 8,78 € (54,7) → claude-opus-5.5 8,79 € (59,1). AA führt gpt-6.1-sol seit 23.11. nicht mehr; auf der Leiter steht es deshalb mit seinem umgerechneten v4-Wert, knapp 14 Punkte unter der letzten Messung (54,6). Damit kommt Sonnet 5.5, einen Cent billiger als Opus 5.5, als eigene Sprosse dazu. Die Leiter unterschätzt hier also das OpenAI-Modell, die Aussage „bis Opus 5.5“ bleibt. Die Spitze, gpt-6.2-astra und claude-fable-5.2, führt JetBrains nicht.
 - Junie (20 von 20): gpt-6-luna 0,13 € (27,9) → gpt-6.1-terra-non-reasoning 0,20 € (30,5) → gpt-6.1-terra 0,84 € (51,4) → gpt-6.2-sol 0,89 € (57,3) → gpt-6.2-astra 3,50 € (62,2) → claude-fable-5.2 23,25 € (64,8). Seit 23.11. neu belegt: GPT 6.2 Astra und GPT 6.2 Sol (Release-Notes 18.11.) sowie Gemini 4 Neon (19.11.). Junie führt damit als einziges Produkt dieselbe Spitze wie der Markt; gpt-6.2-astra verdrängt Carbon, gpt-6.2-sol ersetzt gpt-6.1-sol. Alle 20 Modelle haben einen Kostenwert.
 - Windsurf (38 von 57): gpt-6-luna 0,13 € (27,9) → gpt-6.1-terra-non-reasoning 0,20 € (30,5) → claude-haiku-5.5 0,36 € (36,5) → gpt-6.1-terra 0,84 € (51,4) → gemini-4-neon 5,65 € (61,5) → claude-fable-5.2 23,25 € (64,8). Die Modellseite führt seit dem Abruf vom 30.11. Windsurfs eigenes SWE-2.1, als SWE-2.1 und SWE-2.1 Ultrafast in je sechs Varianten (285 Einträge, 57 Familien; die Seite nennt weiter „as of November 9, 2026“). AA misst SWE-2.1 nicht, die Leiter bleibt dieselbe. Seit 23.11. verdrängt Gemini 4 Neon claude-opus-5.5 von der Leiter. gpt-6.1-sol und gpt-6-astra fallen heraus, weil AA sie nicht mehr misst: umgerechnet (≈ 40,7 und ≈ 41,6) liegen beide unter gpt-6.1-terra. Ebenso glm-5.3 seit 07.12. (≈ 33,3 bei 3,43 €).
-- Cursor (40 von 58): gpt-5-mini 0,12 € (≈ 8,1) → gpt-5.6-luna 0,36 € (≈ 26,9) → claude-haiku-5.5 0,36 € (36,5) → gemini-4-hydrogen 2,77 € (54,1) → gemini-4-neon 5,65 € (61,5) → claude-fable-5.2 23,25 € (64,8). Seit 23.11. führt Cursor Gemini 4 Neon; es verdrängt gemini-4-carbon. gpt-5.6-luna (≈ 26,9) steht seit 07.12. wieder auf der Leiter: Der neu gefittete Kostenfaktor setzt es auf 0,356 € statt 0,37 €, knapp unter Haiku 5.5 (0,360 €). Das ist eine Folge der Umrechnung, keine Messung. glm-5.3 (≈ 33,3 bei 3,43 €) ist seit 07.12. umgerechnet und dominiert.
+- Cursor (47 von 65): gpt-5-mini 0,12 € (≈ 8,1) → gpt-6-luna 0,13 € (27,9) → gpt-6.1-terra-non-reasoning 0,20 € (30,5) → claude-haiku-5.5 0,36 € (36,5) → gpt-6.1-terra 0,84 € (51,4) → gpt-6.2-sol 0,89 € (57,3) → gpt-6.2-astra 3,50 € (62,2) → claude-fable-5.2 23,25 € (64,8). Seit 07.12. führt Cursor die GPT-6-Familie (Modellseite vom 07.12., Abschnitt „Model pricing“: GPT-6 Astra, Luna, Sol, GPT-6.1 Sol und Terra, GPT-6.2 Astra und Sol). Die Leiter ist damit die von Junie, unten ergänzt um gpt-5-mini und Haiku 5.5: gpt-6-luna verdrängt gpt-5.6-luna, gpt-6.1-terra und gpt-6.2-sol verdrängen gemini-4-hydrogen, gpt-6.2-astra verdrängt gemini-4-neon. Die Seite heißt jetzt „Grok Build“ und führt Tabellen als Listen; GPT-5.6 Luna, Sol und Terra stehen dort nicht mehr, bleiben aber im Katalog, bis eine Entfernung belegt ist. glm-5.3 (≈ 33,3 bei 3,43 €) ist seit 07.12. umgerechnet und dominiert.
 
 Tempoansicht (Leiter jeweils vom langsamsten zum schnellsten). Seit 09.11.
 fehlen hier alle Modelle, die nur der v4-Stand vom 01.10. kennt: Ihr Tempo
@@ -2218,10 +2227,10 @@ stammt aus der alten AA-Methodik und stünde sonst neben den neuen Werten.
 Seit 23.11. gilt das auch für gpt-6-astra, gpt-6.1-sol und
 gemini-3.8-flash, die AA nicht mehr führt, seit 07.12. für glm-5.3
 (Cursor und Windsurf zeichnen deshalb je ein Modell weniger).
-- JetBrains AI (6 von 42): claude-opus-5.5 116 tok/s (59,1) → claude-sonnet-5.5 142 tok/s (54,7) → gpt-6-luna 154 tok/s (27,9). Seit 07.12. drei Sprossen: gpt-6-luna (vorher 142 tok/s) ist jetzt schneller als Sonnet 5.5 (vorher 153). Zwei gezeichnete Familien weniger als am 16.11.: gpt-6.1-sol und gemini-3.8-flash haben kein Tempo mehr.
-- Junie (13 von 20): claude-fable-5.2 111 tok/s (64,8) → claude-opus-5.5 116 tok/s (59,1) → claude-sonnet-5.5 142 tok/s (54,7) → gemini-4-hydrogen 169 tok/s (54,1). Die neueren Modelle stehen nicht auf der Leiter: gemini-4-neon (97 tok/s, 61,5) ist langsamer und schwächer als Fable 5.2, gpt-6.2-astra (40 tok/s, 62,2) und gpt-6.2-sol (62 tok/s, 57,3) ebenso.
-- Cursor (16 von 58): claude-fable-5.2 111 tok/s (64,8) → claude-opus-5.5 116 tok/s (59,1) → claude-sonnet-5.5 142 tok/s (54,7) → gemini-4-hydrogen 169 tok/s (54,1) → claude-haiku-5.5 254 tok/s (36,5) → gemini-3.5-flash-lite 340 tok/s (11,7). muse-wonder (84 tok/s, 43,7) ist langsamer und schwächer als Sonnet 5.5 und fällt heraus.
-- Windsurf (14 von 57): claude-fable-5.2 111 tok/s (64,8) → claude-opus-5.5 116 tok/s (59,1) → claude-sonnet-5.5 142 tok/s (54,7) → claude-haiku-5.5 254 tok/s (36,5).
+- JetBrains AI (6 von 42): claude-opus-5.5 116 tok/s (59,1) → claude-sonnet-5.5 141 tok/s (54,7) → gpt-6-luna 154 tok/s (27,9). Seit 07.12. drei Sprossen: gpt-6-luna (vorher 142 tok/s) ist jetzt schneller als Sonnet 5.5 (vorher 153). Zwei gezeichnete Familien weniger als am 16.11.: gpt-6.1-sol und gemini-3.8-flash haben kein Tempo mehr.
+- Junie (13 von 20): claude-fable-5.2 111 tok/s (64,8) → claude-opus-5.5 116 tok/s (59,1) → claude-sonnet-5.5 141 tok/s (54,7) → gemini-4-hydrogen 170 tok/s (54,1). Die neueren Modelle stehen nicht auf der Leiter: gemini-4-neon (96 tok/s, 61,5) ist langsamer und schwächer als Fable 5.2, gpt-6.2-astra (40 tok/s, 62,2) und gpt-6.2-sol (62 tok/s, 57,3) ebenso.
+- Cursor (20 von 65): claude-fable-5.2 111 tok/s (64,8) → claude-opus-5.5 116 tok/s (59,1) → claude-sonnet-5.5 141 tok/s (54,7) → gemini-4-hydrogen 170 tok/s (54,1) → claude-haiku-5.5 254 tok/s (36,5) → gemini-3.5-flash-lite 341 tok/s (11,7). muse-wonder (84 tok/s, 43,7) ist langsamer und schwächer als Sonnet 5.5 und fällt heraus.
+- Windsurf (14 von 57): claude-fable-5.2 111 tok/s (64,8) → claude-opus-5.5 116 tok/s (59,1) → claude-sonnet-5.5 141 tok/s (54,7) → claude-haiku-5.5 254 tok/s (36,5).
 
 Die Frage aus dem Publikum, was mit dem eigenen API-Schlüssel ist: JetBrains
 AI und Junie erlauben BYOK. Dann das Lab des Schlüssels anhaken (OpenAI,
@@ -2305,9 +2314,9 @@ auseinander. Mit dem Kontingent-Schalter landet claude-opus-5.5
 (×0,8: 7,03 €) nahe bei gemini-4-carbon (6,79 €) und rückt allein 7,9 px
 waagerecht nach rechts; Carbon bleibt seit 07.12. stehen, weil die
 Kostenachse nur noch bis 30 € reicht. In der Tempoansicht liegen seit
-07.12. muse-ember (343 tok/s, 36,1) und amazon-ergo (337 tok/s, 38,0)
+07.12. muse-ember (340 tok/s, 36,1) und amazon-ergo (337 tok/s, 38,0)
 fast aufeinander und rücken je 7,3 px waagerecht auseinander, beide auf
-der Front; glm-5.3-flash (58 tok/s, 27,7) und mimo-v2.6-pro (57 tok/s,
+der Front; glm-5.3-flash (57 tok/s, 27,7) und mimo-v2.6-pro (56 tok/s,
 29,9) rücken je 1,3 px senkrecht auseinander. Auch in den
 Anbieter-Presets bleibt keine Überlappung übrig. Kein dominierter Punkt
 rückt über die Front. Fadenkreuz und Tooltip zeigen den wahren Wert.

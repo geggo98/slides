@@ -80,6 +80,9 @@ describe("Katalog ↔ Chart-Labels — die geprüften Listen", () => {
   // 23.11.2026: gemini-4-neon (neu bei AA) steht in Cursor und Windsurf.
   // gpt-6.1-sol ist kein Chart-Label mehr: AA hat es aus dem Board genommen,
   // es kommt nur noch als umgerechneter v4-Wert über die Extras ins Preset.
+  // 07.12.2026: Cursor führt die GPT-6-Familie (Modellseite, Abschnitt „Model
+  // pricing“): GPT-6 Astra, GPT-6 Luna, GPT-6.1 Terra (beide Terra-Labels wie
+  // bei Junie und Windsurf), GPT-6.2 Astra, GPT-6.2 Sol.
   const HAND: Partial<Record<CatalogId, string[]>> = {
     cursor: [
       "claude-fable-5",
@@ -106,6 +109,12 @@ describe("Katalog ↔ Chart-Labels — die geprüften Listen", () => {
       "gpt-5.6-luna",
       "gpt-5.6-sol",
       "gpt-5.6-terra",
+      "gpt-6-astra",
+      "gpt-6-luna",
+      "gpt-6.1-terra",
+      "gpt-6.1-terra-non-reasoning",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
       "grok-4.6",
       "grok-4.7",
       "kimi-k3",
