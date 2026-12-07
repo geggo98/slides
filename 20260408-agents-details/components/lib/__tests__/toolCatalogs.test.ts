@@ -43,6 +43,50 @@ describe("parseCursor", () => {
   });
 });
 
+// Listenformat der Seite vom 07.12.2026 („Grok Build“), gekürzt und wörtlich:
+// Plan-Aufzählung, Geschwister-Überschriften und „Older models“ als Rauschen.
+describe("parseCursor, Listenformat", () => {
+  const md = [
+    "## Plans",
+    "",
+    "* **Free.** Agent and Chat with limited usage.",
+    "* **Plus.** Agent with Grok Build's own models (Grok 4.7, Grok 4.6).",
+    "",
+    "### Included models",
+    "",
+    "* Composer 2.5 (SpaceXSI): input $0.5/M, cache write -, cache read $0.2/M, output $2.5/M",
+    "",
+    "* Grok 4.7 (Fast) (SpaceXSI): input $4/M, cache write -, cache read $1/M, output $12/M",
+    "",
+    "### Model pricing",
+    "",
+    "* GPT-6.2 Astra (OpenAI): input $8/M, cache write $10/M, cache read $0.4/M, output $40/M",
+    "",
+    "### Older models",
+    "",
+    "* Claude 4 Sonnet (Anthropic): input $3/M, cache write $3.75/M, cache read $0.3/M, output $15/M",
+    "* Composer 2.5 (SpaceXSI): input $0.5/M, doppelt",
+    "",
+    "## Top-ups and spending caps",
+    "",
+    "* Kein Modell (Beispiel): nicht „input $“ am Anfang",
+  ].join("\n");
+
+  it("liest Aufzählungspunkte mit Preis, behält „(Fast)“ und merkt „Older models“ als hidden", () => {
+    expect(parseCursor(md)).toStrictEqual([
+      { name: "Composer 2.5" },
+      { name: "Grok 4.7 (Fast)" },
+      { name: "GPT-6.2 Astra" },
+      { name: "Claude 4 Sonnet", hidden: true },
+    ]);
+  });
+
+  it("ein Abschnitt nach „Older models“ macht nichts mehr versteckt", () => {
+    const nach = md + "\n\n### Neu\n\n* X (Y): input $1/M\n";
+    expect(parseCursor(nach).at(-1)).toStrictEqual({ name: "X" });
+  });
+});
+
 describe("parseWindsurf", () => {
   const eintrag = (tier: string, label: string) =>
     `{ "tier": "${tier}", "label": "${label}", "model_provider": "MODEL_PROVIDER_OPENAI", "credit_multiplier": 1 }`;

@@ -120,14 +120,37 @@ const linkText = (cell: string) =>
 // ---------------------------------------------------------------------------
 
 /**
- * Zeilen der Modelltabellen: Tabellen, deren Kopf `Model | Provider | …` lautet.
- * Die Seite trägt auch Tarif- und Preistabellen (`**Pro Plus**`, `**Ultra**`),
- * die kein Modell sind. `Hidden by default` steht in der letzten Spalte (Notes).
+ * Zwei Formate, je nach Stand der Seite:
+ *
+ * 1. Tabellen, deren Kopf `Model | Provider | …` lautet (bis 23.11.2026). Die
+ *    Seite trägt auch Tarif- und Preistabellen (`**Pro Plus**`, `**Ultra**`),
+ *    die kein Modell sind. `Hidden by default` steht in der letzten Spalte.
+ * 2. Aufzählung (seit 07.12.2026, die Seite heißt jetzt „Grok Build“):
+ *    `* Claude Haiku 5.5 (Anthropic): input $0.1/M, cache write …`. Versteckt
+ *    sind die Modelle unter der Überschrift „Older models“; sie stehen nicht
+ *    mehr in der Modellliste. Ein Aufzählungspunkt zählt nur, wenn nach dem
+ *    Klammerpaar `: input $` folgt — die Plan-Beschreibungen („* **Free.** …“)
+ *    haben diese Form nicht.
  */
 export function parseCursor(md: string): CatalogModel[] {
   const out: CatalogModel[] = [];
   let inModelle = false;
+  let aelter = false;
   for (const zeile of md.split("\n")) {
+    const ueberschrift = /^#{1,6}\s+(?<t>.+)$/.exec(zeile)?.groups?.t;
+    if (ueberschrift) aelter = /^older models\b/i.test(ueberschrift.trim());
+    // matches:  * Claude Haiku 5.5 (Anthropic): input $0.1/M, cache write $0.125/M, …
+    const punkt =
+      /^[*-]\s+(?<name>\S.*?)\s+\((?<anbieter>[^()]+)\):\s*input\s+\$/.exec(
+        zeile,
+      );
+    if (punkt?.groups) {
+      out.push({
+        name: punkt.groups.name!.trim(),
+        ...(aelter ? { hidden: true } : {}),
+      });
+      continue;
+    }
     if (!zeile.startsWith("|")) {
       inModelle = false;
       continue;
