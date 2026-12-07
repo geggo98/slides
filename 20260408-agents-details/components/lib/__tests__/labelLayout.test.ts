@@ -248,7 +248,6 @@ describe("Hauptfolie (pareto-heute) — Default ohne Überschneidung", () => {
         "gemini-4-carbon",
         "deepseek-v4.1-flash-1017",
         "ernie-5.5-flash",
-        "ling-3.1-flash-1019",
         "qwen3.8-flash-next",
         "minimax-m3.1-flash",
         "mistral-large-4",
@@ -266,7 +265,8 @@ describe("Hauptfolie (pareto-heute) — kein Schalter verschiebt ein Label", () 
     // gemini-4-carbon unter claude-opus-5.5). Sein Label wandert mit dem
     // Marker — die dokumentierte Ausnahme. Am 16.11.2026 verdeckte kein
     // Claude-Punkt einen festen (Carbon 4,80 €); seit 23.11.2026 steht Carbon
-    // wieder bei 6,79 €, Opus ×0,8 bei 7,03 €.
+    // wieder bei 6,79 €, Opus ×0,8 bei 7,03 €. Seit 07.12.2026 (Kostenachse
+    // bis 30 € statt 40 €) liegen die beiden weit genug auseinander.
     const claude = aus.pts.filter((p) => p.movable).map((p) => p.id);
     expect(claude.length).toBe(4);
     const gewichen = aus.pts
@@ -276,7 +276,7 @@ describe("Hauptfolie (pareto-heute) — kein Schalter verschiebt ein Label", () 
         (id) =>
           JSON.stringify(aus.pos.get(id)) !== JSON.stringify(an.pos.get(id)),
       );
-    expect(gewichen).toStrictEqual(["gemini-4-carbon"]);
+    expect(gewichen).toStrictEqual([]);
     const movable = new Set([...claude, ...gewichen]);
     for (const [id, p] of aus.layout.core) {
       if (movable.has(id)) continue;

@@ -94,7 +94,9 @@ describe("Extras", () => {
     // 35 seit 23.11.2026: AA führt gpt-6-astra, gpt-6.1-sol und
     // gemini-3.8-flash nicht mehr; sie stehen als umgerechnete v4-Werte unter
     // den Extras.
-    expect(AA_EXTRAS_COST.length).toBe(35);
+    // 36 seit 07.12.2026: AA führt glm-5.3 nicht mehr (abgelöst von glm-5.4);
+    // Cursor und Windsurf führen es, es steht umgerechnet unter den Extras.
+    expect(AA_EXTRAS_COST.length).toBe(36);
     // Seit 09.11.2026 nur noch einstellig statt 50: Modelle, die nur der
     // v4-Stand kennt, haben kein Tempo mehr (alte AA-Methodik, `aaData.ts`).
     expect(AA_EXTRAS_SPEED.length).toBe(7);
@@ -217,13 +219,17 @@ describe("Front je Produkt", () => {
     expect(f.slice(-2)).toStrictEqual(["gemini-4-neon", "claude-fable-5.2"]);
   });
 
-  it("Tempo: JetBrains AI hat zwei Sprossen, Sonnet 5.5 vorn", () => {
+  it("Tempo: JetBrains AI hat drei Sprossen, gpt-6-luna vorn", () => {
     // Bis 02.11.2026 vier Sprossen mit gemini-3.7-flash vorn; das kannte nur
-    // der v4-Stand und hat seit 09.11. kein Tempo mehr.
+    // der v4-Stand und hat seit 09.11. kein Tempo mehr. Vom 09.11. bis 30.11.
+    // zwei Sprossen mit Sonnet 5.5 vorn; seit 07.12.2026 ist gpt-6-luna
+    // (154 tok/s, vorher 142) schneller als Sonnet 5.5 (142, vorher 153).
     const f = front("aa-speed", "jetbrains-ai");
-    expect(f[0]).toBe("claude-sonnet-5.5");
-    expect(f.at(-1)).toBe("claude-opus-5.5");
-    expect(f.length).toBe(2);
+    expect(f).toStrictEqual([
+      "gpt-6-luna",
+      "claude-sonnet-5.5",
+      "claude-opus-5.5",
+    ]);
   });
 
   it("hält die v4-Reihenfolge im eigenen Haus: glm-5.3-flash steigt nicht über das gemessene glm-5.3", () => {

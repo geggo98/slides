@@ -158,13 +158,23 @@ const dez1 = (v: number) => v.toFixed(1).replace(".", ",");
 // im Browser ansehen. 70 nimmt claude-haiku-5.5 den Platz, 71 und 72
 // gpt-6.1-terra-non-reasoning (Gitter über yMax × Pfeilknoten × Ziel, siehe
 // `arrows` der Kostenansicht).
+// 07.12.2026: xMax 30 statt 40 und yMax 70 statt 69. Mit den neuen Punkten
+// amazon-ergo und minimax-m4 und mit step-5 (jetzt 1,29 € statt 3,45 €) rechts
+// über claude-haiku-5.5 fand gpt-6.1-terra-non-reasoning (Rang 0 auf den
+// Fronten von Windsurf und Junie) bei der alten Skala keinen Labelplatz, mit
+// keinem Pfeilknoten (Gitter 4 × 6 × 6 × 5 × 5, 0 Treffer). Gitter yMin
+// 22–25 × yMax 68–72 × xMax 30–60 × xLog.min 0,06–0,09 × sechs Pfeillagen
+// (`playwright-tests/aa-cost-scale-grid.ts`): 36 Treffer, alle mit xMax 30 und
+// einer Spanne von 46 Indexpunkten (22–68, 23–69, 24–70). Gewählt 24–70,
+// 0,08–30 €, Pfeillage unverändert. Der teuerste Punkt (claude-fable-5.2,
+// 23,25 €) liegt weiter im Plot.
 const AA_BASE = { W: 932, L: 46, R: 10, T: 10, H: 306, B: 33 } as const;
 const AA_COST_SCALE: Scale = makeScale({
   ...AA_BASE,
-  xMax: 40,
+  xMax: 30,
   xLog: { min: 0.08 },
   yMin: 24,
-  yMax: 69,
+  yMax: 70,
 });
 // x = 1000/tps: am 31.10.2026 4,3 s (235 tok/s) bis 32,4 s (31 tok/s,
 // kimi-k3.1-pro) je 1 000 Tokens; am 09.11.2026 (neue AA-Tempo-Methodik)
@@ -330,7 +340,7 @@ export const VARIANTS: Record<VariantId, ParetoVariant> = {
       // rückt damit 0,5 px in den Platz über claude-haiku-5.5, und Haiku
       // fand keinen mehr. Gitter yMax 68–70 × Knoten (0,4–0,6 € × 46–50) ×
       // Ziel (0,10–0,16 € × 54–58), Prüfungen wie oben
-      // (`playwright-tests/aa-cost-grid.ts`): 36 Treffer, alle mit Knoten
+      // (`playwright-tests/aa-cost-scale-grid.ts`): 36 Treffer, alle mit Knoten
       // (0,5 € oder 0,6 €, 50) und yMax 69 oder 70. Gewählt Knoten (0,5 €, 50),
       // Skala und Ziel unverändert.
       hubX: (s) => s.px(0.5),
@@ -372,7 +382,7 @@ export const VARIANTS: Record<VariantId, ParetoVariant> = {
     ],
     ariaIntro:
       "Streudiagramm Artificial-Analysis-Intelligence-Index gegen Kosten pro Task in Euro, " +
-      "x-Achse logarithmisch von 0,08 bis 40 Euro, unterteilt in vier Quadranten: " +
+      "x-Achse logarithmisch von 0,08 bis 30 Euro, unterteilt in vier Quadranten: " +
       "Sweet Spot (billig und stark), Leistung um jeden Preis (teuer und stark), Budget-Ecke " +
       "(billig und schwach), Geldverbrennung (teuer und schwach). Stand " +
       AA_STAND,

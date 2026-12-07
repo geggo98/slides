@@ -80,6 +80,8 @@ describe("coverage", () => {
     // nicht mehr, umgerechnete v4-Zeilen tragen kein Tempo.
     // 30.11.2026: Windsurf +2 Familien (swe-2.1, swe-2.1-ultrafast), beide
     // ohne AA-Messung; gezeichnet bleibt dieselbe Zahl.
+    // 07.12.2026: glm-5.3 (Cursor, Windsurf) steht nur noch umgerechnet im
+    // Chart; gezeichnet bleibt dieselbe Zahl.
     "aa-cost": {
       cursor: [58, 40],
       windsurf: [57, 38],
@@ -88,9 +90,11 @@ describe("coverage", () => {
     },
     // Seit 09.11.2026 ohne Tempo für Modelle, die nur der v4-Stand kennt: deren
     // Wert stammt aus der alten AA-Methodik (`aaData.ts`, „Tempo seit 03.11.2026“).
+    // 07.12.2026: AA führt glm-5.3 nicht mehr; umgerechnet hat es kein Tempo,
+    // Cursor und Windsurf zeichnen je eines weniger.
     "aa-speed": {
-      cursor: [58, 17],
-      windsurf: [57, 15],
+      cursor: [58, 16],
+      windsurf: [57, 14],
       "jetbrains-ai": [42, 6],
       junie: [20, 13],
     },
@@ -239,9 +243,9 @@ describe("Texte für eine Auswahl", () => {
     const t = text(leadFor(V, { ...s, front }));
     expect(t).toContain("Wo Du wartest");
     // neun Sprossen: kompakt, ohne Scores (sonst läuft die Folie über)
-    // Stand 30.11.2026; die Auswahl sind die ersten neun Modelle mit Tempo.
+    // Stand 07.12.2026; die Auswahl sind die ersten neun Modelle mit Tempo.
     expect(t).toContain(
-      "claude-opus-5.5 116 tok/s → minimax-m3.1-flash 133 tok/s → gpt-6-luna 142 tok/s → claude-sonnet-5.5 153 tok/s",
+      "minimax-m3.1-flash 147 tok/s → minimax-m4 149 tok/s → gpt-6-luna 154 tok/s → ernie-5.5-flash 164 tok/s",
     );
     expect(t).not.toContain("(≈");
     expect(t.indexOf("gemini-4-hydrogen")).toBeGreaterThan(-1);
