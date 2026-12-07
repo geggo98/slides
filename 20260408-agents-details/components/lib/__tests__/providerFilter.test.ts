@@ -92,12 +92,20 @@ describe("Front je Preset", () => {
   // Frontpunkte: Cursor hat glm-5.3-flash hinter „Hidden by default“, Windsurf
   // hat Gemini 3.7/3.8 Flash und GPT-6. Vorher — am 03.09. — hatte Windsurf
   // noch die alte Front mit Opus 5 an der Spitze.
-  it.each(["cursor", "windsurf"] as const)(
-    "gibt einem %s-Nutzer dieselbe Leiter wie „Alle“",
-    (id) => {
-      expect(front(vonPreset(id))).toStrictEqual(front(vonPreset("all")));
-    },
-  );
+  it("gibt einem windsurf-Nutzer dieselbe Leiter wie „Alle“", () => {
+    expect(front(vonPreset("windsurf"))).toStrictEqual(front(vonPreset("all")));
+  });
+
+  // Seit dem zweiten Cursor-Abruf vom 07.12.2026 fehlt GPT-5.6 Luna im Katalog
+  // (die Seite führt GPT-5.x und 5.6 nicht mehr). Die Leiter ist deshalb nicht
+  // mehr die von „Alle“: an die Stelle von gpt-5.6-luna tritt gemini-3.7-flash.
+  it("gibt einem cursor-Nutzer die Leiter von „Alle“, nur mit gemini-3.7-flash statt gpt-5.6-luna", () => {
+    expect(front(vonPreset("cursor"))).toStrictEqual([
+      "glm-5.3-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash",
+    ]);
+  });
 
   it("gibt einem JetBrains-Nutzer die Front ohne glm-5.3-flash", () => {
     // Seit dem Katalog vom 28.10. führt JetBrains AI gemini-3.8-flash und damit

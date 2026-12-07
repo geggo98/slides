@@ -10,4 +10,4 @@
 {"tool":"cursor","fetched_at":"2026-11-23T06:08:57Z","file":"cursor-20261123-d5fe4157.json","models":67,"sha256":"d5fe41575242ba00f1908752ad33e30381a5d04d2c7d0777b04ccda351745f32","seen":["2026-11-30T06:08:51Z"]}
 {"tool":"windsurf","fetched_at":"2026-11-23T06:08:57Z","file":"windsurf-20261123-fc8c5a04.json","models":273,"sha256":"fc8c5a040939cfd70df39995da2cf0367aa7ea8bb81d5d8fa087c177e28a4f41","seen":[]}
 {"tool":"windsurf","fetched_at":"2026-11-30T06:08:51Z","file":"windsurf-20261130-7bd6daa5.json","models":285,"sha256":"7bd6daa57ef80997f9f3b27b2a129bd6eb4c9742484c009910660c08648c9c1d","seen":["2026-12-07T15:08:13Z","2026-12-07T16:09:23Z"]}
-{"tool":"cursor","fetched_at":"2026-12-07T16:09:52Z","file":"cursor-20261207-9b60b25c.json","models":74,"sha256":"9b60b25cc0330ec17d7e4a6d39e55a0c709ed9257c870be849f393175b67d636","seen":[]}
+{"tool":"cursor","fetched_at":"2026-12-07T19:53:07Z","file":"cursor-20261207-ad2c8fe3.json","models":57,"sha256":"ad2c8fe325fc50e46b6c8d811def2e76f4251e7251b8363977c39a518faf547c","seen":[]}

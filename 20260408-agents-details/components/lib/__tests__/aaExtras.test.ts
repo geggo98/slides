@@ -86,7 +86,10 @@ describe("Extras", () => {
     // 95 seit 23.11.2026: gemini-4-neon (Cursor, Windsurf, Junie), gpt-6.2-astra
     // und gpt-6.2-sol (Junie).
     // 97 seit 30.11.2026: swe-2.1 und swe-2.1-ultrafast (Windsurf).
-    expect(PRODUCT_FAMILIES.size).toBe(97);
+    // 92 seit 07.12.2026 (später): GPT-5.x und GPT-5.6 sind aus dem
+    // Cursor-Katalog entfallen; Windsurf, Junie und JetBrains AI führen sie
+    // teils weiter, fünf Familien standen nur bei Cursor.
+    expect(PRODUCT_FAMILIES.size).toBe(92);
     // 31 statt 32 und 7 statt 8: inkling (nur Windsurf, entfallen) hatte
     // Kosten- und Tempowert.
     // 32 seit 16.11.2026: claude-fable-5.1 fiel aus dem v5-Stand und steht nur

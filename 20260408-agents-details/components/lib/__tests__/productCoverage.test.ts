@@ -85,8 +85,12 @@ describe("coverage", () => {
     // 07.12.2026: Cursor führt die GPT-6-Familie (+7 Familien: gpt-6-astra,
     // -luna, -sol, 6.1-sol, 6.1-terra, 6.2-astra, 6.2-sol); alle sieben mit
     // Kosten, drei davon nur umgerechnet (≈).
+    // 07.12.2026, später am Tag: GPT-5.x und GPT-5.6 stehen nicht mehr im
+    // Cursor-Katalog (−16 Familien: gpt-5, -5-codex, -5-mini, -5.1-codex(-max,
+    // -mini), -5.2(-codex), -5.3-codex, -5.4(-mini, -nano), -5.5, 5.6-luna,
+    // -sol, -terra). Gezeichnet entfallen Kosten 7, Tempo 1, DesignArena 10.
     "aa-cost": {
-      cursor: [65, 47],
+      cursor: [49, 40],
       windsurf: [57, 38],
       "jetbrains-ai": [42, 25],
       junie: [20, 20],
@@ -98,7 +102,7 @@ describe("coverage", () => {
     // 07.12.2026: Cursor +7 GPT-6-Familien, vier davon mit Tempo (gpt-6-luna,
     // gpt-6.1-terra, gpt-6.2-astra, gpt-6.2-sol); die drei umgerechneten nicht.
     "aa-speed": {
-      cursor: [65, 20],
+      cursor: [49, 19],
       windsurf: [57, 14],
       "jetbrains-ai": [42, 6],
       junie: [20, 13],
@@ -117,13 +121,13 @@ describe("coverage", () => {
     // weiter 37, in der Zeit 37 statt 36.
     // 07.12.2026: Cursor +7 GPT-6-Familien, alle sieben bei DesignArena.
     "da-cost": {
-      cursor: [65, 52],
+      cursor: [49, 42],
       windsurf: [57, 37],
       "jetbrains-ai": [42, 27],
       junie: [20, 20],
     },
     "da-speed": {
-      cursor: [65, 52],
+      cursor: [49, 42],
       windsurf: [57, 37],
       "jetbrains-ai": [42, 27],
       junie: [20, 20],

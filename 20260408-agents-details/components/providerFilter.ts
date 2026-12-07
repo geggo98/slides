@@ -85,15 +85,20 @@ const BYOK =
 export const TOOLS: readonly Tool[] = [
   {
     id: "cursor",
-    label: "Cursor",
+    // Seit 30.11.2026 heißt Cursor „Grok Build“ (grok.com/news/cursor-is-now-grok-build:
+    // „Cursor becomes the Grok Build desktop app“); die Modellseite trägt den neuen Namen.
+    // Die Marke Cursor bleibt im Namen, damit man das Produkt wiedererkennt; die
+    // Preset-ID bleibt „cursor“.
+    label: "Grok Build (Cursor)",
     source: CATALOGS.cursor.source,
     retrieved: CATALOGS.cursor.retrieved,
-    // Rohseite `models-and-pricing.md`: 63 Modelle, 42 davon „Hidden by default“ (28.10.2026).
+    // Rohseite `models-and-pricing.md`: 57 Modelle, 29 davon unter „Older models“ (07.12.2026;
+    // bis 23.11. „Hidden by default“ in der Tabelle).
     // Die HTML-Ansicht `/docs/models` zeigt nur die 13 Standard-Modelle; wer nur
     // sie liest, findet Kimi K3, GLM 5.x, Opus 5 und Gemini 3.5–3.7 nicht. Hier
     // zählt „wählbar“, also auch das Versteckte.
     caveat:
-      "Viele Modelle sind in Cursor „hidden by default“ und erst nach dem Einschalten wählbar; hier zählen sie mit. GPT-6 (Astra/Sol/Luna), Qwen und MiMo fehlen im Katalog, von DeepSeek nur V4.1 Flash. Cursors eigenes Composer-Modell misst kein Board; es fehlt hier also.",
+      "Viele Modelle stehen auf der Seite unter „Older models“ (früher „Hidden by default“) und sind erst nach dem Einschalten wählbar; hier zählen sie mit. Qwen und MiMo fehlen im Katalog, von DeepSeek nur V4.1 Flash; GPT-5.x und GPT-5.6 stehen seit 07.12.2026 nicht mehr auf der Seite und fehlen daher ebenfalls. Cursors eigenes Composer-Modell misst kein Board; es fehlt hier also.",
   },
   {
     id: "windsurf",

@@ -82,7 +82,9 @@ describe("Katalog ↔ Chart-Labels — die geprüften Listen", () => {
   // es kommt nur noch als umgerechneter v4-Wert über die Extras ins Preset.
   // 07.12.2026: Cursor führt die GPT-6-Familie (Modellseite, Abschnitt „Model
   // pricing“): GPT-6 Astra, GPT-6 Luna, GPT-6.1 Terra (beide Terra-Labels wie
-  // bei Junie und Windsurf), GPT-6.2 Astra, GPT-6.2 Sol.
+  // bei Junie und Windsurf), GPT-6.2 Astra, GPT-6.2 Sol. Gleichzeitig entfielen
+  // GPT-5.x und GPT-5.6 aus dem Katalog (nicht mehr auf der Seite): gpt-5.5,
+  // gpt-5.6-luna, gpt-5.6-sol und gpt-5.6-terra sind keine Cursor-Labels mehr.
   const HAND: Partial<Record<CatalogId, string[]>> = {
     cursor: [
       "claude-fable-5",
@@ -105,10 +107,6 @@ describe("Katalog ↔ Chart-Labels — die geprüften Listen", () => {
       "glm-5.2",
       "glm-5.3",
       "glm-5.3-flash",
-      "gpt-5.5",
-      "gpt-5.6-luna",
-      "gpt-5.6-sol",
-      "gpt-5.6-terra",
       "gpt-6-astra",
       "gpt-6-luna",
       "gpt-6.1-terra",

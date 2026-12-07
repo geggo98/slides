@@ -267,9 +267,10 @@ describe("Schnappschüsse", () => {
     expect(w.models.map((m) => m.name)).not.toContain("GPT 5.5 Review");
   });
 
-  it("Cursor: die Hälfte der Modelle ist „hidden by default“ und zählt mit", () => {
+  it("Cursor: die Hälfte der Modelle ist „hidden by default“ bzw. „Older models“ und zählt mit", () => {
     const hidden = CATALOGS.cursor.models.filter((m) => m.hidden).length;
-    expect(hidden).toBeGreaterThan(30);
+    // 29 von 57 seit 07.12.2026 (vorher > 30 von 74: GPT-5.x ist entfallen).
+    expect(hidden).toBe(29);
     expect(CATALOGS.cursor.models.map((m) => m.name)).toContain("Kimi K3");
   });
 
