@@ -82,8 +82,11 @@ describe("coverage", () => {
     // ohne AA-Messung; gezeichnet bleibt dieselbe Zahl.
     // 07.12.2026: glm-5.3 (Cursor, Windsurf) steht nur noch umgerechnet im
     // Chart; gezeichnet bleibt dieselbe Zahl.
+    // 07.12.2026: Cursor führt die GPT-6-Familie (+7 Familien: gpt-6-astra,
+    // -luna, -sol, 6.1-sol, 6.1-terra, 6.2-astra, 6.2-sol); alle sieben mit
+    // Kosten, drei davon nur umgerechnet (≈).
     "aa-cost": {
-      cursor: [58, 40],
+      cursor: [65, 47],
       windsurf: [57, 38],
       "jetbrains-ai": [42, 25],
       junie: [20, 20],
@@ -92,8 +95,10 @@ describe("coverage", () => {
     // Wert stammt aus der alten AA-Methodik (`aaData.ts`, „Tempo seit 03.11.2026“).
     // 07.12.2026: AA führt glm-5.3 nicht mehr; umgerechnet hat es kein Tempo,
     // Cursor und Windsurf zeichnen je eines weniger.
+    // 07.12.2026: Cursor +7 GPT-6-Familien, vier davon mit Tempo (gpt-6-luna,
+    // gpt-6.1-terra, gpt-6.2-astra, gpt-6.2-sol); die drei umgerechneten nicht.
     "aa-speed": {
-      cursor: [58, 16],
+      cursor: [65, 20],
       windsurf: [57, 14],
       "jetbrains-ai": [42, 6],
       junie: [20, 13],
@@ -110,14 +115,15 @@ describe("coverage", () => {
     // Junie jetzt 20 von 20). deepseek-v4-pro (Windsurf, Preis ohne Zeit)
     // steht nicht mehr auf dem Board; Windsurf zeichnet im Preis deshalb
     // weiter 37, in der Zeit 37 statt 36.
+    // 07.12.2026: Cursor +7 GPT-6-Familien, alle sieben bei DesignArena.
     "da-cost": {
-      cursor: [58, 45],
+      cursor: [65, 52],
       windsurf: [57, 37],
       "jetbrains-ai": [42, 27],
       junie: [20, 20],
     },
     "da-speed": {
-      cursor: [58, 45],
+      cursor: [65, 52],
       windsurf: [57, 37],
       "jetbrains-ai": [42, 27],
       junie: [20, 20],
@@ -245,7 +251,7 @@ describe("Texte für eine Auswahl", () => {
     // neun Sprossen: kompakt, ohne Scores (sonst läuft die Folie über)
     // Stand 07.12.2026; die Auswahl sind die ersten neun Modelle mit Tempo.
     expect(t).toContain(
-      "minimax-m3.1-flash 147 tok/s → minimax-m4 149 tok/s → gpt-6-luna 154 tok/s → ernie-5.5-flash 164 tok/s",
+      "minimax-m3.1-flash 143 tok/s → minimax-m4 144 tok/s → gpt-6-luna 154 tok/s → ernie-5.5-flash 166 tok/s",
     );
     expect(t).not.toContain("(≈");
     expect(t.indexOf("gemini-4-hydrogen")).toBeGreaterThan(-1);

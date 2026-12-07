@@ -8,7 +8,7 @@
 // die Dateinamen unten nachziehen, `retrieved` setzen — `toolCatalogs.test.ts`
 // hält beides gegen den Index.
 
-import cursor from "../data/toolcatalogs/cursor-20261123-d5fe4157.json";
+import cursor from "../data/toolcatalogs/cursor-20261207-9b60b25c.json";
 import jetbrains from "../data/toolcatalogs/jetbrains-ai-20261028-7c050e8d.json";
 import junie from "../data/toolcatalogs/junie.json";
 import windsurf from "../data/toolcatalogs/windsurf-20261130-7bd6daa5.json";
@@ -34,8 +34,9 @@ export interface ToolCatalog {
 export const CATALOGS: Readonly<Record<CatalogId, ToolCatalog>> = {
   cursor: {
     id: "cursor",
-    source: cursor.source,
-    retrieved: "2026-11-23",
+    // `fetch.ts --manual` stellt „manuell: “ vor die URL; angezeigt wird die URL.
+    source: cursor.source.replace(/^manuell: /, ""),
+    retrieved: "2026-12-07",
     models: cursor.models,
   },
   windsurf: {
