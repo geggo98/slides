@@ -193,9 +193,11 @@ describe("Marker-Entzerrung", () => {
     // Kontingent bei 7,03 €: Carbon weicht wieder aus. Seit 07.12.2026 reicht
     // die Kostenachse nur noch bis 30 € (`AA_COST_SCALE`); die beiden liegen
     // damit weit genug auseinander, kein fester Marker weicht mehr aus. Seit
-    // 14.12.2026 reicht die Indexachse bis 74 statt 70 (`AA_COST_SCALE`):
-    // Opus mit Kontingent (7,03 €, 59,1) verdeckt Carbon (6,79 €, 60,1)
-    // wieder, Carbon weicht aus. Jeder andere feste Marker bleibt, wo er war.
+    // 14.12.2026 reicht die Achse von 25 bis 66 und von 0,065 bis 25 €
+    // (`AA_COST_SCALE`); Opus mit Kontingent (7,03 €, 59,1) und Carbon (6,79 €,
+    // 60,1) liegen wieder weit genug auseinander. (Die Zwischenfassung mit
+    // Indexachse bis 78 hatte Carbon ausweichen lassen.) Kein fester Marker
+    // bewegt sich.
     const aus = run(haupt("aa-cost", false)).pos;
     const an = run(haupt("aa-cost", true)).pos;
     const bewegt = VARIANTS["aa-cost"].pts
@@ -205,7 +207,7 @@ describe("Marker-Entzerrung", () => {
           JSON.stringify(an.get(p.label)) !== JSON.stringify(aus.get(p.label)),
       )
       .map((p) => p.label);
-    expect(bewegt).toStrictEqual(["gemini-4-carbon"]);
+    expect(bewegt).toStrictEqual([]);
   });
 
   // `yieldFixed` gilt auch, wenn ein Preset gewählt ist (`chartGeometry`
@@ -326,27 +328,20 @@ describe("Marker-Entzerrung", () => {
         "Bonus v11-vs-v1": [],
         "Hauptfolie aa-cost": [
           "ernie-5.5-flash",
-          "gemini-4-neon",
           "glm-5.3-flash",
-          "gpt-6.3-astra",
           "inkling-2-small",
           "qwen3.8-flash-next",
         ],
         "Hauptfolie aa-cost mit Kontingent": [
           "claude-opus-5.5",
           "ernie-5.5-flash",
-          "gemini-4-carbon",
-          "gemini-4-neon",
           "glm-5.3-flash",
-          "gpt-6.3-astra",
           "inkling-2-small",
           "qwen3.8-flash-next",
         ],
         "Hauptfolie aa-speed": [
           "claude-opus-5.5",
           "gemini-4-neon",
-          "gpt-6.3-astra",
-          "gpt-6.3-astra-persistent",
           "grok-4.7",
           "inkling-2-small",
           "minimax-m3.1-flash",

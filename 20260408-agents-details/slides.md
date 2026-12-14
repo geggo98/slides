@@ -2063,8 +2063,8 @@ gpt-6.3-astra steht seit 14.12. im AA-Stand. Unter Max liegen die Stufen
 xhigh (62,2 bei 2,40 €), high (61,1 bei 1,71 €) und medium (57,2 bei
 0,89 €); xhigh kostet also weniger als die Hälfte von Max für knapp zwei
 Punkte weniger. AA führt dazu eine Stufe „Persistent“ (63,0 bei 16,24 €).
-Das Chart kennt sie nicht als Effort-Stufe und zeigt sie als eigenes Modell
-gpt-6.3-astra-persistent; Max dominiert sie. Von den Produkten führt
+Das Chart zählt sie wie eine Effort-Stufe; Max dominiert sie (höherer Index,
+billiger), also zeigt das Chart sie nicht. Von den Produkten führt
 gpt-6.3-astra bisher nur Grok Build (Modellseite 14.12.: „GPT-6.3 Astra
 (OpenAI): input $8/M“); Junie und Windsurf nennen weiter GPT-6.2 Astra, das
 AA nicht mehr misst. Ob gpt-6.3-astra allgemein verfügbar ist, ist nicht
@@ -2084,7 +2084,7 @@ Neu im Chart am 14.12.: muse-ember-1.1 von Meta (bei AA „Muse Ember 1.1“,
 Stufe Max, 40,8 bei 0,07 €, 172 tok/s) löst muse-ember ab und steht unten
 auf der Kostenfront. ling-3.2-flash von InclusionAI (32,7 bei 0,67 €,
 110 tok/s) löst ling-3.1-flash-1019 ab, das keinen Tempo-Wert hatte. Dazu
-gpt-6.3-astra und gpt-6.3-astra-persistent (siehe oben). Weggefallen sind
+gpt-6.3-astra (siehe oben). Weggefallen sind
 gpt-6.2-astra, muse-ember und ling-3.1-flash-1019: AA führt sie nicht mehr,
 und der v4-Stand kennt keines davon, also steht auch kein umgerechneter Wert
 in den Presets. Grok Build nennt Muse Ember 1.1 auf der Modellseite als
@@ -2323,23 +2323,18 @@ Nicht überziehen: Anthropic veröffentlicht keine festen Message- oder
 Stundenzahlen. Was kursiert (~225 vs. ~900 Nachrichten pro 5 h), sind
 Community-Schätzungen — als Größenordnung erwähnen, nicht als Faktum.
 
-Entzerrte Marker: bis 7,0 px verschoben, höchstens 1,0 Indexpunkte senkrecht oder 3,9 % im Preis bzw. Tempo waagerecht.
+Entzerrte Marker: bis 7,9 px verschoben, höchstens 0,6 Indexpunkte senkrecht oder 5,5 % im Preis bzw. Tempo waagerecht.
 In der Kostenansicht liegen glm-5.3-flash (0,51 €, 27,7) und
-qwen3.8-flash-next (0,50 €, 28,5) fast aufeinander und rücken je 4,6 px
+qwen3.8-flash-next (0,50 €, 28,5) fast aufeinander und rücken je 3,9 px
 senkrecht auseinander. ernie-5.5-flash (1,00 €, 31,3) und inkling-2-small
-(1,03 €, 30,7) rücken je 4,7 px waagerecht auseinander. Seit 14.12. liegen
-gpt-6.3-astra (5,37 €, 64,0) und gemini-4-neon (5,65 €, 61,5) nah
-beieinander und rücken je 4,8 px waagerecht auseinander. Mit dem
+(1,03 €, 30,7) rücken je 4,3 px waagerecht auseinander. Mit dem
 Kontingent-Schalter landet claude-opus-5.5 (×0,8: 7,03 €) nahe bei
-gemini-4-carbon (6,79 €); beide rücken je 4,3 px waagerecht auseinander.
-Carbon weicht seit 14.12. wieder mit aus, weil die Indexachse jetzt bis 78
-reicht und die beiden enger übereinander liegen. In der Tempoansicht liegen
-seit 14.12. claude-opus-5.5 (115 tok/s, 59,1) und gemini-4-neon (113 tok/s,
-61,5) fast aufeinander und rücken je 7,0 px waagerecht auseinander, beide
-auf der Front. gpt-6.3-astra (60 tok/s, 64,0) und gpt-6.3-astra-persistent
-(61 tok/s, 63,0) rücken je 3,6 px senkrecht auseinander, inkling-2-small und
-minimax-m3.1-flash (beide 130 tok/s) je 1,8 px senkrecht, grok-4.7
-(99 tok/s) und tencent-hy4 (96 tok/s) je 1,1 px waagerecht. Auch in den
+gemini-4-carbon (6,79 €); Opus rückt 7,9 px waagerecht weg, Carbon bleibt
+stehen. In der Tempoansicht liegen claude-opus-5.5 (115 tok/s, 59,1) und
+gemini-4-neon (113 tok/s, 61,5) fast aufeinander und rücken je 7,0 px
+waagerecht auseinander, beide auf der Front. inkling-2-small und
+minimax-m3.1-flash (beide 130 tok/s) rücken je 1,8 px senkrecht auseinander,
+grok-4.7 (99 tok/s) und tencent-hy4 (96 tok/s) je 1,1 px waagerecht. Auch in den
 Anbieter-Presets bleibt keine Überlappung übrig. Kein dominierter Punkt
 rückt über die Front. Fadenkreuz und Tooltip zeigen den wahren Wert.
 Die Zahlen rechnet markerDodge.test.ts nach und hält sie gegen diese Notiz.

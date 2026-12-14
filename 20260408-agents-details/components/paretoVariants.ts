@@ -168,27 +168,32 @@ const dez1 = (v: number) => v.toFixed(1).replace(".", ",");
 // einer Spanne von 46 Indexpunkten (22–68, 23–69, 24–70). Gewählt 24–70,
 // 0,08–30 €, Pfeillage unverändert. Der teuerste Punkt (claude-fable-5.2,
 // 23,25 €) liegt weiter im Plot.
-// 14.12.2026: 0,055–60 € und 23–78. muse-ember-1.1 (neu, 0,07 €) lag unter
-// dem Rand von 0,08 €. Rechts oben steht neu gpt-6.3-astra-persistent (16,24 €,
-// 63,0) neben claude-fable-5.2 (23,25 €, 64,8) und gpt-6.3-astra (64,0); bei
-// yMax ≤ 72 fand Fables Label dort mit keiner Skala und keiner Pfeillage
-// Platz. Bei 24–74 und 0,06–30 € hatte jedes Label Platz, aber das
-// Kontingent-Overlay gab kimi-k3.1-pro ein Label, das es ohne nicht hat
-// (`labelLayout.test.ts`). Gitter yMin 22–25 × yMax 72–78 × xMax 30–60 ×
-// xLog.min 0,055/0,06 × sechs Pfeillagen mit beiden Prüfungen
-// (`playwright-tests/aa-cost-scale-grid.ts`): 6 Treffer, alle 23–78 und
-// 0,055–60 €, jede Pfeillage. Die Nachbarschaft (yMin 22–24 × yMax 77–80 ×
-// xMax 50–70 × xLog.min 0,05–0,06, Pfeillage wie bisher) hat 18 Treffer, die
-// Wahl liegt also nicht auf einer Kante. Pfeillage unverändert. In beiden
-// Overlay-Zuständen weicht gemini-4-carbon wieder claude-opus-5.5 mit
-// Kontingent aus (`yieldFixed`), wie bis 30.11.2026.
+// 14.12.2026: 0,065–25 € und 25–66. Gegenüber 07.12. ist die Skala wieder
+// enger als beim ersten Entwurf dieses Stands (0,055–60 € × 23–78), den
+// gpt-6.3-astra-persistent (16,24 €, 63,0) verlangt hatte. AA führt
+// „Persistent“ wie eine Effort-Stufe; `effortOf` zählt sie jetzt dazu, und
+// Max (5,37 €, 64,0) dominiert sie: Das Chart zeigt je Modell nur eine Stufe,
+// der Punkt entfällt. muse-ember-1.1 (neu, 0,07 €) lag unter dem Rand von
+// 0,08 €, und die Skala 0,08–30 € × 24–70 aus dem Stand vom 07.12. lässt
+// claude-fable-5.2 ohne Labelplatz (neben gpt-6.3-astra, 64,0, und
+// gemini-4-neon). Gitter yMin 22–26 × yMax 66–80 × xMax 25/30/35/40/50/60/70 ×
+// xLog.min 0,05–0,08 (Schritt 0,005) × sechs Pfeillagen, geprüft wie
+// `paretoVariants.test.ts` und `labelLayout.test.ts` (beide Overlay-Zustände,
+// Overlay verschiebt kein festes Label, Pfeile im Plot; Ticks nur innerhalb
+// der Skala), `playwright-tests/aa-cost-scale-grid.ts`: 428 Treffer, kein
+// glatter Bereich, sondern verstreute Inseln — die Platzierung ist ein
+// gieriger Durchlauf und springt mit jeder Skala. Gewählt die engste Fläche
+// (Dekaden × Indexpunkte: 106 gegen 118 bei 0,08–30 € × 24–70): 25–66,
+// 0,065–25 €, Pfeillage wie vor dem Stand vom 14.12. Der teuerste Punkt
+// (claude-fable-5.2, 23,25 €) liegt knapp im Plot. Nachbarn mit xMax 30 haben
+// keinen Treffer; xMax 35 (112) wäre die nächste Wahl.
 const AA_BASE = { W: 932, L: 46, R: 10, T: 10, H: 306, B: 33 } as const;
 const AA_COST_SCALE: Scale = makeScale({
   ...AA_BASE,
-  xMax: 60,
-  xLog: { min: 0.055 },
-  yMin: 23,
-  yMax: 78,
+  xMax: 25,
+  xLog: { min: 0.065 },
+  yMin: 25,
+  yMax: 66,
 });
 // x = 1000/tps: am 31.10.2026 4,3 s (235 tok/s) bis 32,4 s (31 tok/s,
 // kimi-k3.1-pro) je 1 000 Tokens; am 09.11.2026 (neue AA-Tempo-Methodik)
@@ -225,8 +230,8 @@ const AA_SPEED_SCALE: Scale = makeScale({
 
 const AA_COST_TICKS = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
 const AA_Y_TICKS = [25, 30, 35, 40, 45, 50, 55, 60];
-/** Kostenansicht: Skala 23–78 (seit 14.12.2026), die Ticks reichen bis 75. */
-const AA_COST_Y_TICKS = [...AA_Y_TICKS, 65, 70, 75];
+/** Kostenansicht: Skala 25–66 (seit 14.12.2026), die Ticks reichen bis 65. */
+const AA_COST_Y_TICKS = [...AA_Y_TICKS, 65];
 /** Tempoansicht: Skala 23–68, die Ticks decken sie von 25 bis 65 ab. */
 const AA_SPEED_Y_TICKS = [...AA_Y_TICKS, 65];
 /** tok/s-Ticks von schnell nach langsam — in x-Koordinaten 1000/t. */
@@ -418,7 +423,7 @@ export const VARIANTS: Record<VariantId, ParetoVariant> = {
     ],
     ariaIntro:
       "Streudiagramm Artificial-Analysis-Intelligence-Index gegen Kosten pro Task in Euro, " +
-      "x-Achse logarithmisch von 0,055 bis 60 Euro, unterteilt in vier Quadranten: " +
+      "x-Achse logarithmisch von 0,065 bis 25 Euro, unterteilt in vier Quadranten: " +
       "Sweet Spot (billig und stark), Leistung um jeden Preis (teuer und stark), Budget-Ecke " +
       "(billig und schwach), Geldverbrennung (teuer und schwach). Stand " +
       AA_STAND,

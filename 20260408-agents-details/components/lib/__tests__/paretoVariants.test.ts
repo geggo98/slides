@@ -166,10 +166,11 @@ describe("aaData — die beiden Punktmengen", () => {
     // 32 seit 30.11.2026: ernie-5.5-flash (Baidu) ist neu im v5-Stand.
     // 34 seit 07.12.2026: amazon-ergo, minimax-m4 und glm-5.4 sind neu,
     // glm-5.3 (abgelöst von glm-5.4) führt AA nicht mehr.
-    // 35 seit 14.12.2026: gpt-6.3-astra löst gpt-6.2-astra ab, dazu
-    // gpt-6.3-astra-persistent als eigener Eintrag; muse-ember-1.1 löst
-    // muse-ember ab, ling-3.2-flash ling-3.1-flash-1019.
-    expect(AA_COST.length).toBe(35);
+    // 34 auch seit 14.12.2026: gpt-6.3-astra löst gpt-6.2-astra ab,
+    // muse-ember-1.1 löst muse-ember ab, ling-3.2-flash ling-3.1-flash-1019.
+    // „Persistent“ ist eine Effort-Stufe von gpt-6.3-astra (`effortOf`), kein
+    // eigenes Modell; Max dominiert sie.
+    expect(AA_COST.length).toBe(34);
     const v5 = JSON.parse(
       readFileSync(
         join(import.meta.dirname, "../../../data/artificialanalysis", AA_BOARD),
@@ -187,7 +188,7 @@ describe("aaData — die beiden Punktmengen", () => {
       "utf8",
     );
     // Die Notiz nennt „301 Einträge, 121 aktive mit Kosten; 24 weitere aus v4
-    // umgerechnet“ und „35 Modelle“ (Stand 14.12.2026).
+    // umgerechnet“ und „34 Modelle“ (Stand 14.12.2026).
     expect(src).toContain(
       `${v5.length} Einträge, ${gemessen} aktive mit Kosten; ${umgerechnet} weitere aus v4 umgerechnet`,
     );

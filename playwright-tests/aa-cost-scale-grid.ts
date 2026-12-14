@@ -3,9 +3,12 @@
 // Herkunft: 07.12.2026, gpt-6.1-terra-non-reasoning ohne Labelplatz.
 // Seit 14.12.2026 prüft es auch, dass das Kontingent-Overlay kein festes
 // Label verschiebt (CARBON_FREE=1: und dass gemini-4-carbon nicht ausweicht).
-// 14.12.2026: Bereiche auf yMin 22–25 × yMax 72–78 × xMax 30–60 × xLog.min
-// 0,055/0,06 gesetzt (claude-fable-5.2 ohne Labelplatz neben
-// gpt-6.3-astra-persistent, kimi-k3.1-pro nur mit Overlay beschriftet).
+// 14.12.2026: Bereiche zuerst auf yMin 22–25 × yMax 68–78 × xMax 30–60 ×
+// xLog.min 0,055–0,08 gesetzt (claude-fable-5.2 ohne Labelplatz, kimi-k3.1-pro
+// nur mit Overlay beschriftet); die Ticks folgen der Skala (nur Ticks ≤ yMax).
+// Nach dem Wegfall von gpt-6.3-astra-persistent (Effort-Stufe, dominiert)
+// fand dieses Gitter keinen Treffer. Jetzt yMin 22–26 × yMax 66–80 ×
+// xMax 25–70 × xLog.min 0,05–0,08: 428 Treffer, gewählt 25–66, 0,065–25 €.
 // (Kopf von aa-cost-grid.ts:) yMax × Pfeilknoten
 // × Ziel, geprüft wie paretoVariants.test.ts und labelLayout.test.ts (beide
 // Overlay-Zustände, Rang 0/1 beschriftet, Preset-Fronten beschriftet, Pfeile
@@ -179,10 +182,10 @@ if (process.argv[2] === "now") {
   process.exit(0);
 }
 const res: string[] = [];
-for (const yMin of [22, 23, 24, 25])
-  for (const yMax of [72, 73, 74, 75, 76, 78])
-    for (const xMax of [30, 40, 50, 60])
-      for (const xmin of [0.055, 0.06])
+for (const yMin of [22, 23, 24, 25, 26])
+  for (const yMax of [66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 78, 80])
+    for (const xMax of [25, 30, 35, 40, 50, 60, 70])
+      for (const xmin of [0.05, 0.055, 0.06, 0.065, 0.07, 0.075, 0.08])
         for (const [hx, hy, tx, ty] of [
           [0.5, 50, 0.13, 56],
           [0.5, 48, 0.13, 56],
@@ -200,6 +203,7 @@ for (const yMin of [22, 23, 24, 25])
           });
           const V: ParetoVariant = {
             ...base,
+            yTicks: base.yTicks.filter((t) => t >= yMin && t <= yMax),
             scale,
             arrows: {
               ...base.arrows,

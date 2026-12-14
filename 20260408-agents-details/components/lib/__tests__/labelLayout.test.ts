@@ -242,16 +242,13 @@ describe("Hauptfolie (pareto-heute) — Default ohne Überschneidung", () => {
   // Stand 16.11.2026 (aa-cost). Ändert sich die Liste mit einem neuen Board,
   // 07.12.2026: gemini-4-carbon trägt wieder ein Label; geändert hat sich
   // das mit dem Cursor-Katalog vom 07.12.2026, nicht mit dem AA-Stand.
+  // 14.12.2026: Skala 25–66 × 0,065–25 € (`AA_COST_SCALE`); gemini-4-carbon,
+  // kimi-k3.1-pro, step-5, amazon-ergo und tencent-hy4 tragen jetzt Labels.
   // ist das ein Befund für den PR, kein Fehler: `vitest -u` und hinsehen.
   it("lässt im Default nur diese Punkte namenlos", () => {
     const { layout } = pareto(false);
     expect(layout.dropped).toMatchInlineSnapshot(`
       [
-        "gemini-4-carbon",
-        "kimi-k3.1-pro",
-        "step-5",
-        "amazon-ergo",
-        "tencent-hy4",
         "ling-3.2-flash",
         "ernie-5.5-flash",
         "mimo-v2.6-pro",
@@ -274,7 +271,8 @@ describe("Hauptfolie (pareto-heute) — kein Schalter verschiebt ein Label", () 
     // Claude-Punkt einen festen (Carbon 4,80 €); seit 23.11.2026 steht Carbon
     // wieder bei 6,79 €, Opus ×0,8 bei 7,03 €. Seit 07.12.2026 (Kostenachse
     // bis 30 € statt 40 €) liegen die beiden weit genug auseinander; seit
-    // 14.12.2026 (Indexachse bis 74 statt 70) weicht Carbon wieder aus.
+    // 14.12.2026 (Skala 25–66 und 0,065–25 €) ebenfalls. Die Zwischenfassung
+    // mit Indexachse bis 78 hatte Carbon ausweichen lassen.
     const claude = aus.pts.filter((p) => p.movable).map((p) => p.id);
     expect(claude.length).toBe(4);
     const gewichen = aus.pts
@@ -284,7 +282,7 @@ describe("Hauptfolie (pareto-heute) — kein Schalter verschiebt ein Label", () 
         (id) =>
           JSON.stringify(aus.pos.get(id)) !== JSON.stringify(an.pos.get(id)),
       );
-    expect(gewichen).toStrictEqual(["gemini-4-carbon"]);
+    expect(gewichen).toStrictEqual([]);
     const movable = new Set([...claude, ...gewichen]);
     for (const [id, p] of aus.layout.core) {
       if (movable.has(id)) continue;
