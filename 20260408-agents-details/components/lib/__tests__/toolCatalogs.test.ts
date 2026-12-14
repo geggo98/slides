@@ -81,6 +81,16 @@ describe("parseCursor, Listenformat", () => {
     ]);
   });
 
+  // Quelle: Rohseite models-and-pricing.md vom 14.12.2026, Zeile
+  // `* Muse Ember 1.1 (Meta): input free, …` (kostenlos, daher kein Preis).
+  it("liest auch „input free“ (Muse Ember 1.1), aber keine Plan-Zeile mit „free“", () => {
+    const frei = [
+      "* **Free.** input free im Plan",
+      "* Muse Ember 1.1 (Meta): input free, cache write -, cache read free, output free",
+    ].join("\n");
+    expect(parseCursor(frei)).toStrictEqual([{ name: "Muse Ember 1.1" }]);
+  });
+
   it("ein Abschnitt nach „Older models“ macht nichts mehr versteckt", () => {
     const nach = md + "\n\n### Neu\n\n* X (Y): input $1/M\n";
     expect(parseCursor(nach).at(-1)).toStrictEqual({ name: "X" });
@@ -189,7 +199,7 @@ describe("mindestzahl", () => {
     const w = CATALOGS.windsurf.models;
     expect(w.some((x) => x.evidence)).toBe(false);
     expect(mindestzahl("windsurf", w)).toBe(Math.ceil(0.8 * w.length));
-    expect(mindestzahl("windsurf", w)).toBe(228); // ⌈0,8 × 285⌉, seit 30.11.2026
+    expect(mindestzahl("windsurf", w)).toBe(244); // ⌈0,8 × 305⌉, seit 14.12.2026
   });
 });
 
@@ -228,17 +238,17 @@ describe("Schnappschüsse", () => {
   for (const id of ["cursor", "windsurf", "jetbrains-ai"] as const) {
     it(`${id}: Mindestzahl, Hash und Abrufdatum stimmen`, () => {
       const c = CATALOGS[id];
-      const e = index.find(
-        (x) => x.tool === id && x.fetched_at.startsWith(c.retrieved),
-      );
+      // Mehrere Abrufe am selben Tag sind möglich (14.12.2026: Cursor zweimal,
+      // nach der Parser-Korrektur für „input free“); der Katalog muss der
+      // jüngste Eintrag des Tools sein, nicht irgendeiner des Tages.
+      const e = index
+        .filter((x) => x.tool === id && x.fetched_at.startsWith(c.retrieved))
+        .at(-1);
       expect(e, `${id} fehlt im Index`).toBeDefined();
-      // `find` nimmt den ersten Treffer; ein zweiter Eintrag desselben Tages
-      // bliebe sonst unbemerkt.
       expect(
-        index.filter(
-          (x) => x.tool === id && x.fetched_at.startsWith(c.retrieved),
-        ).length,
-      ).toBe(1);
+        index.filter((x) => x.tool === id).at(-1),
+        `${id}: ein jüngerer Abruf steht im Index`,
+      ).toBe(e);
       expect(c.models.length).toBe(e!.models);
       // Von Hand recherchiert (`fetch.ts --manual`): keine Mindestzahl, dafür
       // ein Beleg je Modell.

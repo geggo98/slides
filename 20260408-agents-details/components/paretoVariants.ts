@@ -168,13 +168,32 @@ const dez1 = (v: number) => v.toFixed(1).replace(".", ",");
 // einer Spanne von 46 Indexpunkten (22–68, 23–69, 24–70). Gewählt 24–70,
 // 0,08–30 €, Pfeillage unverändert. Der teuerste Punkt (claude-fable-5.2,
 // 23,25 €) liegt weiter im Plot.
+// 14.12.2026: 0,065–25 € und 25–66. Gegenüber 07.12. ist die Skala wieder
+// enger als beim ersten Entwurf dieses Stands (0,055–60 € × 23–78), den
+// gpt-6.3-astra-persistent (16,24 €, 63,0) verlangt hatte. AA führt
+// „Persistent“ wie eine Effort-Stufe; `effortOf` zählt sie jetzt dazu, und
+// Max (5,37 €, 64,0) dominiert sie: Das Chart zeigt je Modell nur eine Stufe,
+// der Punkt entfällt. muse-ember-1.1 (neu, 0,07 €) lag unter dem Rand von
+// 0,08 €, und die Skala 0,08–30 € × 24–70 aus dem Stand vom 07.12. lässt
+// claude-fable-5.2 ohne Labelplatz (neben gpt-6.3-astra, 64,0, und
+// gemini-4-neon). Gitter yMin 22–26 × yMax 66–80 × xMax 25/30/35/40/50/60/70 ×
+// xLog.min 0,05–0,08 (Schritt 0,005) × sechs Pfeillagen, geprüft wie
+// `paretoVariants.test.ts` und `labelLayout.test.ts` (beide Overlay-Zustände,
+// Overlay verschiebt kein festes Label, Pfeile im Plot; Ticks nur innerhalb
+// der Skala), `playwright-tests/aa-cost-scale-grid.ts`: 428 Treffer, kein
+// glatter Bereich, sondern verstreute Inseln — die Platzierung ist ein
+// gieriger Durchlauf und springt mit jeder Skala. Gewählt die engste Fläche
+// (Dekaden × Indexpunkte: 106 gegen 118 bei 0,08–30 € × 24–70): 25–66,
+// 0,065–25 €, Pfeillage wie vor dem Stand vom 14.12. Der teuerste Punkt
+// (claude-fable-5.2, 23,25 €) liegt knapp im Plot. Nachbarn mit xMax 30 haben
+// keinen Treffer; xMax 35 (112) wäre die nächste Wahl.
 const AA_BASE = { W: 932, L: 46, R: 10, T: 10, H: 306, B: 33 } as const;
 const AA_COST_SCALE: Scale = makeScale({
   ...AA_BASE,
-  xMax: 30,
-  xLog: { min: 0.08 },
-  yMin: 24,
-  yMax: 70,
+  xMax: 25,
+  xLog: { min: 0.065 },
+  yMin: 25,
+  yMax: 66,
 });
 // x = 1000/tps: am 31.10.2026 4,3 s (235 tok/s) bis 32,4 s (31 tok/s,
 // kimi-k3.1-pro) je 1 000 Tokens; am 09.11.2026 (neue AA-Tempo-Methodik)
@@ -190,18 +209,31 @@ const AA_COST_SCALE: Scale = makeScale({
 // gibt es erst ab einer Indexspanne von 56 und xMax ≤ 38. Gewählt die
 // kleinste Spanne mit zwei Durchgängen und allen Prüfungen der Tests:
 // 18–74, xMax 34 (kimi-k3.1-pro: 30,7 s), xMin 2,15 (muse-ember: 2,26 s).
+// 14.12.2026: 2,8–38 s und Index 23–68. muse-ember (2,26 s) führt AA nicht
+// mehr, der schnellste Punkt ist amazon-ergo (3,0 s); kimi-k3.1-pro liegt bei
+// 35,0 s (29 tok/s). Neu auf der Front steht gemini-4-neon (113 tok/s, 61,5)
+// zwischen claude-opus-5.5 (115 tok/s, 59,1) und claude-fable-5.2 (108 tok/s,
+// 64,8); alle drei rücken als Frontpunkte nur waagerecht, zusammen höchstens
+// 2 × 8 px, und brauchen 2 × 19 px. Neon und Fable trennt deshalb nur die
+// Höhe: 19 px für 3,3 Indexpunkte erlauben höchstens 45 Punkte Spanne. Bei
+// 18–74 blieb 3,5 px Überlappung (20 Durchgänge), bei 23–68 trennen zwei.
+// Gitter `playwright-tests/aa-speed-scale-grid.ts` (Spannen 44–45 × xMax
+// 38/40 × Knoten rechts, dieselben Prüfungen wie die Tests samt
+// Entzerrung): 180 Treffer. Die Ticks enden deshalb bei 25 und 65.
 const AA_SPEED_SCALE: Scale = makeScale({
   ...AA_BASE,
-  xMax: 34,
-  xLog: { min: 2.15 },
-  yMin: 18,
-  yMax: 74,
+  xMax: 38,
+  xLog: { min: 2.8 },
+  yMin: 23,
+  yMax: 68,
 });
 
 const AA_COST_TICKS = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
 const AA_Y_TICKS = [25, 30, 35, 40, 45, 50, 55, 60];
-/** Tempoansicht: Skala 18–74, die Ticks decken sie bis 70 ab. */
-const AA_SPEED_Y_TICKS = [20, ...AA_Y_TICKS, 65, 70];
+/** Kostenansicht: Skala 25–66 (seit 14.12.2026), die Ticks reichen bis 65. */
+const AA_COST_Y_TICKS = [...AA_Y_TICKS, 65];
+/** Tempoansicht: Skala 23–68, die Ticks decken sie von 25 bis 65 ab. */
+const AA_SPEED_Y_TICKS = [...AA_Y_TICKS, 65];
 /** tok/s-Ticks von schnell nach langsam — in x-Koordinaten 1000/t. */
 const TPS_TICKS = [300, 200, 100, 60, 40, 30];
 
@@ -221,7 +253,16 @@ const MIG_FUSS = [...AA_COST, ...AA_SPEED].some((p) => p.mig)
   ? " · ≈ = aus Index v4 umgerechnet"
   : "";
 
-const AA_FOOT_COMMON = `Kosten = Ø Kosten eines Durchlaufs des Intelligence Index (Listenpreis × Tokenverbrauch), kein SWE-Task · Tempo-Halo fehlt bei ${AA_NO_TPS.join(", ")} (kein Messwert) · je Modell die beste Effort-Stufe · Index ≥ ${AA_FLOOR} · 1 USD = 0,876 € · Quadranten redaktionell${MIG_FUSS} · Quelle: `;
+// Seit 14.12.2026 hat jedes Modell des Charts einen Tempo-Wert; die Hinweise
+// auf fehlende Werte entfallen dann ganz, statt mit leerer Liste zu stehen.
+const NO_TPS_HALO = AA_NO_TPS.length
+  ? ` · Tempo-Halo fehlt bei ${AA_NO_TPS.join(", ")} (kein Messwert)`
+  : "";
+const NO_TPS_SPEED = AA_NO_TPS.length
+  ? ` · ohne Messwert fehlen: ${AA_NO_TPS.join(", ")}`
+  : "";
+
+const AA_FOOT_COMMON = `Kosten = Ø Kosten eines Durchlaufs des Intelligence Index (Listenpreis × Tokenverbrauch), kein SWE-Task${NO_TPS_HALO} · je Modell die beste Effort-Stufe · Index ≥ ${AA_FLOOR} · 1 USD = 0,876 € · Quadranten redaktionell${MIG_FUSS} · Quelle: `;
 
 const AA_ATTRIBUTION = {
   href: AA_URL,
@@ -303,7 +344,7 @@ export const VARIANTS: Record<VariantId, ParetoVariant> = {
     scale: AA_COST_SCALE,
     xTicks: AA_COST_TICKS,
     xTickLabel: tickLabel,
-    yTicks: AA_Y_TICKS,
+    yTicks: AA_COST_Y_TICKS,
     yTickLabel: String,
     split: { x: 2, y: 45 },
     quadrants: QUADRANTS as Quadrant[],
@@ -382,7 +423,7 @@ export const VARIANTS: Record<VariantId, ParetoVariant> = {
     ],
     ariaIntro:
       "Streudiagramm Artificial-Analysis-Intelligence-Index gegen Kosten pro Task in Euro, " +
-      "x-Achse logarithmisch von 0,08 bis 30 Euro, unterteilt in vier Quadranten: " +
+      "x-Achse logarithmisch von 0,065 bis 25 Euro, unterteilt in vier Quadranten: " +
       "Sweet Spot (billig und stark), Leistung um jeden Preis (teuer und stark), Budget-Ecke " +
       "(billig und schwach), Geldverbrennung (teuer und schwach). Stand " +
       AA_STAND,
@@ -439,9 +480,16 @@ export const VARIANTS: Record<VariantId, ParetoVariant> = {
       // Pfeile zeigen in die leere Ecke links oben, wie in der Kostenansicht.
       // Gesucht auf der alten Skala, auf der neuen (18–74, 2,15–34 s) mit
       // denselben Prüfungen nachgeprüft.
-      hubX: (s) => s.px(5),
-      hubY: (s) => s.py(45),
-      target: (s) => ({ x: s.px(3), y: s.py(51) }),
+      // 14.12.2026: gemini-4-hydrogen (196 tok/s ≈ 5,1 s, Index 54,1) liegt
+      // jetzt unter den Schäften dieses Knotens. Gitter
+      // `playwright-tests/aa-speed-scale-grid.ts`: Skalen mit Spanne 44–45
+      // (siehe `AA_SPEED_SCALE`) × Knoten (4–34 s × 34–45) × Ziel (0,6 oder
+      // 0,7 × Knoten-x, +6 oder +8 Punkte), dieselben Prüfungen wie die
+      // Tests: 180 Treffer, alle mit Knoten rechts bei 25 s oder 30 s; links
+      // ist keine Lage mehr frei. Gewählt Knoten (30 s, 42) → Ziel (21 s, 48).
+      hubX: (s) => s.px(30),
+      hubY: (s) => s.py(42),
+      target: (s) => ({ x: s.px(21), y: s.py(48) }),
     },
     axisTitle:
       "Ø Output-Tokens/s (Ende zu Ende, log. Skala, links = schneller) — Artificial Analysis Intelligence Index",
@@ -457,7 +505,7 @@ export const VARIANTS: Record<VariantId, ParetoVariant> = {
     subTitle: "",
     footnote: [
       {
-        t: `Artificial Analysis Intelligence Index v5 · Stand ${AA_STAND} · Tempo = Ø Output-Tokens/s des Anbieter-Endpunkts, den AA misst, über alle Lastprofile und samt Wartezeit bis zum ersten Token (AA-Methodik seit 03.11.2026) · ohne Messwert fehlen: ${AA_NO_TPS.join(", ")} · je Modell die beste Effort-Stufe · Index ≥ ${AA_FLOOR} · Quadranten redaktionell${MIG_FUSS} · Quelle: `,
+        t: `Artificial Analysis Intelligence Index v5 · Stand ${AA_STAND} · Tempo = Ø Output-Tokens/s des Anbieter-Endpunkts, den AA misst, über alle Lastprofile und samt Wartezeit bis zum ersten Token (AA-Methodik seit 03.11.2026)${NO_TPS_SPEED} · je Modell die beste Effort-Stufe · Index ≥ ${AA_FLOOR} · Quadranten redaktionell${MIG_FUSS} · Quelle: `,
       },
     ],
     attribution: AA_ATTRIBUTION,
@@ -480,7 +528,9 @@ export const VARIANTS: Record<VariantId, ParetoVariant> = {
     ariaFit:
       "Streudiagramm Artificial-Analysis-Intelligence-Index gegen Output-Geschwindigkeit in Tokens pro Sekunde, x-Achse logarithmisch, schnellere Modelle links, Achsen an die Auswahl angepasst, die Quadranten-Linien liegen auf dem Median der Auswahl. Stand " +
       AA_STAND,
-    ariaTail: ` Ohne Geschwindigkeitswert fehlen ${AA_NO_TPS.join(" und ")}.`,
+    ariaTail: AA_NO_TPS.length
+      ? ` Ohne Geschwindigkeitswert fehlen ${AA_NO_TPS.join(" und ")}.`
+      : "",
   },
   "da-cost": {
     id: "da-cost",

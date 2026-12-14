@@ -170,7 +170,7 @@ describe("daData — Modelle und Stufen", () => {
 
 // Die Fronten, die Lead-Text und Sprechernotizen nennen. Bewegt sich eine mit
 // einem neuen Snapshot, muss der Text nach (Runbook, Schritt 5).
-describe("daData — Fronten (Stand 07.12.2026)", () => {
+describe("daData — Fronten (Stand 14.12.2026)", () => {
   it("Preisansicht", () => {
     // 23.11.2026: glm-5.3-flash ist neu auf dem Board (1235 bei 0,24 $, rund
     // 290 Duelle) und steht unten vor minimax-m3.1-flash.
@@ -178,10 +178,13 @@ describe("daData — Fronten (Stand 07.12.2026)", () => {
     // verdrängt glm-5.3-flash (1236 bei 0,24 $): billiger und besser.
     // 07.12.2026: hy4-flash fällt auf 1232 (456 Duelle), glm-5.3-flash steigt
     // auf 1246 und steht wieder auf der Front.
+    // 14.12.2026: muse-ember-1.1 ist neu (1248 bei 0,14 $, 720 Duelle);
+    // glm-5.3-flash steigt auf 1254 und verdrängt minimax-m3.1-flash (1253
+    // bei 0,26 $): billiger und besser.
     expect(paretoFront(DA_COST).front.map((p) => p.label)).toStrictEqual([
       "hy4-flash",
+      "muse-ember-1.1",
       "glm-5.3-flash",
-      "minimax-m3.1-flash",
       "inkling-2-small",
       "qwen4-max",
       "gpt-6.1-sol",
@@ -190,8 +193,9 @@ describe("daData — Fronten (Stand 07.12.2026)", () => {
   });
 
   it("Tempoansicht", () => {
+    // 14.12.2026: gpt-6-sol braucht jetzt 10,2 statt 8,2 min und ist damit
+    // langsamer als deepseek-v4.1-flash (9,0 min, 1292) bei kleinerem Elo.
     expect(paretoFront(DA_SPEED).front.map((p) => p.label)).toStrictEqual([
-      "gpt-6-sol",
       "deepseek-v4.1-flash",
       "claude-opus-5.5",
     ]);

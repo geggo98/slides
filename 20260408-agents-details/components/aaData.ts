@@ -66,14 +66,14 @@
 // der alten Methodik kommen nie neben solche der neuen: umgerechnete v4-Zeilen,
 // die im aktuellen Stand fehlen, haben deshalb kein Tempo (`migrateV4`).
 
-import raw from "../data/artificialanalysis/board-20261207-5837fd55.json";
+import raw from "../data/artificialanalysis/board-20261214-cd766ccf.json";
 import rawV4 from "../data/artificialanalysis/board-20261001-ae520e03.json";
 import { P, type Pt } from "./paretoData";
 
 /** Dateiname des Snapshots oben im Import; der Test hält beide gleich. */
-export const AA_BOARD = "board-20261207-5837fd55.json";
+export const AA_BOARD = "board-20261214-cd766ccf.json";
 /** Abrufdatum dieses Snapshots (`fetched_at` in `index.ndjson`), TT.MM.JJJJ. */
-export const AA_STAND = "07.12.2026";
+export const AA_STAND = "14.12.2026";
 export const AA_URL = "https://artificialanalysis.ai/leaderboards/models";
 /** Wie bei DeepSWE: ein fester Kurs (Stand 21.07.2026), keine Kursbewegung. */
 export const USD_EUR = 0.876;
@@ -126,13 +126,23 @@ export interface AaCfg {
   migrated?: true;
 }
 
-const EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const;
+const EFFORTS = [
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+  "max",
+  "persistent",
+] as const;
 
 /** Stufe aus der Klammer des Namens — „(xhigh)“, „(…, Max Effort, …)“. */
 export function effortOf(name: string): string | null {
   const klammer = name.slice(name.indexOf("("));
   if (!klammer.startsWith("(")) return null;
-  const m = /\b(low|medium|high|xhigh|max)\b(?: effort)?\s*[,)]/i.exec(klammer);
+  const m =
+    /\b(low|medium|high|xhigh|max|persistent)\b(?: effort)?\s*[,)]/i.exec(
+      klammer,
+    );
   return m ? m[1]!.toLowerCase() : null;
 }
 

@@ -166,6 +166,10 @@ describe("aaData — die beiden Punktmengen", () => {
     // 32 seit 30.11.2026: ernie-5.5-flash (Baidu) ist neu im v5-Stand.
     // 34 seit 07.12.2026: amazon-ergo, minimax-m4 und glm-5.4 sind neu,
     // glm-5.3 (abgelöst von glm-5.4) führt AA nicht mehr.
+    // 34 auch seit 14.12.2026: gpt-6.3-astra löst gpt-6.2-astra ab,
+    // muse-ember-1.1 löst muse-ember ab, ling-3.2-flash ling-3.1-flash-1019.
+    // „Persistent“ ist eine Effort-Stufe von gpt-6.3-astra (`effortOf`), kein
+    // eigenes Modell; Max dominiert sie.
     expect(AA_COST.length).toBe(34);
     const v5 = JSON.parse(
       readFileSync(
@@ -183,8 +187,8 @@ describe("aaData — die beiden Punktmengen", () => {
       join(import.meta.dirname, "../..", "ModelRoutingSources.vue"),
       "utf8",
     );
-    // Die Notiz nennt „294 Einträge, 111 aktive mit Kosten; 26 weitere aus v4
-    // umgerechnet“ und „34 Modelle“ (Stand 07.12.2026).
+    // Die Notiz nennt „301 Einträge, 121 aktive mit Kosten; 24 weitere aus v4
+    // umgerechnet“ und „34 Modelle“ (Stand 14.12.2026).
     expect(src).toContain(
       `${v5.length} Einträge, ${gemessen} aktive mit Kosten; ${umgerechnet} weitere aus v4 umgerechnet`,
     );
@@ -192,9 +196,9 @@ describe("aaData — die beiden Punktmengen", () => {
   });
 
   it("rechnet USD zum festen Kurs in € um", () => {
-    // Seit 23.11.2026 gpt-6.2-astra: AA führt gpt-6-astra nicht mehr.
-    const c = AA_CFGS.find((x) => x.model === "gpt-6-2-astra")!;
-    const p = AA_COST.find((x) => x.label === "gpt-6.2-astra")!;
+    // Seit 14.12.2026 gpt-6.3-astra: AA führt gpt-6.2-astra nicht mehr.
+    const c = AA_CFGS.find((x) => x.model === "gpt-6-3-astra")!;
+    const p = AA_COST.find((x) => x.label === "gpt-6.3-astra")!;
     expect(p.x).toBeCloseTo(c.usd * USD_EUR, 2);
     expect(p.y).toBeCloseTo(c.index, 1);
   });
@@ -213,8 +217,16 @@ describe("aaData — die beiden Punktmengen", () => {
     );
     expect(fehlt.sort()).toStrictEqual([...AA_NO_TPS].sort());
     // qwen4-max (neu am 16.11.2026) hat seit 23.11.2026 einen Tempo-Wert
-    // (64 tok/s).
-    expect(AA_NO_TPS).toStrictEqual(["ling-3.1-flash-1019"]);
+    // (64 tok/s). Seit 14.12.2026 hat jedes Modell einen: ling-3.2-flash
+    // (110 tok/s) löst ling-3.1-flash-1019 ab, das keinen hatte.
+    expect(AA_NO_TPS).toStrictEqual([]);
+    // Ohne fehlende Werte nennen Fußzeilen und aria-Text keine leere Liste.
+    for (const id of ["aa-cost", "aa-speed"] as const) {
+      const V = VARIANTS[id];
+      const fuss = V.footnote.map((f) => f.t).join("");
+      expect(fuss, id).not.toMatch(/fehlt bei {2}|fehlen: ·|fehlen: {2}/);
+      expect(V.ariaTail, id).not.toMatch(/fehlen \./);
+    }
   });
 
   it("nimmt für die Tempo-Achse die Zeit je 1 000 Tokens: schnell heißt kleines x", () => {
@@ -236,23 +248,28 @@ describe("aaData — die beiden Punktmengen", () => {
     // Stand 23.11.2026: gpt-6.2-sol (neu, 57,3 bei 0,89 €) ersetzt gpt-6.1-sol,
     // das AA nicht mehr führt; gpt-6.2-astra (neu, 62,1 bei 3,50 €) verdrängt
     // gemini-4-carbon (60,0, wieder 6,79 € statt 4,80 €).
+    // 14.12.2026: muse-ember-1.1 (neu, 40,8 bei 0,07 €) ist billiger und
+    // besser als mimo-v2.6-flash, muse-ember (nicht mehr bei AA) und
+    // claude-haiku-5.5 (jetzt 1,63 € statt 0,36 €). gpt-6.3-astra (64,0 bei
+    // 5,37 €) löst gpt-6.2-astra ab.
     expect(paretoFront(AA_COST).front.map((p) => p.label)).toStrictEqual([
-      "mimo-v2.6-flash",
-      "muse-ember",
-      "claude-haiku-5.5",
+      "muse-ember-1.1",
       "gpt-6.1-terra",
       "gpt-6.2-sol",
-      "gpt-6.2-astra",
+      "gpt-6.3-astra",
       "claude-fable-5.2",
     ]);
     // Tempo: seit 07.12.2026 verdrängt amazon-ergo (neu, 337 tok/s, 38,0)
     // claude-haiku-5.5 (254 tok/s, 36,5) — schneller und besser.
+    // 14.12.2026: muse-ember fällt weg (nicht mehr bei AA); gemini-4-neon
+    // (jetzt 113 statt 96 tok/s, 61,5) ist schneller als claude-fable-5.2
+    // (108 tok/s) und steht vor ihm.
     expect(paretoFront(AA_SPEED).front.map((p) => p.label)).toStrictEqual([
-      "muse-ember",
       "amazon-ergo",
       "gemini-4-hydrogen",
       "claude-sonnet-5.5",
       "claude-opus-5.5",
+      "gemini-4-neon",
       "claude-fable-5.2",
     ]);
     // Auf beiden Fronten nur gemessene v5-Werte, keine aus v4 umgerechneten.
@@ -456,8 +473,9 @@ describe("Werkzeug-Kataloge in den AA-Ansichten", () => {
     expect(presetModels("windsurf", AA_COST)).toContain("gpt-6.1-terra");
     expect(presetModels("windsurf", AA_COST)).not.toContain("muse-wonder");
     expect(presetModels("cursor", AA_COST)).toContain("claude-sonnet-5.5");
-    // Seit dem Katalog vom 07.12.2026 führt Cursor auch GPT-6.2 Astra.
-    expect(presetModels("cursor", AA_COST)).toContain("gpt-6.2-astra");
+    // Seit dem Katalog vom 07.12.2026 führt Cursor auch GPT-6.2 Astra, seit
+    // 14.12.2026 GPT-6.3 Astra (AA führt 6.2 Astra nicht mehr).
+    expect(presetModels("cursor", AA_COST)).toContain("gpt-6.3-astra");
     // JetBrains AI führt seit dem Katalog vom 28.10. auch GPT-6 und Opus 5.5
     // des aktuellen Felds. claude-fable-5.1 fehlt seit 16.11.2026: AA führt es
     // nicht mehr in v5 (am 09.11. gemessen mit 49,2), es steht nur noch als

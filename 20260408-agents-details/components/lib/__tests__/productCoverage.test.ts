@@ -89,11 +89,17 @@ describe("coverage", () => {
     // Cursor-Katalog (−16 Familien: gpt-5, -5-codex, -5-mini, -5.1-codex(-max,
     // -mini), -5.2(-codex), -5.3-codex, -5.4(-mini, -nano), -5.5, 5.6-luna,
     // -sol, -terra). Gezeichnet entfallen Kosten 7, Tempo 1, DesignArena 10.
+    // 14.12.2026: Cursor +1 Familie (gpt-6.3-astra, bei AA gemessen),
+    // Windsurf +2 (gpt-6.2-astra, gpt-6.2-sol). AA führt gpt-6.2-astra nicht
+    // mehr, und der v4-Stand kennt es nicht: Bei Windsurf und Junie ist es
+    // ungezeichnet (Junie 19 von 20), gpt-6.2-sol zeichnet Windsurf.
+    // 14.12.2026 (später): Cursor +1 Familie (muse-ember-1.1, „input free“,
+    // von AA mit Kosten, Tempo und von DesignArena gemessen): überall +1/+1.
     "aa-cost": {
-      cursor: [49, 40],
-      windsurf: [57, 38],
+      cursor: [51, 41],
+      windsurf: [59, 39],
       "jetbrains-ai": [42, 25],
-      junie: [20, 20],
+      junie: [20, 19],
     },
     // Seit 09.11.2026 ohne Tempo für Modelle, die nur der v4-Stand kennt: deren
     // Wert stammt aus der alten AA-Methodik (`aaData.ts`, „Tempo seit 03.11.2026“).
@@ -101,11 +107,13 @@ describe("coverage", () => {
     // Cursor und Windsurf zeichnen je eines weniger.
     // 07.12.2026: Cursor +7 GPT-6-Familien, vier davon mit Tempo (gpt-6-luna,
     // gpt-6.1-terra, gpt-6.2-astra, gpt-6.2-sol); die drei umgerechneten nicht.
+    // 14.12.2026: Cursor tauscht gpt-6.2-astra gegen gpt-6.3-astra (19 bleibt),
+    // Windsurf +1 (gpt-6.2-sol), Junie −1 (gpt-6.2-astra).
     "aa-speed": {
-      cursor: [49, 19],
-      windsurf: [57, 14],
+      cursor: [51, 20],
+      windsurf: [59, 15],
       "jetbrains-ai": [42, 6],
-      junie: [20, 13],
+      junie: [20, 12],
     },
     // DesignArena (16.11.2026): Preise hat jedes Modell des Boards, und seit
     // diesem Stand auch eine Zeit fast jedes (82 von 83; am 09.11.2026 nur 28
@@ -120,15 +128,17 @@ describe("coverage", () => {
     // steht nicht mehr auf dem Board; Windsurf zeichnet im Preis deshalb
     // weiter 37, in der Zeit 37 statt 36.
     // 07.12.2026: Cursor +7 GPT-6-Familien, alle sieben bei DesignArena.
+    // 14.12.2026: gpt-6.3-astra ist neu bei DesignArena (Cursor +1);
+    // Windsurf +2 (gpt-6.2-astra, gpt-6.2-sol), beide auf dem Board.
     "da-cost": {
-      cursor: [49, 42],
-      windsurf: [57, 37],
+      cursor: [51, 44],
+      windsurf: [59, 39],
       "jetbrains-ai": [42, 27],
       junie: [20, 20],
     },
     "da-speed": {
-      cursor: [49, 42],
-      windsurf: [57, 37],
+      cursor: [51, 44],
+      windsurf: [59, 39],
       "jetbrains-ai": [42, 27],
       junie: [20, 20],
     },
@@ -237,7 +247,10 @@ describe("Texte für eine Auswahl", () => {
     const t = text(leadFor(cost, jb));
     // 23.11.2026: gpt-5-mini 0,12 € statt 0,11 € — der Kostenfit der
     // v4-Umrechnung ist mit dem neuen Stand neu bestimmt.
-    expect(t).toContain("gpt-5-mini 0,12 € (≈ 8,1) → gpt-6-luna 0,13 € (27,9)");
+    // 14.12.2026: gpt-5-mini 0,13 € (Kostenfit neu bestimmt), gpt-6-luna
+    // 0,18 € statt 0,13 € (AA: 0,20 statt 0,15 USD je Durchlauf, Index und
+    // Listenpreis gleich).
+    expect(t).toContain("gpt-5-mini 0,13 € (≈ 8,1) → gpt-6-luna 0,18 € (27,9)");
     expect(t).toContain("claude-opus-5.5 8,79 € (59,1)");
     expect(t).toContain("JetBrains AI: 5 von 25 auf der Front, die übrigen 20");
   });
@@ -253,9 +266,9 @@ describe("Texte für eine Auswahl", () => {
     const t = text(leadFor(V, { ...s, front }));
     expect(t).toContain("Wo Du wartest");
     // neun Sprossen: kompakt, ohne Scores (sonst läuft die Folie über)
-    // Stand 07.12.2026; die Auswahl sind die ersten neun Modelle mit Tempo.
+    // Stand 14.12.2026; die Auswahl sind die ersten neun Modelle mit Tempo.
     expect(t).toContain(
-      "minimax-m3.1-flash 143 tok/s → minimax-m4 144 tok/s → gpt-6-luna 154 tok/s → ernie-5.5-flash 166 tok/s",
+      "minimax-m3.1-flash 130 tok/s → claude-sonnet-5.5 153 tok/s → gpt-6-luna 154 tok/s → muse-ember-1.1 172 tok/s",
     );
     expect(t).not.toContain("(≈");
     expect(t.indexOf("gemini-4-hydrogen")).toBeGreaterThan(-1);
