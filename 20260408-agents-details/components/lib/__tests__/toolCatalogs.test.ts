@@ -189,7 +189,7 @@ describe("mindestzahl", () => {
     const w = CATALOGS.windsurf.models;
     expect(w.some((x) => x.evidence)).toBe(false);
     expect(mindestzahl("windsurf", w)).toBe(Math.ceil(0.8 * w.length));
-    expect(mindestzahl("windsurf", w)).toBe(228); // ⌈0,8 × 285⌉, seit 30.11.2026
+    expect(mindestzahl("windsurf", w)).toBe(244); // ⌈0,8 × 305⌉, seit 14.12.2026
   });
 });
 

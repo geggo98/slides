@@ -247,8 +247,14 @@ describe("Hauptfolie (pareto-heute) — Default ohne Überschneidung", () => {
     const { layout } = pareto(false);
     expect(layout.dropped).toMatchInlineSnapshot(`
       [
-        "deepseek-v4.1-flash-1017",
+        "gemini-4-carbon",
+        "kimi-k3.1-pro",
+        "step-5",
+        "amazon-ergo",
+        "tencent-hy4",
+        "ling-3.2-flash",
         "ernie-5.5-flash",
+        "mimo-v2.6-pro",
         "qwen3.8-flash-next",
         "minimax-m3.1-flash",
         "mistral-large-4",
@@ -267,7 +273,8 @@ describe("Hauptfolie (pareto-heute) — kein Schalter verschiebt ein Label", () 
     // Marker — die dokumentierte Ausnahme. Am 16.11.2026 verdeckte kein
     // Claude-Punkt einen festen (Carbon 4,80 €); seit 23.11.2026 steht Carbon
     // wieder bei 6,79 €, Opus ×0,8 bei 7,03 €. Seit 07.12.2026 (Kostenachse
-    // bis 30 € statt 40 €) liegen die beiden weit genug auseinander.
+    // bis 30 € statt 40 €) liegen die beiden weit genug auseinander; seit
+    // 14.12.2026 (Indexachse bis 74 statt 70) weicht Carbon wieder aus.
     const claude = aus.pts.filter((p) => p.movable).map((p) => p.id);
     expect(claude.length).toBe(4);
     const gewichen = aus.pts
@@ -277,7 +284,7 @@ describe("Hauptfolie (pareto-heute) — kein Schalter verschiebt ein Label", () 
         (id) =>
           JSON.stringify(aus.pos.get(id)) !== JSON.stringify(an.pos.get(id)),
       );
-    expect(gewichen).toStrictEqual([]);
+    expect(gewichen).toStrictEqual(["gemini-4-carbon"]);
     const movable = new Set([...claude, ...gewichen]);
     for (const [id, p] of aus.layout.core) {
       if (movable.has(id)) continue;

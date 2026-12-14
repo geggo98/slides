@@ -123,10 +123,16 @@ export function fitScale(
   const xMax = Math.max(...xs);
   if (yMax - yMin < 1e-9 && xMax / xMin < 1 + 1e-9) return null;
 
-  // y: linear, unten 8 %, oben 14 % Luft (Quadranten-Überschriften und Labels).
+  // y: linear, unten 10 %, oben 14 % Luft (Quadranten-Überschriften und Labels).
+  // Unten 10 % statt 8 % seit 14.12.2026: In der Auswahl „Lab OpenAI“ der
+  // Kostenansicht stand gpt-6-luna (tiefster Punkt) bei 8 % auf der
+  // Überschrift „Budget-Ecke“ und fand keinen Labelplatz, nachdem
+  // gpt-6.3-astra-persistent (16,24 €) die x-Achse verbreitert hatte. 10 %,
+  // 12 % und 15 % lösen es, ohne einen anderen Test zu ändern; gewählt das
+  // kleinste.
   const span = Math.max(yMax - yMin, 4);
   const mid = (yMax + yMin) / 2;
-  const lo = Math.max(yLowest, mid - span / 2 - span * 0.08);
+  const lo = Math.max(yLowest, mid - span / 2 - span * 0.1);
   const hi = mid + span / 2 + span * 0.14;
   const yTicks = niceLinearTicks(lo, hi);
 

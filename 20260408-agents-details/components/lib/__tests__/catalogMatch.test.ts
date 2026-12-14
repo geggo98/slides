@@ -85,6 +85,12 @@ describe("Katalog ↔ Chart-Labels — die geprüften Listen", () => {
   // bei Junie und Windsurf), GPT-6.2 Astra, GPT-6.2 Sol. Gleichzeitig entfielen
   // GPT-5.x und GPT-5.6 aus dem Katalog (nicht mehr auf der Seite): gpt-5.5,
   // gpt-5.6-luna, gpt-5.6-sol und gpt-5.6-terra sind keine Cursor-Labels mehr.
+  // 14.12.2026: AA führt gpt-6.2-astra nicht mehr, dafür gpt-6.3-astra; Cursor
+  // listet „GPT-6.3 Astra“ (Katalog vom 14.12.). gpt-6.3-astra-persistent ist
+  // kein Cursor-Label: Die Seite nennt keine Persistent-Stufe. Windsurf
+  // führt seit dem Katalog vom 14.12. „GPT-6.2 Sol … Thinking“ (zehn
+  // Varianten) und damit gpt-6.2-sol; „GPT-6.2 Astra …“ ebenso, aber das ist
+  // kein Chart-Label mehr.
   const HAND: Partial<Record<CatalogId, string[]>> = {
     cursor: [
       "claude-fable-5",
@@ -111,8 +117,8 @@ describe("Katalog ↔ Chart-Labels — die geprüften Listen", () => {
       "gpt-6-luna",
       "gpt-6.1-terra",
       "gpt-6.1-terra-non-reasoning",
-      "gpt-6.2-astra",
       "gpt-6.2-sol",
+      "gpt-6.3-astra",
       "grok-4.6",
       "grok-4.7",
       "kimi-k3",
@@ -147,6 +153,7 @@ describe("Katalog ↔ Chart-Labels — die geprüften Listen", () => {
       "gpt-6-luna",
       "gpt-6.1-terra",
       "gpt-6.1-terra-non-reasoning",
+      "gpt-6.2-sol",
       "grok-4.6",
       "grok-4.7",
       "kimi-k3",

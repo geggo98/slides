@@ -89,7 +89,8 @@ describe("Extras", () => {
     // 92 seit 07.12.2026 (später): GPT-5.x und GPT-5.6 sind aus dem
     // Cursor-Katalog entfallen; Windsurf, Junie und JetBrains AI führen sie
     // teils weiter, fünf Familien standen nur bei Cursor.
-    expect(PRODUCT_FAMILIES.size).toBe(92);
+    // 93 seit 14.12.2026: gpt-6.3-astra (Cursor).
+    expect(PRODUCT_FAMILIES.size).toBe(93);
     // 31 statt 32 und 7 statt 8: inkling (nur Windsurf, entfallen) hatte
     // Kosten- und Tempowert.
     // 32 seit 16.11.2026: claude-fable-5.1 fiel aus dem v5-Stand und steht nur
@@ -197,30 +198,35 @@ describe("Front je Produkt", () => {
     ]);
   });
 
-  it("Kosten: Junie führt seit 16.11. die Spitze des Markts, Windsurf endet ebenfalls mit Fable 5.2", () => {
+  it("Kosten: Junie endet mit gemini-4-neon und Fable 5.2, Windsurf ebenfalls mit Fable 5.2", () => {
     // Junie führt seit 23.11.2026 auch gpt-6.2-sol und gpt-6.2-astra
-    // (whats-new 18.11.2026). Beide stehen wie in der Marktfront über
-    // gpt-6.1-terra; gpt-6.2-astra (3,50 €, 62,1) verdrängt gemini-4-carbon
-    // (6,79 €, 60,0), Fable 5.2 steht oben.
+    // (whats-new 18.11.2026). Beide standen wie in der Marktfront über
+    // gpt-6.1-terra; gpt-6.2-astra (3,50 €, 62,1) verdrängte gemini-4-carbon
+    // (6,79 €, 60,0), Fable 5.2 steht oben. Seit 14.12.2026 führt AA
+    // gpt-6.2-astra nicht mehr (abgelöst von gpt-6.3-astra, das Junie nicht
+    // nennt), und v4 kennt es nicht: Es fällt aus dem Preset, gemini-4-neon
+    // (5,65 €, 61,5) rückt nach.
     expect(front("aa-cost", "junie")).toStrictEqual([
       "gpt-6-luna",
       "gpt-6.1-terra-non-reasoning",
       "gpt-6.1-terra",
       "gpt-6.2-sol",
-      "gpt-6.2-astra",
+      "gemini-4-neon",
       "claude-fable-5.2",
     ]);
     expect(front("aa-cost", "windsurf").at(-1)).toBe("claude-fable-5.2");
   });
 
-  it("Kosten: Cursor endet seit 07.12. mit GPT-6.2 Astra und Fable 5.2", () => {
+  it("Kosten: Cursor endet seit 14.12. mit GPT-6.3 Astra und Fable 5.2", () => {
     // Bis 09.11.2026 endete die Leiter mit Sonnet 5.5 und Opus 5.5, am
     // 16.11.2026 mit gemini-4-carbon und claude-fable-5.2. Vom 23.11.2026
     // an führte Cursor gemini-4-neon (61,5 bei 5,65 €), es verdrängte Carbon
     // (60,1 bei 6,79 €). Seit dem Katalog vom 07.12.2026 führt Cursor die
-    // GPT-6-Familie; gpt-6.2-astra (62,2 bei 3,50 €) verdrängt Neon.
+    // GPT-6-Familie; gpt-6.2-astra (62,2 bei 3,50 €) verdrängt Neon. Seit
+    // 14.12.2026 führen AA und Cursor gpt-6.3-astra (64,0 bei 5,37 €) an
+    // seiner Stelle.
     const f = front("aa-cost", "cursor");
-    expect(f.slice(-2)).toStrictEqual(["gpt-6.2-astra", "claude-fable-5.2"]);
+    expect(f.slice(-2)).toStrictEqual(["gpt-6.3-astra", "claude-fable-5.2"]);
   });
 
   it("Tempo: JetBrains AI hat drei Sprossen, gpt-6-luna vorn", () => {
@@ -281,11 +287,13 @@ describe("Front je Produkt", () => {
 
   it("Junie: Tempoleiter mit dem neuesten Claude, seit 16.11. mit Hydrogen vorn und Fable 5.2 oben", () => {
     // gemini-4-carbon (62 tok/s) steht hinter claude-fable-5.2 (109 tok/s,
-    // 64,6) nicht mehr auf der Leiter.
+    // 64,6) nicht mehr auf der Leiter. Seit 14.12.2026 steht gemini-4-neon
+    // (113 statt 96 tok/s, 61,5) zwischen Opus 5.5 und Fable 5.2.
     expect(front("aa-speed", "junie")).toStrictEqual([
       "gemini-4-hydrogen",
       "claude-sonnet-5.5",
       "claude-opus-5.5",
+      "gemini-4-neon",
       "claude-fable-5.2",
     ]);
   });

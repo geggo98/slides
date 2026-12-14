@@ -1,6 +1,11 @@
 // Gitter für die AA-Kostenansicht (Hauptfolie pareto-heute): Skala (yMin, yMax,
 // xMax, xLog.min) × sechs Pfeillagen. Prüfungen wie in aa-cost-grid.ts.
 // Herkunft: 07.12.2026, gpt-6.1-terra-non-reasoning ohne Labelplatz.
+// Seit 14.12.2026 prüft es auch, dass das Kontingent-Overlay kein festes
+// Label verschiebt (CARBON_FREE=1: und dass gemini-4-carbon nicht ausweicht).
+// 14.12.2026: Bereiche auf yMin 22–25 × yMax 72–78 × xMax 30–60 × xLog.min
+// 0,055/0,06 gesetzt (claude-fable-5.2 ohne Labelplatz neben
+// gpt-6.3-astra-persistent, kimi-k3.1-pro nur mit Overlay beschriftet).
 // (Kopf von aa-cost-grid.ts:) yMax × Pfeilknoten
 // × Ziel, geprüft wie paretoVariants.test.ts und labelLayout.test.ts (beide
 // Overlay-Zustände, Rang 0/1 beschriftet, Preset-Fronten beschriftet, Pfeile
@@ -141,6 +146,31 @@ function check(V: ParetoVariant): string[] {
               errs.push(`preset ${pr.id}/${on} ${f.label}`);
       }
   }
+  // labelLayout.test.ts „Kontingent-Overlay: nur die verschiebbaren Labels
+  // wandern“: Ohne die Claude-Punkte und die festen Marker, die ihnen
+  // ausweichen, stehen mit und ohne Overlay dieselben Labels am selben Ort.
+  const U = [...V.pts, ...V.extras];
+  const ALL = new Set(V.pts.map((p) => p.label));
+  const [aus, an] = [false, true].map((on) => chartGeometry(V, U, ALL, on));
+  const movable = new Set(
+    aus!.layoutPts
+      .filter(
+        (p) =>
+          p.movable ||
+          JSON.stringify(aus!.dodge.pos.get(p.id)) !==
+            JSON.stringify(an!.dodge.pos.get(p.id)),
+      )
+      .map((p) => p.id),
+  );
+  const key = (g: typeof aus) =>
+    [...g!.layout.core.entries()]
+      .filter(([id]) => !movable.has(id))
+      .map(([id, p]) => `${id}@${p.x},${p.y},${p.ax}`)
+      .sort()
+      .join("|");
+  if (key(aus) !== key(an)) errs.push("overlay moves a fixed label");
+  if (process.env.CARBON_FREE && movable.has("gemini-4-carbon"))
+    errs.push("carbon yields");
   return errs;
 }
 
@@ -150,9 +180,9 @@ if (process.argv[2] === "now") {
 }
 const res: string[] = [];
 for (const yMin of [22, 23, 24, 25])
-  for (const yMax of [68, 69, 70, 71, 72])
+  for (const yMax of [72, 73, 74, 75, 76, 78])
     for (const xMax of [30, 40, 50, 60])
-      for (const xmin of [0.06, 0.07, 0.08, 0.09])
+      for (const xmin of [0.055, 0.06])
         for (const [hx, hy, tx, ty] of [
           [0.5, 50, 0.13, 56],
           [0.5, 48, 0.13, 56],

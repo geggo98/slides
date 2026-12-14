@@ -192,8 +192,10 @@ describe("Marker-Entzerrung", () => {
     // wieder bei 6,79 € (Listenpreis 4/20 statt 2/10 USD), Opus mit
     // Kontingent bei 7,03 €: Carbon weicht wieder aus. Seit 07.12.2026 reicht
     // die Kostenachse nur noch bis 30 € (`AA_COST_SCALE`); die beiden liegen
-    // damit weit genug auseinander, kein fester Marker weicht mehr aus. Jeder
-    // feste Marker bleibt, wo er war.
+    // damit weit genug auseinander, kein fester Marker weicht mehr aus. Seit
+    // 14.12.2026 reicht die Indexachse bis 74 statt 70 (`AA_COST_SCALE`):
+    // Opus mit Kontingent (7,03 €, 59,1) verdeckt Carbon (6,79 €, 60,1)
+    // wieder, Carbon weicht aus. Jeder andere feste Marker bleibt, wo er war.
     const aus = run(haupt("aa-cost", false)).pos;
     const an = run(haupt("aa-cost", true)).pos;
     const bewegt = VARIANTS["aa-cost"].pts
@@ -203,7 +205,7 @@ describe("Marker-Entzerrung", () => {
           JSON.stringify(an.get(p.label)) !== JSON.stringify(aus.get(p.label)),
       )
       .map((p) => p.label);
-    expect(bewegt).toStrictEqual([]);
+    expect(bewegt).toStrictEqual(["gemini-4-carbon"]);
   });
 
   // `yieldFixed` gilt auch, wenn ein Preset gewählt ist (`chartGeometry`
@@ -324,22 +326,31 @@ describe("Marker-Entzerrung", () => {
         "Bonus v11-vs-v1": [],
         "Hauptfolie aa-cost": [
           "ernie-5.5-flash",
+          "gemini-4-neon",
           "glm-5.3-flash",
+          "gpt-6.3-astra",
           "inkling-2-small",
           "qwen3.8-flash-next",
         ],
         "Hauptfolie aa-cost mit Kontingent": [
           "claude-opus-5.5",
           "ernie-5.5-flash",
+          "gemini-4-carbon",
+          "gemini-4-neon",
           "glm-5.3-flash",
+          "gpt-6.3-astra",
           "inkling-2-small",
           "qwen3.8-flash-next",
         ],
         "Hauptfolie aa-speed": [
-          "amazon-ergo",
-          "glm-5.3-flash",
-          "mimo-v2.6-pro",
-          "muse-ember",
+          "claude-opus-5.5",
+          "gemini-4-neon",
+          "gpt-6.3-astra",
+          "gpt-6.3-astra-persistent",
+          "grok-4.7",
+          "inkling-2-small",
+          "minimax-m3.1-flash",
+          "tencent-hy4",
         ],
         "Historie 0710": [],
         "Historie 0722": [
