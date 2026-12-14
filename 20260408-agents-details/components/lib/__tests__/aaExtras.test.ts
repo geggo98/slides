@@ -90,7 +90,8 @@ describe("Extras", () => {
     // Cursor-Katalog entfallen; Windsurf, Junie und JetBrains AI führen sie
     // teils weiter, fünf Familien standen nur bei Cursor.
     // 93 seit 14.12.2026: gpt-6.3-astra (Cursor).
-    expect(PRODUCT_FAMILIES.size).toBe(93);
+    // 94 seit 14.12.2026 (später): muse-ember-1.1 (Cursor, „input free“).
+    expect(PRODUCT_FAMILIES.size).toBe(94);
     // 31 statt 32 und 7 statt 8: inkling (nur Windsurf, entfallen) hatte
     // Kosten- und Tempowert.
     // 32 seit 16.11.2026: claude-fable-5.1 fiel aus dem v5-Stand und steht nur

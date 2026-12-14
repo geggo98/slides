@@ -129,7 +129,8 @@ const linkText = (cell: string) =>
  *    `* Claude Haiku 5.5 (Anthropic): input $0.1/M, cache write …`. Versteckt
  *    sind die Modelle unter der Überschrift „Older models“; sie stehen nicht
  *    mehr in der Modellliste. Ein Aufzählungspunkt zählt nur, wenn nach dem
- *    Klammerpaar `: input $` folgt — die Plan-Beschreibungen („* **Free.** …“)
+ *    Klammerpaar `: input $` oder `: input free`
+ *    (Muse Ember 1.1, seit 14.12.2026) folgt — die Plan-Beschreibungen („* **Free.** …“)
  *    haben diese Form nicht.
  */
 export function parseCursor(md: string): CatalogModel[] {
@@ -140,8 +141,9 @@ export function parseCursor(md: string): CatalogModel[] {
     const ueberschrift = /^#{1,6}\s+(?<t>.+)$/.exec(zeile)?.groups?.t;
     if (ueberschrift) aelter = /^older models\b/i.test(ueberschrift.trim());
     // matches:  * Claude Haiku 5.5 (Anthropic): input $0.1/M, cache write $0.125/M, …
+    // matches:  * Muse Ember 1.1 (Meta): input free, …
     const punkt =
-      /^[*-]\s+(?<name>\S.*?)\s+\((?<anbieter>[^()]+)\):\s*input\s+\$/.exec(
+      /^[*-]\s+(?<name>\S.*?)\s+\((?<anbieter>[^()]+)\):\s*input\s+(?:\$|free\b)/.exec(
         zeile,
       );
     if (punkt?.groups) {

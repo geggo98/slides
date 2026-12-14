@@ -13,3 +13,4 @@
 {"tool":"cursor","fetched_at":"2026-12-07T19:53:07Z","file":"cursor-20261207-ad2c8fe3.json","models":57,"sha256":"ad2c8fe325fc50e46b6c8d811def2e76f4251e7251b8363977c39a518faf547c","seen":[]}
 {"tool":"cursor","fetched_at":"2026-12-14T06:07:42Z","file":"cursor-20261214-9b58966a.json","models":58,"sha256":"9b58966a4cb87ac5baf90a611bc4d4e647f425fb485c32da15ccd2da43f912a4","seen":[]}
 {"tool":"windsurf","fetched_at":"2026-12-14T06:07:42Z","file":"windsurf-20261214-6735d2ac.json","models":305,"sha256":"6735d2ac4097314af6b4a97c3473e0fc104261af08ab41b1567960007b414838","seen":[]}
+{"tool":"cursor","fetched_at":"2026-12-14T09:55:44Z","file":"cursor-20261214-2492e0b7.json","models":59,"sha256":"2492e0b733e196edda718413df4e590029b14c6f97e55129a7616ceede1c45ae","seen":[]}

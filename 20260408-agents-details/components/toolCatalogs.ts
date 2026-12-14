@@ -8,7 +8,7 @@
 // die Dateinamen unten nachziehen, `retrieved` setzen — `toolCatalogs.test.ts`
 // hält beides gegen den Index.
 
-import cursor from "../data/toolcatalogs/cursor-20261214-9b58966a.json";
+import cursor from "../data/toolcatalogs/cursor-20261214-2492e0b7.json";
 import jetbrains from "../data/toolcatalogs/jetbrains-ai-20261028-7c050e8d.json";
 import junie from "../data/toolcatalogs/junie.json";
 import windsurf from "../data/toolcatalogs/windsurf-20261214-6735d2ac.json";

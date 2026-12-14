@@ -92,7 +92,7 @@ export const TOOLS: readonly Tool[] = [
     label: "Grok Build (Cursor)",
     source: CATALOGS.cursor.source,
     retrieved: CATALOGS.cursor.retrieved,
-    // Rohseite `models-and-pricing.md`: 58 Modelle, 29 davon unter „Older models“ (14.12.2026;
+    // Rohseite `models-and-pricing.md`: 59 Modelle, 29 davon unter „Older models“ (14.12.2026;
     // bis 23.11. „Hidden by default“ in der Tabelle).
     // Die HTML-Ansicht `/docs/models` zeigt nur die 13 Standard-Modelle; wer nur
     // sie liest, findet Kimi K3, GLM 5.x, Opus 5 und Gemini 3.5–3.7 nicht. Hier

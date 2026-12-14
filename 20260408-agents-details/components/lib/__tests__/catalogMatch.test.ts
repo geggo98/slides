@@ -122,6 +122,7 @@ describe("Katalog ↔ Chart-Labels — die geprüften Listen", () => {
       "grok-4.6",
       "grok-4.7",
       "kimi-k3",
+      "muse-ember-1.1",
       "muse-wonder",
     ],
     windsurf: [

@@ -93,8 +93,10 @@ describe("coverage", () => {
     // Windsurf +2 (gpt-6.2-astra, gpt-6.2-sol). AA führt gpt-6.2-astra nicht
     // mehr, und der v4-Stand kennt es nicht: Bei Windsurf und Junie ist es
     // ungezeichnet (Junie 19 von 20), gpt-6.2-sol zeichnet Windsurf.
+    // 14.12.2026 (später): Cursor +1 Familie (muse-ember-1.1, „input free“,
+    // von AA mit Kosten, Tempo und von DesignArena gemessen): überall +1/+1.
     "aa-cost": {
-      cursor: [50, 40],
+      cursor: [51, 41],
       windsurf: [59, 39],
       "jetbrains-ai": [42, 25],
       junie: [20, 19],
@@ -108,7 +110,7 @@ describe("coverage", () => {
     // 14.12.2026: Cursor tauscht gpt-6.2-astra gegen gpt-6.3-astra (19 bleibt),
     // Windsurf +1 (gpt-6.2-sol), Junie −1 (gpt-6.2-astra).
     "aa-speed": {
-      cursor: [50, 19],
+      cursor: [51, 20],
       windsurf: [59, 15],
       "jetbrains-ai": [42, 6],
       junie: [20, 12],
@@ -129,13 +131,13 @@ describe("coverage", () => {
     // 14.12.2026: gpt-6.3-astra ist neu bei DesignArena (Cursor +1);
     // Windsurf +2 (gpt-6.2-astra, gpt-6.2-sol), beide auf dem Board.
     "da-cost": {
-      cursor: [50, 43],
+      cursor: [51, 44],
       windsurf: [59, 39],
       "jetbrains-ai": [42, 27],
       junie: [20, 20],
     },
     "da-speed": {
-      cursor: [50, 43],
+      cursor: [51, 44],
       windsurf: [59, 39],
       "jetbrains-ai": [42, 27],
       junie: [20, 20],
