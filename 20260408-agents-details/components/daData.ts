@@ -44,14 +44,14 @@
 // Opus 5.5“ wird `claude-opus-5.5` — dieselbe Schreibweise wie bei AA, damit
 // Labs, Produkt-Presets und Kataloge ohne Sonderweg greifen.
 
-import raw from "../data/designarena/board-20261214-94b1acd4.json";
+import raw from "../data/designarena/board-20261221-74631d86.json";
 import { familyKey } from "./catalogMatch";
 import { P, type Pt } from "./paretoData";
 
 /** Dateiname des Snapshots oben im Import; der Test hält beide gleich. */
-export const DA_BOARD = "board-20261214-94b1acd4.json";
+export const DA_BOARD = "board-20261221-74631d86.json";
 /** Abrufdatum dieses Snapshots (`fetched_at` in `index.ndjson`), TT.MM.JJJJ. */
-export const DA_STAND = "14.12.2026";
+export const DA_STAND = "21.12.2026";
 export const DA_URL =
   "https://www.designarena.ai/leaderboard?section=overall&board=overall-agentic";
 /**

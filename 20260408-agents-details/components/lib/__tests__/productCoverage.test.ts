@@ -95,8 +95,12 @@ describe("coverage", () => {
     // ungezeichnet (Junie 19 von 20), gpt-6.2-sol zeichnet Windsurf.
     // 14.12.2026 (später): Cursor +1 Familie (muse-ember-1.1, „input free“,
     // von AA mit Kosten, Tempo und von DesignArena gemessen): überall +1/+1.
+    // 21.12.2026: Cursor +1 Familie (gemini-helium, von AA mit Kosten und
+    // Tempo und von DesignArena gemessen): überall +1/+1. Sonst nur
+    // Wechsel: deepseek-v4.1-flash löst -1017 ab (Cursor, Windsurf),
+    // gpt-6-luna steht unter dem Boden und kommt als Extra (alle).
     "aa-cost": {
-      cursor: [51, 41],
+      cursor: [52, 42],
       windsurf: [59, 39],
       "jetbrains-ai": [42, 25],
       junie: [20, 19],
@@ -109,10 +113,12 @@ describe("coverage", () => {
     // gpt-6.1-terra, gpt-6.2-astra, gpt-6.2-sol); die drei umgerechneten nicht.
     // 14.12.2026: Cursor tauscht gpt-6.2-astra gegen gpt-6.3-astra (19 bleibt),
     // Windsurf +1 (gpt-6.2-sol), Junie −1 (gpt-6.2-astra).
+    // 21.12.2026: Cursor +1 (gemini-helium). JetBrains AI −1: o3 hat bei AA
+    // keinen Tempo-Wert mehr.
     "aa-speed": {
-      cursor: [51, 20],
+      cursor: [52, 21],
       windsurf: [59, 15],
-      "jetbrains-ai": [42, 6],
+      "jetbrains-ai": [42, 5],
       junie: [20, 12],
     },
     // DesignArena (16.11.2026): Preise hat jedes Modell des Boards, und seit
@@ -130,14 +136,15 @@ describe("coverage", () => {
     // 07.12.2026: Cursor +7 GPT-6-Familien, alle sieben bei DesignArena.
     // 14.12.2026: gpt-6.3-astra ist neu bei DesignArena (Cursor +1);
     // Windsurf +2 (gpt-6.2-astra, gpt-6.2-sol), beide auf dem Board.
+    // 21.12.2026: gemini-helium ist neu bei DesignArena (Cursor +1).
     "da-cost": {
-      cursor: [51, 44],
+      cursor: [52, 45],
       windsurf: [59, 39],
       "jetbrains-ai": [42, 27],
       junie: [20, 20],
     },
     "da-speed": {
-      cursor: [51, 44],
+      cursor: [52, 45],
       windsurf: [59, 39],
       "jetbrains-ai": [42, 27],
       junie: [20, 20],
@@ -222,8 +229,9 @@ describe("summarize", () => {
     expect(s.tool?.id).toBe("jetbrains-ai");
     expect(s.base.length).toBe(25);
     // 23.11.2026: claude-sonnet-5.5 kommt als fünfte Sprosse dazu (aaExtras).
-    expect(s.front.length).toBe(5);
-    expect(s.dominated).toBe(20);
+    // 21.12.2026: Sonnet 5.5 fällt wieder heraus, 2 Cent teurer als Opus 5.5.
+    expect(s.front.length).toBe(4);
+    expect(s.dominated).toBe(21);
     expect(s.coverage?.plotted).toBe(25);
   });
 
@@ -250,9 +258,10 @@ describe("Texte für eine Auswahl", () => {
     // 14.12.2026: gpt-5-mini 0,13 € (Kostenfit neu bestimmt), gpt-6-luna
     // 0,18 € statt 0,13 € (AA: 0,20 statt 0,15 USD je Durchlauf, Index und
     // Listenpreis gleich).
-    expect(t).toContain("gpt-5-mini 0,13 € (≈ 8,1) → gpt-6-luna 0,18 € (27,9)");
-    expect(t).toContain("claude-opus-5.5 8,79 € (59,1)");
-    expect(t).toContain("JetBrains AI: 5 von 25 auf der Front, die übrigen 20");
+    // 21.12.2026: Index v5.1, Kosten neu (siehe Notizen „INDEX v5“).
+    expect(t).toContain("gpt-5-mini 0,15 € (≈ 7,3) → gpt-6-luna 0,24 € (24,4)");
+    expect(t).toContain("claude-opus-5.5 10,71 € (55,1)");
+    expect(t).toContain("JetBrains AI: 4 von 25 auf der Front, die übrigen 21");
   });
 
   it("die Tempo-Ansicht beginnt beim Langsamsten und kennzeichnet geschätzte Werte", () => {
@@ -266,9 +275,9 @@ describe("Texte für eine Auswahl", () => {
     const t = text(leadFor(V, { ...s, front }));
     expect(t).toContain("Wo Du wartest");
     // neun Sprossen: kompakt, ohne Scores (sonst läuft die Folie über)
-    // Stand 14.12.2026; die Auswahl sind die ersten neun Modelle mit Tempo.
+    // Stand 21.12.2026; die Auswahl sind die ersten neun Modelle mit Tempo.
     expect(t).toContain(
-      "minimax-m3.1-flash 130 tok/s → claude-sonnet-5.5 153 tok/s → gpt-6-luna 154 tok/s → muse-ember-1.1 172 tok/s",
+      "mistral-5.0-flash 175 tok/s → ernie-5.5-flash 178 tok/s → gemini-4-hydrogen 213 tok/s → gemini-helium 244 tok/s",
     );
     expect(t).not.toContain("(≈");
     expect(t.indexOf("gemini-4-hydrogen")).toBeGreaterThan(-1);

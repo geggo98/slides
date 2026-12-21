@@ -4,6 +4,8 @@
 // dazu die Konvergenz der Marker-Entzerrung (markerDodge.test.ts).
 // Herkunft: 14.12.2026, kimi-k3.1-pro (35 s) rechts außerhalb, Pfeilcluster
 // über gemini-4-hydrogen.
+// 21.12.2026: kimi-k3.1-pro unter dem Knoten, deepseek-v4.1-flash ohne
+// Label; gewählt 25–65 × 2,6–30 s, Knoten (25 s, 42) → Ziel (17,5 s, 48).
 // Usage: bun run playwright-tests/aa-speed-scale-grid.ts [now]
 //   SCALES="yMin,yMax,xMax,xMin;…" HX=… HY=… VERBOSE=1 überschreiben das Gitter.
 import {

@@ -1986,8 +1986,8 @@ routeAlias: pareto-heute
 VIER ANSICHTEN aus zwei Quellen, Menü „Ansicht“ oben rechts: Artificial
 Analysis (Intelligenz × Kosten, × Tempo) und DesignArena (Design-Elo ×
 Preis, × Tempo). Beim Öffnen steht „Intelligenz × Kosten“ (Artificial
-Analysis, Intelligence Index v5, Stand 14.12.2026). Die Regel ist in allen
-dieselbe, nur die Achsen wechseln.
+Analysis, Intelligence Index v5.1, Stand 21.12.2026). Die Regel ist in
+allen dieselbe, nur die Achsen wechseln.
 
 Die Handlungsanweisung zuerst aussprechen, alles andere ist Begründung:
 Nimm den billigsten Punkt der Front, von dem Du glaubst, dass er Deine
@@ -2010,61 +2010,67 @@ datacurve-ai/deep-swe#117 („Is this repo dead?“, 16.10.2026, offen):
 „no new tests are on the website“. AA führt es nicht mehr als Referenz.
 Die Historie bis 03.09. bleibt auf den folgenden Folien.
 
-INDEX v5 (seit Ende Oktober 2026). AA hat den Index neu aufgesetzt und
-bisher nur einen Teil der Modelle neu gemessen: 140 mit Index, 121 mit
-Kosten — am 01.10. hatten 175 Einträge Kosten. Die Zahlen sind neu geeicht und
-NICHT mit früheren Ständen vergleichbar: Opus 5.5 hatte 57,6 bei 5,24 €,
-jetzt 59,1 bei 8,79 € — der Preis je Index-Durchlauf ist gestiegen, weil
-v5 schwerere Aufgaben stellt, nicht weil Anthropic teurer wurde.
+INDEX v5 (seit Ende Oktober 2026), seit Dezember v5.1. AA hat den Index
+neu aufgesetzt und misst nur einen Teil der Modelle neu: 94 mit Index, 92
+mit Kosten — am 14.12. waren es 140 und 121, am 01.10. hatten 175 Einträge
+Kosten. Mit v5.1 (Methodik-Seite, „Version 5.1 December 2026“) ersetzt
+FrontierPhysics den CritPt-Test, AutomationBench-AA läuft als v1.5 mit drei
+Durchgängen je Aufgabe, GDP.pdf als v1.1. Gegenüber dem 14.12. verliert
+fast jedes Modell Punkte (Median −3,4, von −5,3 bis +0,3), und ein
+Durchlauf kostet im Median das 1,2-Fache, bei unveränderten Listenpreisen
+(bis auf drei kleine Modelle): Opus 5.5 hatte 59,1 bei 8,79 €, jetzt 55,1
+bei 10,71 €. 52 Einträge haben keinen Index mehr, darunter gemini-4-argon
+und minimax-m3.1-flash; vier fehlen ganz. Die
+Zahlen sind NICHT mit früheren Ständen vergleichbar, auch nicht mit v5.0
+vom 14.12.: Der Preis je Index-Durchlauf steigt, weil der Index andere
+Aufgaben stellt, nicht weil die Anbieter teurer wurden.
 
 Wo ein v5-Wert fehlt, steht der v4-Wert vom 01.10. auf v5 umgerechnet:
-ein Potenzgesetz, gefittet an den 42 Konfigurationen, die in beiden Ständen
-gemessen sind (R² 0,93, typisch ±5 Punkte; Kosten log-linear, ×/÷ 1,5).
-Seit 07.12. sind es sieben weniger: glm-5.3 (zwei Stufen), Qwen3.8 27B
-(vier Stufen) und MiniMax-M3 führt AA nicht mehr.
+ein Potenzgesetz, gefittet an den 23 Konfigurationen, die in beiden Ständen
+gemessen sind (R² 0,94, typisch ±4 Punkte; Kosten log-linear, ×/÷ 1,7).
+Am 14.12. waren es 42; seit v5.1 fehlen viele davon im aktuellen Stand.
 Danach wird jeder Wert zwischen den gemessenen Modellen desselben
 Herstellers verankert, damit die v4-Reihenfolge im eigenen Haus bleibt —
 ohne das stand am 28.10. glm-5.3-flash (≈ 33,0) über dem gemessenen glm-5.3 (31,7).
 Diese Punkte stehen hohl und gestrichelt, der Tooltip sagt „aus Index v4
 umgerechnet“. Für die Folie reicht das — es ist eine Präsentation, keine
 Analyse, und die Marker sind ohnehin nur so genau wie ein Pixel. Im
-Kostenchart ist es einer: qwen3.8-2.4t 3,85 € (≈ 28,5); qwen3.8-flash-next
-(0,50 €, 28,5) und glm-5.3-flash sind in v5 gemessen. Auf keiner der beiden
-Fronten steht ein umgerechneter Punkt.
+Kostenchart sind es seit 21.12. vier: mimo-v2.6-flash 0,17 € (≈ 26,1),
+qwen3.8-flash-next 0,89 € (≈ 28,3), gemini-4-argon 4,17 € (≈ 43,7) und
+qwen3.8-2.4t 4,49 € (≈ 28,3); die ersten drei hat AA am 14.12. noch in v5
+gemessen. Auf keiner der beiden Fronten steht ein umgerechneter Punkt.
 
 Vorsicht bei Modellen, die AA aus dem Board nimmt: Sie fallen auf den
 v4-Wert zurück, und der Fit trifft die Spitze schlecht. gpt-6.1-sol hatte
 am 16.11. in v5 gemessene 54,6 bei 1,11 €, umgerechnet steht es jetzt bei
-≈ 40,7 und 1,40 €; gpt-6-astra fällt von 56,9 auf ≈ 41,6. Das liegt weit
-außerhalb der typischen ±5 Punkte. Im Chart betrifft das nur die Presets
+≈ 42,8 und 1,64 €; gpt-6-astra fällt von 56,9 auf ≈ 43,9. Das liegt weit
+außerhalb der typischen ±4 Punkte. Im Chart betrifft das nur die Presets
 (siehe JetBrains AI unten).
 
-Die AA-Kostenleiter hat fünf Sprossen: muse-ember-1.1 0,07 € (40,8) →
-gpt-6.1-terra 0,84 € (51,4) → gpt-6.2-sol 0,89 € (57,3) → gpt-6.3-astra
-5,37 € (64,0) → claude-fable-5.2 23,25 € (64,8). Am 07.12. waren es sieben.
-Unten ersetzt muse-ember-1.1 (Meta, neu) drei Sprossen: Es ist billiger und
-besser als mimo-v2.6-flash (0,11 €, 26,8), muse-ember (AA führt es nicht
-mehr; 07.12.: 36,1 bei 0,12 €) und claude-haiku-5.5. Haiku 5.5 kostet bei
-AA jetzt 1,87 statt 0,41 USD je Durchlauf (1,63 statt 0,36 €), bei gleichem
-Index und gleichem Listenpreis. Ebenso teurer wurden gpt-6-luna (0,20 statt
-0,15 USD) und grok-4.7 (12,42 statt 7,77 USD). Einen Grund nennt die Seite
-nicht. Oben löst gpt-6.3-astra (neu, Stufe Max) gpt-6.2-astra ab, das AA
-nicht mehr führt: 64,0 statt 62,2 Punkte für 5,37 statt 3,50 €. Die Mitte
-ist dieselbe wie seit 23.11.: gpt-6.2-sol (Stufe Max) liefert für 5 Cent
-mehr als gpt-6.1-terra sechs Punkte mehr. Opus 5.5 (59,1 bei 8,79 €) bleibt
-dominiert: gpt-6.3-astra kostet rund 60 % davon und liefert fünf Punkte
-mehr. Der große Sprung liegt jetzt ganz unten: von muse-ember-1.1 zu
-gpt-6.1-terra rund 11 Punkte für das Zwölffache. Oben kosten die letzten
-siebeneinhalb Punkte (57,3 → 64,8) rund das 26-Fache — das ist die
-Eskalations-Frage der Folie. Allein der letzte Schritt (gpt-6.3-astra →
-Fable 5.2) bringt weniger als einen Punkt für das 4,3-Fache.
+Die AA-Kostenleiter hat acht Sprossen: muse-ember-1.1 0,08 € (37,1) →
+deepseek-v4.1-flash 0,85 € (37,7) → gpt-6.1-terra 0,95 € (47,0) →
+gpt-6.2-sol 1,00 € (53,8) → gemini-helium 3,33 € (54,8) → gemini-4-neon
+6,59 € (59,1) → gpt-6.3-astra 7,06 € (61,5) → claude-fable-5.2 28,58 €
+(61,6). Am 14.12. waren es fünf. Drei Sprossen kommen dazu:
+deepseek-v4.1-flash ist die fertige Fassung des Modells, dessen Vorabfassung
+„1017“ AA nicht mehr führt; gemini-helium ist neu (Google, 18.12.); und
+gemini-4-neon steht wieder auf der Front, weil gpt-6.3-astra mit v5.1 stärker
+teurer wurde (7,06 statt 5,37 €) als Neon (6,59 statt 5,65 €). Die
+Reihenfolge der übrigen Sprossen bleibt, nur die Zahlen sind neu (siehe
+INDEX v5). Opus 5.5 (55,1 bei 10,71 €) bleibt dominiert: gemini-4-neon
+kostet rund 60 % davon und liefert vier Punkte mehr. Unten bringt
+deepseek-v4.1-flash nur 0,6 Punkte mehr als muse-ember-1.1, für das
+Zehnfache; den Sprung macht erst gpt-6.1-terra mit gut neun Punkten mehr
+für 10 Cent. Oben kosten die letzten knapp acht Punkte (53,8 → 61,6) rund
+das 29-Fache — das ist die Eskalations-Frage der Folie. Allein der letzte
+Schritt (gpt-6.3-astra → Fable 5.2) bringt 0,1 Punkte für das Vierfache.
 
 gpt-6.3-astra steht seit 14.12. im AA-Stand. Unter Max liegen die Stufen
-xhigh (62,2 bei 2,40 €), high (61,1 bei 1,71 €) und medium (57,2 bei
-0,89 €); xhigh kostet also weniger als die Hälfte von Max für knapp zwei
-Punkte weniger. AA führt dazu eine Stufe „Persistent“ (63,0 bei 16,24 €).
-Das Chart zählt sie wie eine Effort-Stufe; Max dominiert sie (höherer Index,
-billiger), also zeigt das Chart sie nicht. Von den Produkten führt
+xhigh (58,9 bei 2,95 €), high (57,6 bei 2,10 €) und medium (53,7 bei
+1,06 €); xhigh kostet also weniger als die Hälfte von Max für 2,6 Punkte
+weniger. Die Stufe „Persistent“ (14.12.: 63,0 bei 16,24 €) führt AA seit
+21.12. ohne Index; das Chart zählt sie wie eine Effort-Stufe und zeigt sie
+nicht. Von den Produkten führt
 gpt-6.3-astra bisher nur Grok Build (Modellseite 14.12.: „GPT-6.3 Astra
 (OpenAI): input $8/M“); Junie und Windsurf nennen weiter GPT-6.2 Astra, das
 AA nicht mehr misst. Ob gpt-6.3-astra allgemein verfügbar ist, ist nicht
@@ -2073,12 +2079,26 @@ nachgeprüft. gpt-6.2-sol (seit 23.11. im AA-Stand) führen Junie
 (zehn Varianten „GPT-6.2 Sol … Thinking“).
 
 claude-fable-5.2 steht seit 16.11. im AA-Stand. Das Chart nimmt je Modell die Stufe
-mit dem höchsten Index; darunter liegen xhigh (62,2 bei 12,99 €), high
-(61,9 bei 7,95 €), medium (56,3 bei 3,33 €) und low (53,9 bei 2,71 €).
-Die Max-Stufe kostet also fast das Dreifache von high für 2,9 Punkte mehr.
+mit dem höchsten Index; darunter liegen xhigh (59,0 bei 16,00 €), high
+(58,1 bei 9,64 €), medium (53,5 bei 4,04 €) und low (50,6 bei 3,28 €).
+Die Max-Stufe kostet also fast das Dreifache von high für 3,5 Punkte mehr.
 Verfügbar ist das Modell laut den Produktkatalogen in Cursor
 (Modellseite 16.11.), Windsurf (Seite vom 09.11.) und Junie (Release-Notes
 09.11.); eine Ankündigung des Herstellers ist nicht nachgeprüft.
+
+Neu im Chart am 21.12.: deepseek-v4.1-flash (bei AA „DeepSeek V4.1 Flash“,
+37,7 bei 0,85 €, 245 tok/s) löst die Vorabfassung deepseek-v4.1-flash-1017
+ab (14.12.: 32,4 bei 0,53 €). gemini-helium von Google (Stufe xhigh, 54,8
+bei 3,33 €, 244 tok/s; high 49,8 bei 2,00 €) ist der Nachfolger von Gemini
+Hydrogen und laut Google seit 18.12. für alle freigegeben („rolling out to
+everyone globally today“, Google auf X). Von den Produkten führt es bisher
+nur Grok Build (Modellseite 21.12.: „Gemini Helium (Google): input
+$1.5/M“). Dazu mistral-5.0-flash (36,7 bei 0,87 €, 175 tok/s) und
+mistral-5.0-nano (33,3 bei 0,51 €, 318 tok/s), beide von muse-ember-1.1
+dominiert; kein Produkt führt sie. Weggefallen sind gpt-6-luna (24,4) und
+mistral-large-4 (24,4), beide jetzt unter dem Boden; gpt-6-luna steht
+weiter in den Presets. minimax-m3.1-flash hat bei AA keinen Index mehr, und
+der v4-Stand kennt es nicht. deepseek-v4.1-flash-1017 führt AA nicht mehr.
 
 Neu im Chart am 14.12.: muse-ember-1.1 von Meta (bei AA „Muse Ember 1.1“,
 Stufe Max, 40,8 bei 0,07 €, 172 tok/s) löst muse-ember ab und steht unten
@@ -2118,43 +2138,46 @@ sie als umgerechnete v4-Werte (≈ 41,6 bei 5,65 €, ≈ 40,7 bei 1,40 €,
 qwen3.8-max, Fable 5.1 steht in den Presets ebenso umgerechnet (≈ 51,5 bei
 12,50 €).
 
-gemini-4-neon ist in der Kostenansicht von gpt-6.3-astra dominiert (billiger
-und besser) und steht nicht auf der Marktfront, seit 14.12. aber auf der
-Tempofront (113 statt 96 tok/s, siehe unten). Grok Build (Modellseite
-23.11.), Windsurf (vier Stufen Low bis XHigh) und Junie (Release-Notes
-19.11.: „Gemini 4 Neon support“) führen es. Auf den Kostenleitern von
-Windsurf und Junie steht es, weil AA gpt-6.2-astra nicht mehr misst; bei
-Grok Build steht gpt-6.3-astra an seiner Stelle. Eine Freigabe durch Google
-ist nicht nachgeprüft.
+gemini-4-neon steht seit 21.12. auf beiden AA-Fronten: in der
+Kostenansicht wieder (6,59 € bei 59,1; billiger als gpt-6.3-astra, das am
+14.12. noch billiger und besser war), in der Tempoansicht seit 14.12. (jetzt
+131 tok/s). Grok Build (Modellseite 23.11.), Windsurf (vier Stufen Low bis
+XHigh) und Junie (Release-Notes 19.11.: „Gemini 4 Neon support“) führen es
+und haben es damit alle drei auf ihrer Kostenleiter. Eine Freigabe durch
+Google ist nicht nachgeprüft.
 
 gemini-4-carbon stand vom 31.10. bis 16.11. auf der Kostenfront; seit 23.11.
-ist es dominiert (6,79 € statt 4,80 €). In der Tempoansicht (80 tok/s,
-vorher 55) steht es ebenfalls nicht auf der Front: claude-fable-5.2 ist
-schneller (108 tok/s) und besser (64,8). Eine Freigabe durch Google ist
+ist es dominiert (seit 21.12. 55,1 bei 7,71 €). In der Tempoansicht
+(93 tok/s) steht es ebenfalls nicht auf der Front: claude-fable-5.2 ist
+schneller (110 tok/s) und besser (61,6). Eine Freigabe durch Google ist
 nicht nachgeprüft, aber zwei Produkte bieten es seit November an: Junie seit
 10.11.2026 (Release-Notes „Gemini 4 Carbon support“), Cursor laut
 Modellseite vom 16.11.2026. Deshalb steht es nicht in NUR_EINGESCHRAENKT.
-Auf den Leitern von Grok Build und Junie stehen an seiner Stelle jetzt
-gpt-6.3-astra bzw. gemini-4-neon.
+Auf den Leitern von Grok Build und Junie steht an seiner Stelle jetzt
+gemini-4-neon.
 
-gemini-4-argon (50,5 bei 6,19 €) ist in v5 von gpt-6.1-terra und
-gpt-6.2-sol dominiert und nicht auf der Front. Seine Kosten je Durchlauf
+gemini-4-argon hat in v5.1 keinen Index mehr; es steht seit 21.12.
+umgerechnet im Chart (≈ 43,7 bei 4,17 €, am 14.12. in v5 gemessen 50,5 bei
+6,19 €), dominiert von gpt-6.1-terra und gpt-6.2-sol. Seine Kosten je Durchlauf
 setzte AA am 28.10. abends doppelt so hoch an wie am Nachmittag (7,68 statt
 3,84 USD) und am 09.11. noch einmal höher (9,95 USD); am 16.11. standen sie
-bei 4,97 USD, am 23.11. wieder bei 9,94 USD, seit 30.11. bei 7,06 USD, bei
-fast gleichem Index. Einen Grund nennt die Seite nicht. Es
+bei 4,97 USD, am 23.11. wieder bei 9,94 USD, vom 30.11. bis 14.12. bei
+7,06 USD, bei fast gleichem Index. Einen Grund nennt die Seite nicht. Es
 steht in den Katalogen von Cursor, Windsurf und Junie (Windsurf:
 Low/Medium/High); ob es allgemein verfügbar ist, ist nicht nachgeprüft.
 
-Ansicht „Tempo“: Front nach Output-Tokens/s — amazon-ergo 333 →
-gemini-4-hydrogen 196 → claude-sonnet-5.5 153 → claude-opus-5.5 115 →
-gemini-4-neon 113 → claude-fable-5.2 108. Seit 14.12. fehlt muse-ember (AA
-führt es nicht mehr); sein Nachfolger muse-ember-1.1 (172 tok/s, 40,8) ist
-von gemini-4-hydrogen dominiert. gemini-4-neon (jetzt 113 statt 96 tok/s)
-steht neu zwischen Opus 5.5 und Fable 5.2: schneller als Fable, besser als
-Opus. Die Index-Achse reicht seit 14.12. von 23 bis 68 (vorher 18 bis 74):
-Opus 5.5, Neon und Fable 5.2 stehen alle auf der Front und fast
-übereinander, und nur bei dieser Spanne lassen sie sich trennen.
+Ansicht „Tempo“: Front nach Output-Tokens/s — amazon-ergo 354 →
+muse-ember-1.1 288 → deepseek-v4.1-flash 245 → gemini-helium 244 →
+gemini-4-neon 131 → claude-fable-5.2 110. Seit 21.12. ersetzt gemini-helium
+drei Sprossen: Es ist schneller und besser als gemini-4-hydrogen (213 tok/s,
+49,9) und claude-sonnet-5.5 (153, 52,0). claude-opus-5.5 (119, 55,1) ist
+von gemini-4-neon dominiert, das schneller wurde (131 statt 113 tok/s).
+muse-ember-1.1 kommt mit 288 statt 172 tok/s auf die Front,
+deepseek-v4.1-flash ist neu. Die Achsen reichen seit 21.12. von 25 bis 65
+und von 2,6 bis 30 s je 1 000 Tokens (vorher 23 bis 68 und 2,8 bis 38 s):
+Auf der alten Skala lag kimi-k3.1-pro (37 tok/s) unter den Pfeilen, und
+deepseek-v4.1-flash fand im Knäuel links unten keinen Platz für sein Label.
+Den Tick „30 tok/s“ gibt es deshalb nicht mehr.
 AA misst Tempo seit 03.11. anders (Methodik 3.0.0): nicht mehr der Median
 eines Profils mit 10 000 Input-Tokens über 72 Stunden, sondern der
 Durchschnitt aller Lastprofile über 5 Tage, bis hin zu agentischen
@@ -2170,7 +2193,9 @@ zu rund 17 % (qwen4-max 81 → 95 tok/s, mimo-v2.6-pro 49 → 57,
 deepseek-v4.1-flash-1017 175 → 202, ernie-5.5-flash 186 → 164, gpt-6-luna
 142 → 154, Sonnet 5.5 153 → 142), vom 07.12. zum 14.12. um bis zu rund
 45 % (minimax-m4 144 → 78 tok/s, gemini-4-carbon 55 → 80, muse-wonder
-84 → 116, gemini-4-neon 96 → 113). Ein zweiter Abruf am 07.12. (16:05
+84 → 116, gemini-4-neon 96 → 113), vom 14.12. zum 21.12. um bis zu rund
+67 % (muse-ember-1.1 172 → 288 tok/s, gemini-4-argon 64 → 94, kimi-k3.1-pro
+29 → 37, step-5 129 → 161). Ein zweiter Abruf am 07.12. (16:05
 statt 15:07 UTC) änderte nur Tempowerte, um höchstens 3,4 %
 (minimax-m4 149 → 144, minimax-m3.1-flash 147 → 143, mistral-large-4
 108 → 110); Index, Kosten und Fronten blieben gleich. Seit 14.12. hat
@@ -2180,50 +2205,52 @@ Schalter „Tempo als Größe“
 legt die Geschwindigkeit als Halo um die Marker der Kostenansicht.
 Attribution: AA verlangt den Link, er steht in der Fußzeile.
 
-DESIGNARENA (Board „Overall Agentic“, Stand 14.12.2026) ist die zweite
+DESIGNARENA (Board „Overall Agentic“, Stand 21.12.2026) ist die zweite
 Meinung: keine Benchmark-Aufgaben, sondern Blind-Duelle. Menschen sehen
 zwei Ergebnisse derselben Design- bzw. Agentic-Aufgabe (Website, App,
 Spiel) und wählen das bessere; daraus ein Bradley-Terry-Elo, Start 1200,
-384 000 Stimmen (rund 5 000 mehr als am 07.12.). Das misst Gefallen und
+396 000 Stimmen (rund 12 000 mehr als am 14.12.). Das misst Gefallen und
 Gesamteindruck, nicht Korrektheit — wo AA und DesignArena sich einig
 sind, ist die Aussage belastbarer als jede für sich.
 
 Ansicht „Design-Elo × Preis“: x ist der LISTENPREIS je 1M Token, 3 Teile
 Input zu 1 Teil Output gemischt, wie DesignArena selbst rechnet — in USD,
 nicht umgerechnet. Das ist ein Preisschild, kein Verbrauch pro Aufgabe:
-ein gesprächiges Modell steht hier zu billig. Elo ≥ 1200, 44 Modelle.
-Front: hy4-flash 0,12 $ (1225) → muse-ember-1.1 0,14 $ (1248) →
-glm-5.3-flash 0,24 $ (1254) → inkling-2-small 0,48 $ (1317) →
-qwen4-max 2,25 $ (1360) → gpt-6.1-sol 4 $ (1370) → claude-opus-5.5 8 $
-(1453). Auffällig gegen AA: die billigen chinesischen Modelle (Tencent,
-Z.ai, Qwen) stehen hier weit vorn. An der Spitze liegen Opus 5.5
-(Stufe high) und GPT-6.1 Sol (max).
-Seit 14.12. steht muse-ember-1.1 von Meta (neu, 1248 bei 0,14 $, 720
-Duelle) als zweite Sprosse auf der Front. glm-5.3-flash stieg von 1246 auf
-1254 und verdrängt minimax-m3.1-flash (1253 bei 0,26 $): billiger und
-besser. hy4-flash fiel weiter von 1232 auf 1225 (574 Duelle) und bleibt
-die billigste Sprosse. Neu auf dem Board und dominiert: gpt-6.3-astra (1387
-bei 16 $). „Muse Wonder Full“ (1291) hat keinen Preis und steht nur in der
-Tempoansicht. qwen4-35b-a3b steigt von 1191 auf 1204 über den Boden,
-claude-opus-4.6 fällt von 1200 auf 1199 darunter.
+ein gesprächiges Modell steht hier zu billig. Elo ≥ 1200, 48 Modelle.
+Front: hy4-flash 0,12 $ (1244) → muse-ember-1.1 0,14 $ (1246) →
+glm-5.3-flash 0,24 $ (1260) → inkling-2-small 0,48 $ (1317) →
+minimax-m4 1,38 $ (1332) → amazon-ergo 1,50 $ (1353) → qwen4-max 2,25 $
+(1362) → gpt-6.1-sol 4 $ (1388) → claude-opus-5.5 8 $ (1463). Auffällig
+gegen AA: die billigen chinesischen Modelle (Tencent, Z.ai, Qwen) stehen
+hier weit vorn. An der Spitze liegen Opus 5.5 (Stufe high) und GPT-6.1
+Sol (max).
+Seit 21.12. hat die Front zwei Sprossen mehr: minimax-m4 stieg von 1287
+auf 1332 (doppelt so viele Duelle wie am 14.12.), und amazon-ergo ist neu
+(1353 bei 1,50 $, 1 133 Duelle). Beide stehen zwischen inkling-2-small und
+qwen4-max. hy4-flash stieg von 1225 auf 1244 und bleibt die billigste
+Sprosse. Ebenfalls neu und dominiert: gemini-helium (1311 bei 3 $),
+minimax-m4-highspeed (1330 bei 2,75 $) und step-5 (1278 bei 1,43 $).
+„Muse Wonder Full“ (1292) hat keinen Preis und steht nur in der
+Tempoansicht.
 
 Ansicht „Design-Elo × Tempo“: Ø Zeit einer Generierung. Seit 16.11.
 führt DesignArena sie für fast jedes Modell, seit 30.11. für alle (am
-14.12. 110) — 0 der 44 Modelle der Preisansicht haben keine. Deshalb gilt
+21.12. 115) — 0 der 48 Modelle der Preisansicht haben keine. Deshalb gilt
 jetzt derselbe Boden wie beim Preis, Elo ≥ 1200. Front:
-deepseek-v4.1-flash 9,0 min (1292) → claude-opus-5.5 14,3 min (1453).
-Seit 14.12. fehlt gpt-6-sol: Es braucht jetzt 10,2 statt 8,2 min und ist
-damit langsamer und schwächer als deepseek-v4.1-flash. muse-wonder-full
-(25,0 min, 1291) ist von Opus 5.5 dominiert.
+amazon-ergo 8,6 min (1353) → claude-opus-5.5 12,6 min (1463).
+Seit 21.12. führt amazon-ergo (neu). deepseek-v4.1-flash fällt heraus:
+DesignArena führt jetzt die Fassung „1214“ statt „1017“, mit 19,5 statt
+9,0 min (1309). muse-wonder-full (24,3 min, 1292) ist von Opus 5.5
+dominiert.
 Vorsicht beim Vergleich: Die 28 Modelle, die schon am 09.11. eine Zeit
 hatten, standen am 30.11. im Median rund 4-mal so lang da (1,4- bis
 75-mal); claude-fable-5 etwa 12,2 statt 4,0 min. Einen Grund nennt die
 Seite nicht. Die Zeiten taugen also nur innerhalb dieses Stands, nicht
 gegen frühere Folienstände.
 
-PRODUKT-AUSWAHL (Anbieter-Menü; Kataloge von Grok Build (Cursor) vom 14.12.2026,
+PRODUKT-AUSWAHL (Anbieter-Menü; Kataloge von Grok Build (Cursor) vom 21.12.2026,
 Junie vom 23.11.2026, Windsurf vom 14.12.2026, JetBrains AI vom 28.10.2026, AA-Stand
-14.12.2026). Der Zweck: Wer ein Produkt hat, will wissen, welche SEINER
+21.12.2026). Der Zweck: Wer ein Produkt hat, will wissen, welche SEINER
 Modelle sich lohnen und wann es ein strikt besseres gibt. Ein Produkt
 zeigt deshalb alle seine Modelle mit Wert — auch ältere, die AA nicht mehr
 führt — und rechnet die Front nur über diese, selbst wenn andere Produkte
@@ -2234,10 +2261,10 @@ Modelle hat AA in v5 kaum neu gemessen: In den Presets sind deshalb die
 meisten Punkte aus v4 umgerechnet (≈).
 
 Kostenansicht, die vier Produkte:
-- JetBrains AI (25 von 42, fünf Sprossen): gpt-5-mini 0,13 € (≈ 8,1) → gpt-6-luna 0,18 € (27,9) → gpt-6.1-sol 1,40 € (≈ 40,7) → claude-sonnet-5.5 8,78 € (54,7) → claude-opus-5.5 8,79 € (59,1). AA führt gpt-6.1-sol seit 23.11. nicht mehr; auf der Leiter steht es deshalb mit seinem umgerechneten v4-Wert, knapp 14 Punkte unter der letzten Messung (54,6). Damit kommt Sonnet 5.5, einen Cent billiger als Opus 5.5, als eigene Sprosse dazu. Die Leiter unterschätzt hier also das OpenAI-Modell, die Aussage „bis Opus 5.5“ bleibt. gpt-6-luna kostet seit 14.12. 0,18 statt 0,13 € (AA: 0,20 statt 0,15 USD je Durchlauf, Index gleich). Die Spitze, gpt-6.3-astra und claude-fable-5.2, führt JetBrains nicht.
-- Junie (19 von 20): gpt-6-luna 0,18 € (27,9) → gpt-6.1-terra-non-reasoning 0,20 € (30,5) → gpt-6.1-terra 0,84 € (51,4) → gpt-6.2-sol 0,89 € (57,3) → gemini-4-neon 5,65 € (61,5) → claude-fable-5.2 23,25 € (64,8). Seit 14.12. fehlt gpt-6.2-astra: AA führt es nicht mehr, und der v4-Stand kennt es nicht, es gibt also auch keinen umgerechneten Wert. gemini-4-neon rückt an seine Stelle. Den Nachfolger gpt-6.3-astra nennt Junie noch nicht; die Marktspitze führt damit nur Grok Build. Belegt sind seit 23.11. GPT 6.2 Astra und GPT 6.2 Sol (Release-Notes 18.11.) sowie Gemini 4 Neon (19.11.).
-- Windsurf (39 von 59): gpt-6-luna 0,18 € (27,9) → gpt-6.1-terra-non-reasoning 0,20 € (30,5) → deepseek-v4.1-flash-1017 0,53 € (32,4) → gpt-6.1-terra 0,84 € (51,4) → gpt-6.2-sol 0,89 € (57,3) → gemini-4-neon 5,65 € (61,5) → claude-fable-5.2 23,25 € (64,8). Die Modellseite führt seit dem Abruf vom 14.12. GPT-6.2 Astra und GPT-6.2 Sol in je zehn Varianten (305 Einträge, 59 Familien; die Seite nennt weiter „as of November 9, 2026“). gpt-6.2-sol steht damit neu auf der Leiter; gpt-6.2-astra misst AA nicht mehr. claude-haiku-5.5 fällt heraus (jetzt 1,63 €), dafür rückt deepseek-v4.1-flash-1017 nach. Windsurfs eigenes SWE-2.1 (seit 30.11., je sechs Varianten) misst AA nicht. Seit 23.11. verdrängt Gemini 4 Neon claude-opus-5.5 von der Leiter. gpt-6.1-sol und gpt-6-astra fallen heraus, weil AA sie nicht mehr misst: umgerechnet (≈ 40,7 und ≈ 41,6) liegen beide unter gpt-6.1-terra. Ebenso glm-5.3 seit 07.12. (≈ 33,3 bei 3,60 €).
-- Grok Build (Cursor) (41 von 51): muse-ember-1.1 0,07 € (40,8) → gpt-6.1-terra 0,84 € (51,4) → gpt-6.2-sol 0,89 € (57,3) → gpt-6.3-astra 5,37 € (64,0) → claude-fable-5.2 23,25 € (64,8). Seit 14.12. führt die Modellseite GPT-6.3 Astra („GPT-6.3 Astra (OpenAI): input $8/M“); es löst gpt-6.2-astra oben ab. claude-haiku-5.5 fällt heraus (1,63 € statt 0,36 €). Muse Ember 1.1 („input free“) steht seit dem Abruf vom 14.12. im Katalog und eröffnet als billigste Sprosse die Leiter; es verdrängt gpt-6-luna, gpt-6.1-terra-non-reasoning und deepseek-v4.1-flash-1017 (siehe oben). Seit 07.12. führt das Produkt die GPT-6-Familie (Modellseite, Abschnitt „Model pricing“). Die Seite heißt jetzt „Grok Build“ und führt Modelle als Liste statt als Tabelle. GPT-5.x und GPT-5.6 stehen dort nicht mehr und sind seit dem zweiten Abruf vom 07.12. aus dem Katalog genommen (16 Familien weniger, darunter gpt-5-mini, das vorher die Leiter eröffnete). glm-5.3 (≈ 33,3 bei 3,60 €) ist seit 07.12. umgerechnet und dominiert.
+- JetBrains AI (25 von 42, vier Sprossen): gpt-5-mini 0,15 € (≈ 7,3) → gpt-6-luna 0,24 € (24,4) → gpt-6.1-sol 1,64 € (≈ 42,8) → claude-opus-5.5 10,71 € (55,1). Seit 21.12. fehlt claude-sonnet-5.5: Es kostet jetzt 2 Cent mehr als Opus 5.5 (10,73 €, 52,0), am 14.12. einen Cent weniger. AA führt gpt-6.1-sol seit 23.11. nicht mehr; auf der Leiter steht es deshalb mit seinem umgerechneten v4-Wert, knapp 12 Punkte unter der letzten Messung (54,6). Die Leiter unterschätzt hier also das OpenAI-Modell, die Aussage „bis Opus 5.5“ bleibt. gpt-6-luna steht seit 21.12. unter dem Boden des Marktfelds (24,4), im Preset aber weiter auf der Leiter. Die Spitze, gpt-6.3-astra und claude-fable-5.2, führt JetBrains nicht.
+- Junie (19 von 20): gpt-6-luna 0,24 € (24,4) → gpt-6.1-terra-non-reasoning 0,24 € (28,2) → gpt-6.1-terra 0,95 € (47,0) → gpt-6.2-sol 1,00 € (53,8) → gemini-4-neon 6,59 € (59,1) → claude-fable-5.2 28,58 € (61,6). Seit 21.12. dieselbe Leiter wie am 14.12., nur mit den Zahlen aus v5.1. gpt-6.2-astra fehlt seit 14.12.: AA führt es nicht mehr, und der v4-Stand kennt es nicht, es gibt also auch keinen umgerechneten Wert. Die Nachfolger gpt-6.3-astra und gemini-helium nennt Junie noch nicht. Belegt sind seit 23.11. GPT 6.2 Astra und GPT 6.2 Sol (Release-Notes 18.11.) sowie Gemini 4 Neon (19.11.).
+- Windsurf (39 von 59): gpt-6-luna 0,24 € (24,4) → gpt-6.1-terra-non-reasoning 0,24 € (28,2) → deepseek-v4.1-flash 0,85 € (37,7) → gpt-6.1-terra 0,95 € (47,0) → gpt-6.2-sol 1,00 € (53,8) → gemini-4-neon 6,59 € (59,1) → claude-fable-5.2 28,58 € (61,6). Seit 21.12. steht deepseek-v4.1-flash statt der Vorabfassung -1017 auf der Leiter: Windsurf führt „DeepSeek V4.1 Flash“ in vier Stufen, AA misst jetzt die fertige Fassung. Die Modellseite ist unverändert seit dem Abruf vom 14.12. (305 Einträge, 59 Familien, „as of November 9, 2026“), damals neu: GPT-6.2 Astra und GPT-6.2 Sol in je zehn Varianten; gpt-6.2-astra misst AA nicht mehr. Windsurfs eigenes SWE-2.1 (seit 30.11., je sechs Varianten) misst AA nicht. gpt-6.1-sol und gpt-6-astra fehlen auf der Leiter, weil AA sie nicht mehr misst: umgerechnet (≈ 42,8 und ≈ 43,9) liegen beide unter gpt-6.1-terra. Ebenso glm-5.3 seit 07.12. (≈ 34,0 bei 4,20 €).
+- Grok Build (Cursor) (42 von 52): muse-ember-1.1 0,08 € (37,1) → deepseek-v4.1-flash 0,85 € (37,7) → gpt-6.1-terra 0,95 € (47,0) → gpt-6.2-sol 1,00 € (53,8) → gemini-helium 3,33 € (54,8) → gemini-4-neon 6,59 € (59,1) → gpt-6.3-astra 7,06 € (61,5) → claude-fable-5.2 28,58 € (61,6). Seit 21.12. ist das genau die Marktfront. Neu im Katalog ist Gemini Helium („Gemini Helium (Google): input $1.5/M“); Grok Build führt es als einziges der vier Produkte, ebenso gpt-6.3-astra (seit 14.12.). deepseek-v4.1-flash steht im Katalog als „DeepSeek V4.1 Flash 1017“, AA misst inzwischen die fertige Fassung; der Namensabgleich zählt Datumsangaben als dasselbe Modell. gemini-4-neon steht wieder auf der Leiter (siehe oben). Muse Ember 1.1 („input free“) steht seit dem Abruf vom 14.12. im Katalog und eröffnet die Leiter. Seit 07.12. führt das Produkt die GPT-6-Familie (Modellseite, Abschnitt „Model pricing“); die Seite heißt jetzt „Grok Build“ und führt Modelle als Liste. GPT-5.x und GPT-5.6 stehen dort nicht mehr und sind seit dem zweiten Abruf vom 07.12. aus dem Katalog genommen. glm-5.3 (≈ 34,0 bei 4,20 €) ist seit 07.12. umgerechnet und dominiert.
 
 Tempoansicht (Leiter jeweils vom langsamsten zum schnellsten). Seit 09.11.
 fehlen hier alle Modelle, die nur der v4-Stand vom 01.10. kennt: Ihr Tempo
@@ -2245,10 +2272,10 @@ stammt aus der alten AA-Methodik und stünde sonst neben den neuen Werten.
 Seit 23.11. gilt das auch für gpt-6-astra, gpt-6.1-sol und
 gemini-3.8-flash, die AA nicht mehr führt, seit 07.12. für glm-5.3
 (Cursor und Windsurf zeichnen deshalb je ein Modell weniger).
-- JetBrains AI (6 von 42): claude-opus-5.5 115 tok/s (59,1) → claude-sonnet-5.5 153 tok/s (54,7) → gpt-6-luna 154 tok/s (27,9). Seit 07.12. drei Sprossen; seit 14.12. liegen Sonnet 5.5 (153 tok/s, vorher 141) und gpt-6-luna fast gleichauf. Zwei gezeichnete Familien weniger als am 16.11.: gpt-6.1-sol und gemini-3.8-flash haben kein Tempo mehr.
-- Junie (12 von 20): claude-fable-5.2 108 tok/s (64,8) → gemini-4-neon 113 tok/s (61,5) → claude-opus-5.5 115 tok/s (59,1) → claude-sonnet-5.5 153 tok/s (54,7) → gemini-4-hydrogen 196 tok/s (54,1). Seit 14.12. steht gemini-4-neon (113 statt 96 tok/s) auf der Leiter: schneller als Fable 5.2, besser als Opus 5.5. gpt-6.2-astra fällt heraus (AA führt es nicht mehr); gpt-6.2-sol (66 tok/s, 57,3) ist langsamer und schwächer als Opus 5.5.
-- Grok Build (Cursor) (20 von 51): claude-fable-5.2 108 tok/s (64,8) → gemini-4-neon 113 tok/s (61,5) → claude-opus-5.5 115 tok/s (59,1) → claude-sonnet-5.5 153 tok/s (54,7) → gemini-4-hydrogen 196 tok/s (54,1) → claude-haiku-5.5 254 tok/s (36,5) → gemini-3.5-flash-lite 326 tok/s (11,7). Seit 14.12. mit gemini-4-neon. gpt-6.3-astra (60 tok/s, 64,0) ist langsamer und schwächer als Fable 5.2, muse-wonder (116 tok/s, 43,7) langsamer und schwächer als Sonnet 5.5.
-- Windsurf (15 von 59): claude-fable-5.2 108 tok/s (64,8) → gemini-4-neon 113 tok/s (61,5) → claude-opus-5.5 115 tok/s (59,1) → claude-sonnet-5.5 153 tok/s (54,7) → claude-haiku-5.5 254 tok/s (36,5). Seit 14.12. mit gemini-4-neon; gpt-6.2-sol (66 tok/s) ist neu gezeichnet, steht aber nicht auf der Leiter.
+- JetBrains AI (5 von 42): claude-opus-5.5 119 tok/s (55,1) → claude-sonnet-5.5 153 tok/s (52,0). Seit 21.12. zwei Sprossen: gpt-6-luna (143 statt 154 tok/s, 24,4) ist jetzt langsamer als Sonnet 5.5 und fällt heraus. o3 fehlt seit 21.12. ganz: AA führt dafür keinen Tempo-Wert mehr. Seit 23.11. haben gpt-6.1-sol und gemini-3.8-flash kein Tempo.
+- Junie (12 von 20): claude-fable-5.2 110 tok/s (61,6) → gemini-4-neon 131 tok/s (59,1) → claude-sonnet-5.5 153 tok/s (52,0) → gemini-4-hydrogen 213 tok/s (49,9). Seit 21.12. fehlt claude-opus-5.5 (119 tok/s, 55,1): gemini-4-neon ist schneller und besser. gpt-6.2-sol (69 tok/s, 53,8) ist langsamer und schwächer als Neon.
+- Grok Build (Cursor) (21 von 52): claude-fable-5.2 110 tok/s (61,6) → gemini-4-neon 131 tok/s (59,1) → gemini-helium 244 tok/s (54,8) → deepseek-v4.1-flash 245 tok/s (37,7) → muse-ember-1.1 288 tok/s (37,1) → gemini-3.5-flash-lite 331 tok/s (≈ 11,3). Seit 21.12. verdrängt gemini-helium claude-sonnet-5.5 und gemini-4-hydrogen, gemini-4-neon verdrängt Opus 5.5, und muse-ember-1.1 (jetzt 288 tok/s) claude-haiku-5.5 (260 tok/s, 34,1). gemini-3.5-flash-lite hat in v5.1 keinen Index mehr und steht umgerechnet (≈). gpt-6.3-astra (56 tok/s, 61,5) ist langsamer und schwächer als Fable 5.2, muse-wonder (108 tok/s, 39,9) langsamer und schwächer als Neon.
+- Windsurf (15 von 59): claude-fable-5.2 110 tok/s (61,6) → gemini-4-neon 131 tok/s (59,1) → claude-sonnet-5.5 153 tok/s (52,0) → deepseek-v4.1-flash 245 tok/s (37,7) → claude-haiku-5.5 260 tok/s (34,1). Seit 21.12. fehlt claude-opus-5.5 (von gemini-4-neon dominiert); deepseek-v4.1-flash ist neu auf der Leiter. gpt-6.2-sol (69 tok/s) ist gezeichnet, steht aber nicht auf der Leiter.
 
 Die Frage aus dem Publikum, was mit dem eigenen API-Schlüssel ist: JetBrains
 AI und Junie erlauben BYOK. Dann das Lab des Schlüssels anhaken (OpenAI,
@@ -2323,18 +2350,18 @@ Nicht überziehen: Anthropic veröffentlicht keine festen Message- oder
 Stundenzahlen. Was kursiert (~225 vs. ~900 Nachrichten pro 5 h), sind
 Community-Schätzungen — als Größenordnung erwähnen, nicht als Faktum.
 
-Entzerrte Marker: bis 7,9 px verschoben, höchstens 0,6 Indexpunkte senkrecht oder 5,5 % im Preis bzw. Tempo waagerecht.
-In der Kostenansicht liegen glm-5.3-flash (0,51 €, 27,7) und
-qwen3.8-flash-next (0,50 €, 28,5) fast aufeinander und rücken je 3,9 px
-senkrecht auseinander. ernie-5.5-flash (1,00 €, 31,3) und inkling-2-small
-(1,03 €, 30,7) rücken je 4,3 px waagerecht auseinander. Mit dem
-Kontingent-Schalter landet claude-opus-5.5 (×0,8: 7,03 €) nahe bei
-gemini-4-carbon (6,79 €); Opus rückt 7,9 px waagerecht weg, Carbon bleibt
-stehen. In der Tempoansicht liegen claude-opus-5.5 (115 tok/s, 59,1) und
-gemini-4-neon (113 tok/s, 61,5) fast aufeinander und rücken je 7,0 px
-waagerecht auseinander, beide auf der Front. inkling-2-small und
-minimax-m3.1-flash (beide 130 tok/s) rücken je 1,8 px senkrecht auseinander,
-grok-4.7 (99 tok/s) und tencent-hy4 (96 tok/s) je 1,1 px waagerecht. Auch in den
+Entzerrte Marker: bis 6,4 px verschoben, höchstens 0,5 Indexpunkte senkrecht oder 4,7 % im Preis bzw. Tempo waagerecht.
+In der Kostenansicht liegen deepseek-v4.1-flash (0,85 €, 37,7) und
+mistral-5.0-flash (0,87 €, 36,7) fast aufeinander und rücken je 6,4 px
+waagerecht auseinander. Ebenso gemini-4-neon (6,59 €, 59,1) und
+gpt-6.3-astra (7,06 €, 61,5) je 4,7 px, kimi-k3.1-pro (4,02 €, 43,1) und
+gemini-4-argon (4,17 €, ≈ 43,7) je 3,9 px, ernie-5.5-flash (1,13 €, 28,9)
+und inkling-2-small (1,20 €, 27,8) je 2,3 px. qwen3.8-flash-next (0,89 €,
+≈ 28,3) und ling-3.2-flash (0,92 €, 29,5) rücken je 2,8 px senkrecht
+auseinander. claude-haiku-5.5 (2,00 €, 34,1) rückt 2,9 px waagerecht von
+amazon-ergo (1,86 €, 34,8) weg, amazon-ergo bleibt stehen; mit dem
+Kontingent-Schalter (×0,8: 1,60 €) entfällt das. In der Tempoansicht rückt
+seit 21.12. kein Marker. Auch in den
 Anbieter-Presets bleibt keine Überlappung übrig. Kein dominierter Punkt
 rückt über die Front. Fadenkreuz und Tooltip zeigen den wahren Wert.
 Die Zahlen rechnet markerDodge.test.ts nach und hält sie gegen diese Notiz.

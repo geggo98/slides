@@ -91,7 +91,8 @@ describe("Extras", () => {
     // teils weiter, fünf Familien standen nur bei Cursor.
     // 93 seit 14.12.2026: gpt-6.3-astra (Cursor).
     // 94 seit 14.12.2026 (später): muse-ember-1.1 (Cursor, „input free“).
-    expect(PRODUCT_FAMILIES.size).toBe(94);
+    // 95 seit 21.12.2026: gemini-helium (Cursor).
+    expect(PRODUCT_FAMILIES.size).toBe(95);
     // 31 statt 32 und 7 statt 8: inkling (nur Windsurf, entfallen) hatte
     // Kosten- und Tempowert.
     // 32 seit 16.11.2026: claude-fable-5.1 fiel aus dem v5-Stand und steht nur
@@ -101,9 +102,13 @@ describe("Extras", () => {
     // den Extras.
     // 36 seit 07.12.2026: AA führt glm-5.3 nicht mehr (abgelöst von glm-5.4);
     // Cursor und Windsurf führen es, es steht umgerechnet unter den Extras.
-    expect(AA_EXTRAS_COST.length).toBe(36);
+    // 37 seit 21.12.2026: gpt-6-luna fällt mit Index v5.1 (24,4) unter den
+    // Boden und steht unter den Extras.
+    expect(AA_EXTRAS_COST.length).toBe(37);
     // Seit 09.11.2026 nur noch einstellig statt 50: Modelle, die nur der
     // v4-Stand kennt, haben kein Tempo mehr (alte AA-Methodik, `aaData.ts`).
+    // 7 auch seit 21.12.2026: gpt-6-luna kommt dazu, o3 fällt weg (AA führt
+    // keinen Tempo-Wert mehr).
     expect(AA_EXTRAS_SPEED.length).toBe(7);
   });
 
@@ -190,11 +195,12 @@ describe("Front je Produkt", () => {
     // 1,11 €); im Preset steht es umgerechnet aus v4 (≈ 39,8 bei 1,37 €). Damit
     // kommt claude-sonnet-5.5 (54,5 bei 8,78 €, einen Cent unter Opus 5.5)
     // auf die Leiter.
+    // 21.12.2026 (Index v5.1): Sonnet 5.5 kostet jetzt 10,73 €, Opus 5.5
+    // 10,71 € bei höherem Index (55,1 gegen 52,0); Sonnet fällt heraus.
     expect(front("aa-cost", "jetbrains-ai")).toStrictEqual([
       "gpt-5-mini",
       "gpt-6-luna",
       "gpt-6.1-sol",
-      "claude-sonnet-5.5",
       "claude-opus-5.5",
     ]);
   });
@@ -230,17 +236,15 @@ describe("Front je Produkt", () => {
     expect(f.slice(-2)).toStrictEqual(["gpt-6.3-astra", "claude-fable-5.2"]);
   });
 
-  it("Tempo: JetBrains AI hat drei Sprossen, gpt-6-luna vorn", () => {
+  it("Tempo: JetBrains AI hat seit 21.12. zwei Sprossen, Sonnet 5.5 vorn", () => {
     // Bis 02.11.2026 vier Sprossen mit gemini-3.7-flash vorn; das kannte nur
     // der v4-Stand und hat seit 09.11. kein Tempo mehr. Vom 09.11. bis 30.11.
     // zwei Sprossen mit Sonnet 5.5 vorn; seit 07.12.2026 ist gpt-6-luna
     // (154 tok/s, vorher 142) schneller als Sonnet 5.5 (142, vorher 153).
+    // 21.12.2026: gpt-6-luna fällt auf 143 tok/s, Sonnet 5.5 bleibt bei 153;
+    // wieder zwei Sprossen mit Sonnet 5.5 vorn.
     const f = front("aa-speed", "jetbrains-ai");
-    expect(f).toStrictEqual([
-      "gpt-6-luna",
-      "claude-sonnet-5.5",
-      "claude-opus-5.5",
-    ]);
+    expect(f).toStrictEqual(["claude-sonnet-5.5", "claude-opus-5.5"]);
   });
 
   it("hält die v4-Reihenfolge im eigenen Haus: glm-5.3-flash steigt nicht über das gemessene glm-5.3", () => {
@@ -290,10 +294,11 @@ describe("Front je Produkt", () => {
     // gemini-4-carbon (62 tok/s) steht hinter claude-fable-5.2 (109 tok/s,
     // 64,6) nicht mehr auf der Leiter. Seit 14.12.2026 steht gemini-4-neon
     // (113 statt 96 tok/s, 61,5) zwischen Opus 5.5 und Fable 5.2.
+    // 21.12.2026: gemini-4-neon (131 tok/s, 59,1) ist schneller und besser
+    // als Opus 5.5 (119 tok/s, 55,1); Opus fällt heraus.
     expect(front("aa-speed", "junie")).toStrictEqual([
       "gemini-4-hydrogen",
       "claude-sonnet-5.5",
-      "claude-opus-5.5",
       "gemini-4-neon",
       "claude-fable-5.2",
     ]);
