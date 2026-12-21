@@ -187,13 +187,20 @@ const dez1 = (v: number) => v.toFixed(1).replace(".", ",");
 // 0,065–25 €, Pfeillage wie vor dem Stand vom 14.12. Der teuerste Punkt
 // (claude-fable-5.2, 23,25 €) liegt knapp im Plot. Nachbarn mit xMax 30 haben
 // keinen Treffer; xMax 35 (112) wäre die nächste Wahl.
+// 21.12.2026 (Index v5.1): claude-fable-5.2 kostet 28,58 € und liegt rechts
+// außerhalb; der Index reicht nur noch bis 61,6. Gitter yMin 22–26 × yMax
+// 62–74 × xMax 32–70 × xLog.min 0,05–0,08 × dieselben sechs Pfeillagen,
+// Prüfungen wie oben: 2384 Treffer, keiner mit xMax unter 40. Die engste
+// Fläche (117 Dekaden-Punkte) haben die Skalen mit 43 Indexpunkten Spanne,
+// xMax 40 und xLog.min 0,075; gewählt davon 25–68, weil die Pfeillage dort
+// unverändert bleibt.
 const AA_BASE = { W: 932, L: 46, R: 10, T: 10, H: 306, B: 33 } as const;
 const AA_COST_SCALE: Scale = makeScale({
   ...AA_BASE,
-  xMax: 25,
-  xLog: { min: 0.065 },
+  xMax: 40,
+  xLog: { min: 0.075 },
   yMin: 25,
-  yMax: 66,
+  yMax: 68,
 });
 // x = 1000/tps: am 31.10.2026 4,3 s (235 tok/s) bis 32,4 s (31 tok/s,
 // kimi-k3.1-pro) je 1 000 Tokens; am 09.11.2026 (neue AA-Tempo-Methodik)
@@ -220,22 +227,36 @@ const AA_COST_SCALE: Scale = makeScale({
 // Gitter `playwright-tests/aa-speed-scale-grid.ts` (Spannen 44–45 × xMax
 // 38/40 × Knoten rechts, dieselben Prüfungen wie die Tests samt
 // Entzerrung): 180 Treffer. Die Ticks enden deshalb bei 25 und 65.
+// 21.12.2026 (Index v5.1): kimi-k3.1-pro (37 tok/s ≈ 27 s, 43,1) liegt jetzt
+// unter dem Knoten (30 s, 42), und deepseek-v4.1-flash (neu, 245 tok/s, 37,7)
+// findet im Knäuel links unten (amazon-ergo, mistral-5.0-nano,
+// muse-ember-1.1, claude-haiku-5.5) keinen Labelplatz. Gitter
+// `playwright-tests/aa-speed-scale-grid.ts`, Skalen yMin 22–25 × yMax 64–68 ×
+// xMax 30–38 × xMin 2,6/2,7 × Knoten (4–34 s × 34–48): 6 Treffer, alle mit
+// xMax 30, xMin 2,6 und Knoten (25 s, 42). Ein zweites Gitter mit xMax 34/35
+// (yMin 20–25 × yMax 64–70 × xMin 2,7–2,78 × Knoten 6–28 s × 34–52) fand
+// keinen: rechts fehlt deepseek-v4.1-flash das Label, links liegen die
+// Pfeile über Markern. Gewählt 25–65 × 2,6–30 s; der Tick „30 tok/s“
+// (33 s) läge außerhalb und entfällt (`TPS_TICKS`).
 const AA_SPEED_SCALE: Scale = makeScale({
   ...AA_BASE,
-  xMax: 38,
-  xLog: { min: 2.8 },
-  yMin: 23,
-  yMax: 68,
+  xMax: 30,
+  xLog: { min: 2.6 },
+  yMin: 25,
+  yMax: 65,
 });
 
 const AA_COST_TICKS = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20];
 const AA_Y_TICKS = [25, 30, 35, 40, 45, 50, 55, 60];
-/** Kostenansicht: Skala 25–66 (seit 14.12.2026), die Ticks reichen bis 65. */
+/** Kostenansicht: Skala 25–68 (seit 21.12.2026), die Ticks reichen bis 65. */
 const AA_COST_Y_TICKS = [...AA_Y_TICKS, 65];
-/** Tempoansicht: Skala 23–68, die Ticks decken sie von 25 bis 65 ab. */
+/** Tempoansicht: Skala 25–65 (seit 21.12.2026), Ticks von 25 bis 65. */
 const AA_SPEED_Y_TICKS = [...AA_Y_TICKS, 65];
-/** tok/s-Ticks von schnell nach langsam — in x-Koordinaten 1000/t. */
-const TPS_TICKS = [300, 200, 100, 60, 40, 30];
+/**
+ * tok/s-Ticks von schnell nach langsam — in x-Koordinaten 1000/t. Seit
+ * 21.12.2026 ohne 30 tok/s: die Skala endet bei 30 s (≈ 33 tok/s).
+ */
+const TPS_TICKS = [300, 200, 100, 60, 40];
 
 /** Vorderste Sprossen einer Variante — für Lead-Text und Tests. */
 export const frontOf = (v: Pick<ParetoVariant, "pts">) =>
@@ -487,9 +508,12 @@ export const VARIANTS: Record<VariantId, ParetoVariant> = {
       // 0,7 × Knoten-x, +6 oder +8 Punkte), dieselben Prüfungen wie die
       // Tests: 180 Treffer, alle mit Knoten rechts bei 25 s oder 30 s; links
       // ist keine Lage mehr frei. Gewählt Knoten (30 s, 42) → Ziel (21 s, 48).
-      hubX: (s) => s.px(30),
+      // 21.12.2026: kimi-k3.1-pro (27 s, 43,1) liegt unter diesem Knoten.
+      // Gitter siehe `AA_SPEED_SCALE`: einzige freie Lage Knoten (25 s, 42)
+      // → Ziel (17,5 s, 48 oder 50). Gewählt 48 wie bisher (+6 Punkte).
+      hubX: (s) => s.px(25),
       hubY: (s) => s.py(42),
-      target: (s) => ({ x: s.px(21), y: s.py(48) }),
+      target: (s) => ({ x: s.px(17.5), y: s.py(48) }),
     },
     axisTitle:
       "Ø Output-Tokens/s (Ende zu Ende, log. Skala, links = schneller) — Artificial Analysis Intelligence Index",

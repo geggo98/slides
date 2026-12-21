@@ -170,6 +170,10 @@ describe("aaData — die beiden Punktmengen", () => {
     // muse-ember-1.1 löst muse-ember ab, ling-3.2-flash ling-3.1-flash-1019.
     // „Persistent“ ist eine Effort-Stufe von gpt-6.3-astra (`effortOf`), kein
     // eigenes Modell; Max dominiert sie.
+    // 34 auch seit 21.12.2026 (Index v5.1): neu deepseek-v4.1-flash (löst
+    // -1017 ab), gemini-helium, mistral-5.0-flash und -nano; weg gpt-6-luna
+    // und mistral-large-4 (unter dem Boden) und minimax-m3.1-flash (ohne
+    // Index, im v4-Stand unbekannt).
     expect(AA_COST.length).toBe(34);
     const v5 = JSON.parse(
       readFileSync(
@@ -187,8 +191,8 @@ describe("aaData — die beiden Punktmengen", () => {
       join(import.meta.dirname, "../..", "ModelRoutingSources.vue"),
       "utf8",
     );
-    // Die Notiz nennt „301 Einträge, 121 aktive mit Kosten; 24 weitere aus v4
-    // umgerechnet“ und „34 Modelle“ (Stand 14.12.2026).
+    // Die Notiz nennt „309 Einträge, 92 aktive mit Kosten; 37 weitere aus v4
+    // umgerechnet“ und „34 Modelle“ (Stand 21.12.2026).
     expect(src).toContain(
       `${v5.length} Einträge, ${gemessen} aktive mit Kosten; ${umgerechnet} weitere aus v4 umgerechnet`,
     );
@@ -252,10 +256,17 @@ describe("aaData — die beiden Punktmengen", () => {
     // besser als mimo-v2.6-flash, muse-ember (nicht mehr bei AA) und
     // claude-haiku-5.5 (jetzt 1,63 € statt 0,36 €). gpt-6.3-astra (64,0 bei
     // 5,37 €) löst gpt-6.2-astra ab.
+    // 21.12.2026 (Index v5.1): drei Sprossen mehr. deepseek-v4.1-flash (neu,
+    // fertige Fassung statt -1017; 37,7 bei 0,85 €), gemini-helium (neu, 54,8
+    // bei 3,33 €) und gemini-4-neon (59,1 bei 6,59 €): gpt-6.3-astra kostet
+    // jetzt 7,06 € und ist nicht mehr billiger als Neon.
     expect(paretoFront(AA_COST).front.map((p) => p.label)).toStrictEqual([
       "muse-ember-1.1",
+      "deepseek-v4.1-flash",
       "gpt-6.1-terra",
       "gpt-6.2-sol",
+      "gemini-helium",
+      "gemini-4-neon",
       "gpt-6.3-astra",
       "claude-fable-5.2",
     ]);
@@ -264,11 +275,16 @@ describe("aaData — die beiden Punktmengen", () => {
     // 14.12.2026: muse-ember fällt weg (nicht mehr bei AA); gemini-4-neon
     // (jetzt 113 statt 96 tok/s, 61,5) ist schneller als claude-fable-5.2
     // (108 tok/s) und steht vor ihm.
+    // 21.12.2026: gemini-helium (neu, 244 tok/s, 54,8) ist schneller und
+    // besser als gemini-4-hydrogen und claude-sonnet-5.5; gemini-4-neon
+    // (131 tok/s, 59,1) dominiert claude-opus-5.5 (119 tok/s, 55,1).
+    // muse-ember-1.1 (288 statt 172 tok/s) und deepseek-v4.1-flash (neu,
+    // 245 tok/s) kommen dazu.
     expect(paretoFront(AA_SPEED).front.map((p) => p.label)).toStrictEqual([
       "amazon-ergo",
-      "gemini-4-hydrogen",
-      "claude-sonnet-5.5",
-      "claude-opus-5.5",
+      "muse-ember-1.1",
+      "deepseek-v4.1-flash",
+      "gemini-helium",
       "gemini-4-neon",
       "claude-fable-5.2",
     ]);
@@ -430,13 +446,14 @@ describe("Varianten", () => {
 
   it("beschriftet die Tempo-Ticks in tok/s, schnell links", () => {
     const V: ParetoVariant = VARIANTS["aa-speed"];
+    // Seit 21.12.2026 ohne „30“: die Skala endet bei 30 s (≈ 33 tok/s), der
+    // Tick läge außerhalb (siehe `AA_SPEED_SCALE`).
     expect(V.xTicks.map(V.xTickLabel)).toStrictEqual([
       "300",
       "200",
       "100",
       "60",
       "40",
-      "30",
     ]);
     const px = V.xTicks.map((t) => V.scale.px(t));
     expect([...px].sort((a, b) => a - b)).toStrictEqual(px);
@@ -481,10 +498,12 @@ describe("Werkzeug-Kataloge in den AA-Ansichten", () => {
     // nicht mehr in v5 (am 09.11. gemessen mit 49,2), es steht nur noch als
     // umgerechneter v4-Wert unter den Extras des Presets. Seit 23.11.2026
     // ebenso gpt-6.1-sol und gemini-3.8-flash (AA führt beide nicht mehr).
+    // Seit 21.12.2026 steht gpt-6-luna unter dem Boden (Index v5.1: 24,4) und
+    // ebenfalls unter den Extras; Opus 5.5 (10,71 €) ist jetzt billiger als
+    // Sonnet 5.5 (10,73 €) und steht deshalb vorn.
     expect(presetModels("jetbrains-ai", AA_COST)).toStrictEqual([
-      "gpt-6-luna",
-      "claude-sonnet-5.5",
       "claude-opus-5.5",
+      "claude-sonnet-5.5",
     ]);
   });
 });

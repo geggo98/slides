@@ -244,17 +244,23 @@ describe("Hauptfolie (pareto-heute) — Default ohne Überschneidung", () => {
   // das mit dem Cursor-Katalog vom 07.12.2026, nicht mit dem AA-Stand.
   // 14.12.2026: Skala 25–66 × 0,065–25 € (`AA_COST_SCALE`); gemini-4-carbon,
   // kimi-k3.1-pro, step-5, amazon-ergo und tencent-hy4 tragen jetzt Labels.
+  // 21.12.2026: Index v5.1, Skala 25–68 × 0,075–40 €. Die Front hat acht
+  // statt fünf Sprossen; ohne Label bleiben neun statt sechs Punkte, darunter
+  // wieder gemini-4-carbon, kimi-k3.1-pro, amazon-ergo und tencent-hy4.
   // ist das ein Befund für den PR, kein Fehler: `vitest -u` und hinsehen.
   it("lässt im Default nur diese Punkte namenlos", () => {
     const { layout } = pareto(false);
     expect(layout.dropped).toMatchInlineSnapshot(`
       [
+        "gemini-4-carbon",
+        "kimi-k3.1-pro",
+        "mistral-5.0-flash",
+        "amazon-ergo",
+        "tencent-hy4",
         "ling-3.2-flash",
-        "ernie-5.5-flash",
-        "mimo-v2.6-pro",
         "qwen3.8-flash-next",
-        "minimax-m3.1-flash",
-        "mistral-large-4",
+        "mimo-v2.6-flash",
+        "glm-5.3-flash",
       ]
     `);
   });

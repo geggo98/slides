@@ -9,6 +9,8 @@
 // Nach dem Wegfall von gpt-6.3-astra-persistent (Effort-Stufe, dominiert)
 // fand dieses Gitter keinen Treffer. Jetzt yMin 22–26 × yMax 66–80 ×
 // xMax 25–70 × xLog.min 0,05–0,08: 428 Treffer, gewählt 25–66, 0,065–25 €.
+// 21.12.2026 (Index v5.1, claude-fable-5.2 bei 28,58 €): yMax 62–74 ×
+// xMax 32–70, sonst gleich: 2384 Treffer, gewählt 25–68, 0,075–40 €.
 // (Kopf von aa-cost-grid.ts:) yMax × Pfeilknoten
 // × Ziel, geprüft wie paretoVariants.test.ts und labelLayout.test.ts (beide
 // Overlay-Zustände, Rang 0/1 beschriftet, Preset-Fronten beschriftet, Pfeile
@@ -183,8 +185,8 @@ if (process.argv[2] === "now") {
 }
 const res: string[] = [];
 for (const yMin of [22, 23, 24, 25, 26])
-  for (const yMax of [66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 78, 80])
-    for (const xMax of [25, 30, 35, 40, 50, 60, 70])
+  for (const yMax of [62, 63, 64, 65, 66, 67, 68, 69, 70, 72, 74])
+    for (const xMax of [32, 35, 40, 45, 50, 60, 70])
       for (const xmin of [0.05, 0.055, 0.06, 0.065, 0.07, 0.075, 0.08])
         for (const [hx, hy, tx, ty] of [
           [0.5, 50, 0.13, 56],

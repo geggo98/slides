@@ -170,7 +170,7 @@ describe("daData — Modelle und Stufen", () => {
 
 // Die Fronten, die Lead-Text und Sprechernotizen nennen. Bewegt sich eine mit
 // einem neuen Snapshot, muss der Text nach (Runbook, Schritt 5).
-describe("daData — Fronten (Stand 14.12.2026)", () => {
+describe("daData — Fronten (Stand 21.12.2026)", () => {
   it("Preisansicht", () => {
     // 23.11.2026: glm-5.3-flash ist neu auf dem Board (1235 bei 0,24 $, rund
     // 290 Duelle) und steht unten vor minimax-m3.1-flash.
@@ -181,11 +181,16 @@ describe("daData — Fronten (Stand 14.12.2026)", () => {
     // 14.12.2026: muse-ember-1.1 ist neu (1248 bei 0,14 $, 720 Duelle);
     // glm-5.3-flash steigt auf 1254 und verdrängt minimax-m3.1-flash (1253
     // bei 0,26 $): billiger und besser.
+    // 21.12.2026: minimax-m4 steigt von 1287 auf 1332 (1,38 $) und amazon-ergo
+    // ist neu (1353 bei 1,50 $, 1 133 Duelle); beide stehen zwischen
+    // inkling-2-small und qwen4-max (1362) auf der Front.
     expect(paretoFront(DA_COST).front.map((p) => p.label)).toStrictEqual([
       "hy4-flash",
       "muse-ember-1.1",
       "glm-5.3-flash",
       "inkling-2-small",
+      "minimax-m4",
+      "amazon-ergo",
       "qwen4-max",
       "gpt-6.1-sol",
       "claude-opus-5.5",
@@ -195,8 +200,11 @@ describe("daData — Fronten (Stand 14.12.2026)", () => {
   it("Tempoansicht", () => {
     // 14.12.2026: gpt-6-sol braucht jetzt 10,2 statt 8,2 min und ist damit
     // langsamer als deepseek-v4.1-flash (9,0 min, 1292) bei kleinerem Elo.
+    // 21.12.2026: amazon-ergo ist neu (8,5 min, 1353) und führt. Den Platz von
+    // deepseek-v4.1-flash nimmt bei DesignArena jetzt die Fassung „1214“ ein
+    // (19,5 min statt 9,0 min, 1309); sie ist von Opus 5.5 dominiert.
     expect(paretoFront(DA_SPEED).front.map((p) => p.label)).toStrictEqual([
-      "deepseek-v4.1-flash",
+      "amazon-ergo",
       "claude-opus-5.5",
     ]);
   });
